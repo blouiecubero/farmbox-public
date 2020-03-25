@@ -1,8 +1,7 @@
 import Typography from "typography"
 
 const typography = new Typography({
-  baseFontSize: "18px",
-  baseLineHeight: 1.666,
+  baseFontSize: "12px",
   headerFontFamily: [
     "Muli",
     "sans-serif",
@@ -12,7 +11,13 @@ const typography = new Typography({
       {
           name: 'Muli',
           styles: [
+            '200',
+            '300',
+            '400',
+            '500',
+            '600',
             '700',
+            
           ],
       }
   ]
