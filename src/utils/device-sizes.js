@@ -5,8 +5,8 @@ const size = {
   mobileM: "375px",
   mobileL: "425px",
   tablet: "768px",
-  laptop: "1024px",
-  laptopL: "1440px",
+  laptop: "1023px",
+  laptopL: "1439px",
   desktop: "2560px",
 }
 
@@ -29,11 +29,11 @@ export const device = (minOrMax, specificDeviceSize) =>  {
 }
 
 export const MobileMenu = styled.div`
-  @media  ${device("min", "laptop")} {
+  @media  ${device("min", "laptop") } {
     display: none;
   }
 
-  @media ${device("min", "mobileS")} and ${device("max", "laptop")} {
+  @media ${device("min", "mobileS")} and ${device("max", "tablet")} {
     display: block;
   }
 `

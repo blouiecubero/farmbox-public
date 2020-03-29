@@ -5,7 +5,7 @@ import { themeColors } from "../utils/theme"
 import styled from "styled-components"
 import { MobileMenu, DesktopMenu, device } from "../utils/device-sizes"
 import { MdMenu, MdShoppingBasket } from "react-icons/md"
-import { FaAngleDown } from "react-icons/fa"
+import { ArrowDown } from "../utils/icons"
 
 const NavBody = styled.div`
   background: ${themeColors.main};
@@ -23,10 +23,6 @@ const MenuBtn = styled(MdMenu)`
 const BasketBtn = styled(MdShoppingBasket)`
   font-size: 2rem;
 `
-const ArrowDown = styled(FaAngleDown)`
-  display: block;
-  margin-left: 0.5rem;
-`
 
 const NavLink = styled(Link)`
   color: white;
@@ -40,7 +36,7 @@ const DesktopNavBody = styled.div`
   padding: 0 22rem;
 
   @media ${device("min", "laptop")} and ${device("max", "laptopL")} {
-    padding: 0 10rem;
+    padding: 0 2.5rem;
     
   }
 `
@@ -79,23 +75,23 @@ const Header = ({ siteTitle }) => (
         <TextBlock>
           <LogoH1>Farm Box</LogoH1>
           <NavText>
-            <NavLink>FRUITS</NavLink>
-            <ArrowDown />
+            <NavLink to="/fruits">FRUITS</NavLink>
+            <ArrowDown/>
           </NavText>
           <NavText>
-            <NavLink>ABOUT US</NavLink>
+            <NavLink to="/about_us">ABOUT US</NavLink>
           </NavText>
           <NavText>
-            <NavLink>CONTACT US</NavLink>
+            <NavLink to="/contact_us">CONTACT US</NavLink>
           </NavText>
         </TextBlock>
         <TextBlock>
           <BasketBtn />
           <NavText>
-            <NavLink>LOG IN</NavLink>
+            <NavLink to="#">LOG IN</NavLink>
           </NavText>
           <NavText>
-            <NavLink>SIGN UP</NavLink>
+            <NavLink to="#">SIGN UP</NavLink>
           </NavText>
         </TextBlock>
       </DesktopNavBody>
