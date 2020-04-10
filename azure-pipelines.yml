@@ -12,7 +12,7 @@ pool:
 
 steps:
 
-- task: SonarCloudAnalyze@1
+
 - task: SonarCloudPrepare@1
   inputs:
     SonarCloud: 'Sonar Cloud Service Connection'
@@ -22,6 +22,8 @@ steps:
     cliProjectKey: 'FarmBox'
     cliProjectName: 'FarmBox'
     cliSources: '.'
+
+- task: SonarCloudAnalyze@1
 - task: SonarCloudPublish@1
   inputs:
     pollingTimeoutSec: '300'
