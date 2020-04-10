@@ -10,7 +10,8 @@ pool:
   vmImage: 'ubuntu-latest'
 
 steps:
-- script: npm run build
+
+- script: npm run install && npm run build
   displayName: 'Build FarmBox'
 
 - script: |
