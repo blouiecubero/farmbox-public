@@ -15,7 +15,7 @@ steps:
   displayName: 'Build FarmBox'
 - task: CopyFiles@2
   inputs:
-    Contents: '**' ## update to match what you want to copy
+    Contents: 'public/*' ## update to match what you want to copy
     TargetFolder: '$(Build.ArtifactStagingDirectory)'
 
 - task: PublishBuildArtifacts@1
