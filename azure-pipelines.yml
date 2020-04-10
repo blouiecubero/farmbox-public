@@ -1,0 +1,18 @@
+# Starter pipeline
+# Start with a minimal pipeline that you can customize to build and deploy your code.
+# Add steps that build, run tests, deploy, and more:
+# https://aka.ms/yaml
+
+trigger:
+- master
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+- script: npm run build
+  displayName: 'Build FarmBox'
+
+- script: |
+    aws s3 sync ./public s3://${farmbox-s3-bucket}
+  displayName: 'Deploy Farmbox to DevTest S3 Bucket'
