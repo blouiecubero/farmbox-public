@@ -11,7 +11,7 @@ pool:
 
 steps:
 
-- script: npm run install && npm run build
+- script: npm install && npm run build
   displayName: 'Build FarmBox'
 
 - script: |
