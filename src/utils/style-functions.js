@@ -5,14 +5,17 @@ export const breakpoints = {
 };
 
 const columns = {
+	mobile: 4,
 	desktop: 12
 };
 
 const columnWidths = {
+	mobile: 70,
 	desktop: 54
 };
 
 const gaps = {
+	mobile: 16,
 	desktop: 24
 };
 /*------------------------------------------------------------------*\

@@ -10,7 +10,6 @@ const PitchTextDiv = styled.div`
 	justify-content: flex-start;
 	font-size: ${rem(16)};
 	margin: ${rem(12)};
-	grid-column: 1 / span 12;
 
 	@media ${device('min', 'tablet')} and ${device('max', 'laptop')} {
 		flex-direction: row;

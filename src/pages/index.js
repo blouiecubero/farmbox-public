@@ -6,7 +6,7 @@ import SEO from '../components/seo';
 import styled from 'styled-components';
 import { ArrowDown } from '../utils/icons';
 import { MobileMenu, DesktopMenu, device } from '../utils/device-sizes';
-import { rem } from '../utils/style-functions';
+import { rem, breakpoints, column, contentWidth, getGap } from '../utils/style-functions';
 import PitchBlock from '../components/pitch-block';
 import ShowCategories from '../components/show-categories';
 
@@ -46,10 +46,18 @@ const BannerHeader = styled.h1`
 `;
 
 const HomePageBody = styled.div`
-	padding: ${rem(12)};
+	display: grid;
+	grid-template-columns: repeat(${column('mobile')}, 1fr);
+	grid-column-gap: ${getGap('mobile')};
+
+	margin: 0 ${rem(16)};
+	padding: ${rem(12)} 0;
 
 	@media ${device('min', 'laptop')} {
-		/* padding: ${rem(48)} ${rem(352)}; */
+		grid-template-columns: repeat(${column('desktop')}, 1fr);
+		grid-column-gap: ${getGap('desktop')};
+
+		margin: 0 ${rem(264)};
 	}
 `;
 
@@ -60,19 +68,24 @@ const IndexPage = () => (
 		<Banner>
 			<BannerHeader>Farm-to-table fruits at your doorstep</BannerHeader>
 			<MobileMenu>
-				<MultiDropDown>
-					<p style={{ margin: `auto ${rem(12)}`, color: '#AAAAAA' }}>Select fruit...</p>
-					<ArrowDown style={{ margin: `auto ${rem(12)}` }} />
-				</MultiDropDown>
+				{/* ! conflicting designs, need to clarify ! */}
+				{/* <MultiDropDown>
+						<p style={{ margin: `auto ${rem(12)}`, color: '#AAAAAA' }}>Select fruit...</p>
+						<ArrowDown style={{ margin: `auto ${rem(12)}` }} />
+					</MultiDropDown> */}
+				{/* ! conflicting designs, need to clarify ! */}
+				<PitchBlock />
 			</MobileMenu>
 			<DesktopMenu>
 				<PitchBlock />
 			</DesktopMenu>
 		</Banner>
 		<HomePageBody>
-			<MobileMenu>
-				<PitchBlock />
-			</MobileMenu>
+			{/* ! conflicting designs, need to clarify ! */}
+			{/* <MobileMenu>
+					<PitchBlock />
+				</MobileMenu> */}
+			{/* ! conflicting designs, need to clarify ! */}
 			<ShowCategories />
 		</HomePageBody>
 	</Layout>
