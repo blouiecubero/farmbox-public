@@ -13,7 +13,10 @@ steps:
 
 - script: npm install && npm run build
   displayName: 'Build FarmBox'
-
+- task: CopyFiles@2
+  inputs:
+    contents: '_buildOutput/**'
+    targetFolder: $(Build.ArtifactStagingDirectory)
 - task: PublishBuildArtifacts@1
   inputs:
     PathtoPublish: '$(Build.ArtifactStagingDirectory)'
