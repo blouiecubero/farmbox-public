@@ -15,5 +15,5 @@ steps:
   displayName: 'Build FarmBox'
 
 - script: |
-    aws s3 sync ./public s3://${farmbox-s3-bucket}
+    aws s3 sync ./public s3://$(farmbox-s3-bucket)
   displayName: 'Deploy Farmbox to DevTest S3 Bucket'
