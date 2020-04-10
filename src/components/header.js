@@ -10,9 +10,14 @@ import { ArrowDown } from '../utils/icons';
 
 const NavBody = styled.div`
 	background: ${themeColors.main};
-	grid-column: 1 / span 12;
+	color: ${themeColors.white};
 	padding: ${rem(12)};
-	color: white;
+
+	@media ${device('min', 'tablet')} and ${device('max', 'desktopL')} {
+		background: ${themeColors.white};
+		color: ${themeColors.text};
+		box-shadow: 0 2px 2px 0 rgba(220, 220, 220, 0.4);
+	}
 `;
 
 const MenuBtn = styled(MdMenu)`
@@ -26,8 +31,12 @@ const BasketBtn = styled(MdShoppingBasket)`
 `;
 
 const NavLink = styled(Link)`
-  color: white;
-  text-decoration: none;
+  color: ${themeColors.white};
+	text-decoration: none;
+	
+	@media ${device('min', 'tablet')} and ${device('max', 'desktopL')} {
+		color: ${themeColors.text};
+	}
 `;
 
 const DesktopNavBody = styled.div`
@@ -45,7 +54,7 @@ const LogoH1 = styled.h1`
 	margin: 0;
 	padding-left: ${rem(48)};
 
-	@media ${device('min', 'laptop')} and ${device('max', 'laptopL')} {
+	@media ${device('min', 'laptop')} and ${device('max', 'desktop')} {
 		padding-left: 0;
 	}
 `;

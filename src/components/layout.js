@@ -15,17 +15,17 @@ import { rem, breakpoints, column, contentWidth, getGap } from '../utils/style-f
 
 import Header from './header';
 
-const Body = styled.div`
-	display: grid;
+// const Body = styled.div`
+// 	display: grid;
 
-	@media ${device('min', 'laptop')} {
-		/* margin: 0 ${rem(264)}; */
-		grid-template-columns: repeat(${column('desktop')}, 1fr);
-		grid-column-gap: ${getGap('desktop')};
-	}
-`;
+// 	@media ${device('min', 'laptop')} {
+// 		margin: 0 10%;
+// 		grid-template-columns: repeat(${column('desktop')}, 1fr);
+// 		grid-column-gap: ${getGap('desktop')};
+// 	}
+// `;
 
-const PageContainer = styled.div`grid-column: 1 / span 12;`;
+// const PageContainer = styled.div`grid-column: 1 / span 12;`;
 
 const Layout = ({ children }) => {
 	const data = useStaticQuery(graphql`
@@ -39,17 +39,17 @@ const Layout = ({ children }) => {
 	`);
 
 	return (
-		<Body>
+		<>
 			<Header siteTitle={data.site.siteMetadata.title} />
-			<PageContainer>
+			<div>
 				<main>{children}</main>
 				{/* <footer>
           © {new Date().getFullYear()}, Built with
           {` `}
           <a href="https://www.gatsbyjs.org">Gatsby</a>
         </footer> */}
-			</PageContainer>
-		</Body>
+			</div>
+		</>
 	);
 };
 
