@@ -14,4 +14,8 @@ steps:
 - script: npm install && npm run build
   displayName: 'Build FarmBox'
 
-
+- task: PublishBuildArtifacts@1
+  inputs:
+    PathtoPublish: '$(Build.ArtifactStagingDirectory)'
+    ArtifactName: 'farmbox'
+    publishLocation: 'Container'
