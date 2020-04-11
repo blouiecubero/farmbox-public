@@ -57,7 +57,6 @@ const HomePageBody = styled.div`
 		grid-template-columns: repeat(${column('desktop')}, 1fr);
 		grid-column-gap: ${getGap('desktop')};
 		margin: 0 ${rem(54)};
-		
 	}
 
 	@media ${device('min', 'laptopL')} {

@@ -1,0 +1,40 @@
+# Starter pipeline
+
+# Start with a minimal pipeline that you can customize to build and deploy your code.
+# Add steps that build, run tests, deploy, and more:
+# https://aka.ms/yaml
+
+trigger:
+- master
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+
+
+- task: SonarCloudPrepare@1
+  inputs:
+    SonarCloud: 'Sonar Cloud Service Connection'
+    organization: 'eadd1b525264498b12ce0a04f292f1c741e31aad'
+    scannerMode: 'CLI'
+    configMode: 'manual'
+    cliProjectKey: 'FarmBox'
+    cliProjectName: 'FarmBox'
+    cliSources: '.'
+
+- task: SonarCloudAnalyze@1
+- task: SonarCloudPublish@1
+  inputs:
+    pollingTimeoutSec: '300'
+
+- script: npm install && npm run build
+  displayName: 'Build FarmBox'
+- task: CopyFiles@2
+  inputs:
+    Contents: 'public/*' ## update to match what you want to copy
+    TargetFolder: '$(Build.ArtifactStagingDirectory)'
+
+- task: PublishBuildArtifacts@1
+  inputs: 
+    pathtoPublish: $(Build.ArtifactStagingDirectory) # dist or build files
