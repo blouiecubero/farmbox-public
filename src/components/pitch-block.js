@@ -11,13 +11,13 @@ const PitchTextDiv = styled.div`
 	font-size: ${rem(16)};
 	margin: ${rem(12)};
 
-	@media ${device('min', 'tablet')} and ${device('max', 'laptop')} {
-		flex-direction: row;
-		justify-content: space-evenly;
+	@media ${device('min', 'tablet')} {
+		align-items: center;
 	}
 
 	@media ${device('min', 'laptop')} {
 		flex-direction: row;
+		justify-content: center;
 		font-size: ${rem(20)};
 		width: 80rem;
 		margin: 0 auto ${rem(48)};

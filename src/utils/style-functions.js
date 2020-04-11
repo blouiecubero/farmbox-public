@@ -37,8 +37,9 @@ export const gap = (breakpoint) => gaps[breakpoint];
 export const columnWidth = (breakpoint) => columnWidths[breakpoint];
 export const contentWidth = (breakpoint, columnNum = null) => {
 	if (columnNum === null) {
-		column(breakpoint);
-	}
+		return column(breakpoint);
+	} 
+	
 	return columnWidth(breakpoint) * columnNum + gap(breakpoint) * (columnNum - 1);
 };
 

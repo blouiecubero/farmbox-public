@@ -15,7 +15,7 @@ const TitleBlock = styled.div`
 	}
 
 	@media ${device('min', 'laptop')} {
-    grid-column: ${setColumns(1, 5)};
+    grid-column: ${setColumns(1, 6)};
 	}
 `;
 

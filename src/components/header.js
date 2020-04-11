@@ -9,13 +9,13 @@ import { MdMenu, MdShoppingBasket } from 'react-icons/md';
 import { ArrowDown } from '../utils/icons';
 
 const NavBody = styled.div`
-	background: ${themeColors.main};
-	color: ${themeColors.white};
+	background: ${themeColors.white};
+	color: ${themeColors.main};
 	padding: ${rem(12)};
 
-	@media ${device('min', 'tablet')} and ${device('max', 'desktopL')} {
-		background: ${themeColors.white};
+	@media ${device('min', 'laptop')} and ${device('max', 'desktop')} {
 		color: ${themeColors.text};
+		padding: ${rem(12)} 0;
 		box-shadow: 0 2px 2px 0 rgba(220, 220, 220, 0.4);
 	}
 `;
@@ -44,9 +44,16 @@ const DesktopNavBody = styled.div`
 	justify-content: space-between;
 	align-items: center;
 
-	@media ${device('min', 'laptop')} and ${device('max', 'laptopL')} {
-		padding: 0 ${rem(30)};
+	@media ${device('min', 'laptop')} {
+		padding: 0 ${rem(54)};
 	}
+
+	@media ${device('min', 'laptopL')} {
+		padding: 0 ${rem(264)};	
+	}
+	/* @media ${device('min', 'laptop')} and ${device('max', 'laptopL')} {
+		padding: 0 ${rem(30)};
+	} */
 `;
 
 const LogoH1 = styled.h1`
