@@ -91,7 +91,7 @@ const Header = ({ siteTitle }) => (
 		<MobileMenu>
 			<MobileBlock>
 				<MenuBtn />
-				<Image margin={"auto"} width={`${rem(40)}`} height={`${rem(40)}`} borderRadius={'100%'} imageName={'farmbox-logo'} />
+				<Image margin={"auto"} width={`${rem(40)}`} height={`${rem(40)}`} borderRadius={'100%'} imageName={'farmbox-logo-mobile'} />
 			</MobileBlock>
 			
 		</MobileMenu>
