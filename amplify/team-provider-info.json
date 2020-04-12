@@ -11,5 +11,18 @@
             "StackId": "arn:aws:cloudformation:ap-southeast-1:294054356728:stack/amplify-farmbox-dev-184946/29ef5ec0-7be2-11ea-b4c8-06ab84d815ba",
             "AmplifyAppId": "dodmsmbr2w3kb"
         }
+    },
+    "prod": {
+        "awscloudformation": {
+            "AuthRoleName": "amplify-farmbox-prod-104235-authRole",
+            "UnauthRoleArn": "arn:aws:iam::294054356728:role/amplify-farmbox-prod-104235-unauthRole",
+            "AuthRoleArn": "arn:aws:iam::294054356728:role/amplify-farmbox-prod-104235-authRole",
+            "Region": "ap-southeast-1",
+            "DeploymentBucketName": "amplify-farmbox-prod-104235-deployment",
+            "UnauthRoleName": "amplify-farmbox-prod-104235-unauthRole",
+            "StackName": "amplify-farmbox-prod-104235",
+            "StackId": "arn:aws:cloudformation:ap-southeast-1:294054356728:stack/amplify-farmbox-prod-104235/462c5e50-7c67-11ea-9181-0a43e1cd1fda",
+            "AmplifyAppId": "dodmsmbr2w3kb"
+        }
     }
 }
