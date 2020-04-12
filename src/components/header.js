@@ -7,6 +7,7 @@ import { MobileMenu, DesktopMenu, device } from '../utils/device-sizes';
 import { rem } from '../utils/style-functions';
 import { MdMenu, MdShoppingBasket } from 'react-icons/md';
 import { ArrowDown } from '../utils/icons';
+import Image from './image';
 
 const NavBody = styled.div`
 	background: ${themeColors.white};
@@ -80,17 +81,27 @@ const TextBlock = styled.div`
 	align-items: center;
 `;
 
+const MobileBlock = styled.div`
+	display: flex;
+	align-items: center;
+`
+
 const Header = ({ siteTitle }) => (
 	<NavBody className="header">
 		<MobileMenu>
-			<MenuBtn />
+			<MobileBlock>
+				<MenuBtn />
+				<Image margin={"auto"} width={`${rem(40)}`} height={`${rem(40)}`} borderRadius={'100%'} imageName={'farmbox-logo'} />
+			</MobileBlock>
+			
 		</MobileMenu>
 		<DesktopMenu>
 			<DesktopNavBody>
 				<TextBlock>
-					<LogoH1>Farm Box</LogoH1>
+					{/* <LogoH1>Farm Box</LogoH1> */}
+					<Image width={`${rem(148)}`} height={`${rem(40)}`}  imageName={'farmbox-logo-desktop'} />
+
 					<NavText>
-						<NavLink to="/fruits">FRUITS</NavLink>
 						<ArrowDown />
 					</NavText>
 					<NavText>

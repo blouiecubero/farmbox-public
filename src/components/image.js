@@ -2,7 +2,7 @@ import React from "react"
 import { graphql, StaticQuery } from "gatsby"
 import Img from "gatsby-image"
 
-const Image = ({ imageName, alt, width = "50px", height = "50px", borderRadius="0px" }) => (
+const Image = ({ imageName, alt, width = "50px", height = "50px", borderRadius="0px", margin="none" }) => (
   <StaticQuery
     query={graphql`
       query {
@@ -32,7 +32,7 @@ const Image = ({ imageName, alt, width = "50px", height = "50px", borderRadius="
       const imageSizes = image.node.childImageSharp.sizes
       return (
         <Img
-          style={{ width: width, height: height,  borderRadius }}
+          style={{ width, height,  borderRadius, margin }}
           alt={alt}
           sizes={imageSizes}
         />
