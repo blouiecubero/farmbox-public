@@ -16,5 +16,12 @@
 				}
 			}
 		}
+	},
+	"auth": {
+		"farmbox99c2d310": {
+			"service": "Cognito",
+			"providerPlugin": "awscloudformation",
+			"dependsOn": []
+		}
 	}
 }
