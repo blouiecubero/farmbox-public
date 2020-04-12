@@ -23,7 +23,6 @@ const CategoriesBlock = styled.div`
   display: block;
   grid-column: 1 / -1;
   margin-top: ${rem(24)};
-  overflow: hidden;
 `;
 
 const ProductContainer = styled.div`
