@@ -23,13 +23,18 @@ const CategoriesBlock = styled.div`
   display: block;
   grid-column: 1 / -1;
   margin-top: ${rem(24)};
+  overflow: hidden;
 `;
 
 const ProductContainer = styled.div`
   display: flex;
 
-  @media ${device('min', 'mobileS')} and ${device('max', 'tablet')} {
-    overflow: hidden;
+  @media ${device('min', 'mobileS')} and ${device('max', 'laptop')} {
+    overflow-x: auto;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
 	}
 `;
 
