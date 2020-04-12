@@ -1,0 +1,10 @@
+type Products @model {
+  brand: String,
+  category: String,
+  weight: Float!,
+  price: Float!,
+  productName: String!,
+  size: Float!,
+  uniqueItemName: String,
+  unit: String,
+}

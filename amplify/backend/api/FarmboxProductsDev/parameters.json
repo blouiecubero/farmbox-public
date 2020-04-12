@@ -1,0 +1,5 @@
+{
+    "AppSyncApiName": "FarmboxProductsDev",
+    "DynamoDBBillingMode": "PAY_PER_REQUEST",
+    "DynamoDBEnableServerSideEncryption": "false"
+}

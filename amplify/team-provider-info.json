@@ -1,0 +1,15 @@
+{
+    "dev": {
+        "awscloudformation": {
+            "AuthRoleName": "amplify-farmbox-dev-184946-authRole",
+            "UnauthRoleArn": "arn:aws:iam::294054356728:role/amplify-farmbox-dev-184946-unauthRole",
+            "AuthRoleArn": "arn:aws:iam::294054356728:role/amplify-farmbox-dev-184946-authRole",
+            "Region": "ap-southeast-1",
+            "DeploymentBucketName": "amplify-farmbox-dev-184946-deployment",
+            "UnauthRoleName": "amplify-farmbox-dev-184946-unauthRole",
+            "StackName": "amplify-farmbox-dev-184946",
+            "StackId": "arn:aws:cloudformation:ap-southeast-1:294054356728:stack/amplify-farmbox-dev-184946/29ef5ec0-7be2-11ea-b4c8-06ab84d815ba",
+            "AmplifyAppId": "dodmsmbr2w3kb"
+        }
+    }
+}
