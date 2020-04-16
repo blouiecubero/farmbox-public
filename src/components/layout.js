@@ -5,56 +5,81 @@
  * See: https://www.gatsbyjs.org/docs/use-static-query/
  */
 
-import React from 'react';
-import PropTypes from 'prop-types';
-import { useStaticQuery, graphql } from 'gatsby';
+import React, { useState } from "react"
+import PropTypes from "prop-types"
+import { useStaticQuery, graphql } from "gatsby"
 
-import styled from 'styled-components';
-import { device } from '../utils/device-sizes';
-import { rem, breakpoints, column, contentWidth, getGap } from '../utils/style-functions';
+import styled from "styled-components"
+import { device } from "../utils/device-sizes"
+import {
+  rem,
+  breakpoints,
+  column,
+  contentWidth,
+  getGap,
+} from "../utils/style-functions"
 
-import Header from './header';
 
-// const Body = styled.div`
-// 	display: grid;
+import Header from "./header"
+import { SideBar } from "../utils/sidebar"
 
-// 	@media ${device('min', 'laptop')} {
-// 		margin: 0 10%;
-// 		grid-template-columns: repeat(${column('desktop')}, 1fr);
-// 		grid-column-gap: ${getGap('desktop')};
-// 	}
-// `;
-
-// const PageContainer = styled.div`grid-column: 1 / span 12;`;
+const OpacityLayer = styled.div`
+  background: black;
+  opacity: ${({ show }) => (show ? "0.75" : "0")};
+  position: fixed;
+  height: 100vh;
+  width: 100vw;
+  z-index: 1;
+  transition: opacity 0.3s ease-in-out;
+  -webkit-transition: opacity 0.3s ease-in-out;
+`
 
 const Layout = ({ children }) => {
-	const data = useStaticQuery(graphql`
-		query SiteTitleQuery {
-			site {
-				siteMetadata {
-					title
-				}
-			}
-		}
-	`);
+  const data = useStaticQuery(graphql`
+    query SiteTitleQuery {
+      site {
+        siteMetadata {
+          title
+        }
+      }
+    }
+  `)
 
-	return (
-		<>
-			<Header siteTitle={data.site.siteMetadata.title} />
-			<div>
-				<main>{children}</main>
-				{/* <footer>
+  const [showSideBar, toggleShowSideBar] = useState(false)
+
+  return (
+    <>
+      <SideBar show={showSideBar} />
+      {/* <button
+        style={{
+          float: "right",
+          "z-index": "1000",
+          position: "absolute",
+          right: 0,
+        }}
+        onClick={() => toggleShowSideBar(!showSideBar)}
+      > */}
+        click me!
+      </button>
+      <OpacityLayer show={showSideBar} />
+      <div>
+        <Header siteTitle={data.site.siteMetadata.title} />
+
+        <div>
+          <main>{children}</main>
+          {/* <footer>
           © {new Date().getFullYear()}, Built with
           {` `}
           <a href="https://www.gatsbyjs.org">Gatsby</a>
         </footer> */}
-			</div>
-		</>
-	);
-};
+        </div>
+      </div>
+    </>
+  )
+}
 
 Layout.propTypes = {
-	children: PropTypes.node.isRequired
-};
+  children: PropTypes.node.isRequired,
+}
 
-export default Layout;
+export default Layout

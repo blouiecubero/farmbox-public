@@ -1,6 +1,6 @@
 export const themeColors = {
-	main: '#FF8A00',
-	secondary: '#FF8A00',
+	main: '#D93B3B',
+	secondary: '#8DC63F',
 	white: '#FFFFFF',
 	text: '#555555',
 	btnDarkGreen: '#8DC63F',
