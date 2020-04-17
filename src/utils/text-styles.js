@@ -1,6 +1,8 @@
 import styled from 'styled-components';
 import { device } from './device-sizes';
 import { rem } from './style-functions';
+import { Link } from "gatsby"
+import { themeColors } from "./theme"
 
 export const CustH3 = styled.h3`
 	font-size: ${rem(20)};
@@ -28,3 +30,32 @@ export const CustLabel = styled.label`
 		font-size: ${rem(20)};
 	}
 `;
+
+export const NavText = styled.p`
+  font-size: ${rem(16)};
+  margin: 0;
+  padding-left: ${rem(24)};
+  display: flex;
+  align-items: center;
+  line-height: ${rem(48)};
+`
+
+export const NavLink = styled(Link)`
+  color: ${themeColors.white};
+	text-decoration: none;
+	
+	@media ${device("min", "tablet")} and ${device("max", "desktopL")} {
+		color: ${themeColors.text};
+	}
+`
+
+
+export const LogoH1 = styled.h1`
+	font-size: ${rem(24)};
+	margin: 0;
+	padding-left: ${rem(48)};
+
+	@media ${device("min", "laptop")} and ${device("max", "desktop")} {
+		padding-left: 0;
+	}
+`
