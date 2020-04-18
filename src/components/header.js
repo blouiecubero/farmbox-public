@@ -80,6 +80,7 @@ const Header = ({ toggleSidebar }) => {
             />
 
             <NavText>
+              <NavLink to="#">FRUITS</NavLink> 
               <ArrowDown />
             </NavText>
             <NavText>
