@@ -1,12 +1,12 @@
 import { Component } from "react"
-import ReactDOM from 'react-dom';
-const modalRoot = document.getElementById("single-modal")
+import ReactDOM from "react-dom"
+const modalRoot = typeof document !== "null" ? document.getElementById("single-modal") : null
 
 class ModalPortal extends Portal {
   constructor(props) {
     super(props)
     this.modalRoot = modalRoot
-    this.el = document.createElement("div")
+    this.el = typeof document !== "null" ? document.createElement("div") : null
   }
 
   componentDidMount() {
@@ -26,7 +26,11 @@ class ModalPortal extends Portal {
   }
 
   render() {
-    return ReactDOM.createPortal(this.props.children, this.el)
+    if (this.el) {
+      return ReactDOM.createPortal(this.props.children, this.el)
+    } else {
+      return null
+    }
   }
 }
 

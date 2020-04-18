@@ -8,9 +8,6 @@ import { MobileMenu, DesktopMenu, device } from "../utils/device-sizes"
 import { rem } from "../utils/style-functions"
 import { ArrowDown, MenuBtn, BasketBtn } from "../utils/icons"
 import Image from "./image"
-import SideBarPortal from "../utils/portals/sidebar-portal"
-import SideBar from "../utils/sidebar"
-import MobileSideBarMenu from "./sidebar-content/menu"
 import { toggleSidebar } from "../state/controls/controls-actions"
 import { NavText, NavLink} from "../utils/text-styles"
 
@@ -62,11 +59,6 @@ const Header = ({ toggleSidebar }) => {
       <MobileMenu>
         <MobileBlock>
           <MenuBtn onClick={() => toggleSidebar()} />
-          <SideBarPortal>
-            <SideBar>
-              <MobileSideBarMenu />
-            </SideBar>
-          </SideBarPortal>
 
           <Image
             margin={"auto"}
