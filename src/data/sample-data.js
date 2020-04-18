@@ -1,7 +1,7 @@
 const PRODUCT_DATA = [
 	{
 		category: 'Apples',
-		image: 'https://via.placeholder.com/132',
+		image: 'https://farmbox-assets.s3-ap-southeast-1.amazonaws.com/category-apple.png',
 		items: [
 			{
 				name: 'Fresh Fuji Apples',
@@ -10,7 +10,7 @@ const PRODUCT_DATA = [
 				weight_unit: 'g',
 				quantity: '8',
 				price: 500,
-				image: 'https://via.placeholder.com/300x165'
+				image: 'https://farmbox-assets.s3-ap-southeast-1.amazonaws.com/menu-box-of-apples.png'
 			},
 			{
 				name: 'Fresh Fuji Apples',
@@ -19,7 +19,7 @@ const PRODUCT_DATA = [
 				weight_unit: 'g',
 				quantity: '8',
 				price: 500,
-				image: 'https://via.placeholder.com/300x165'
+				image: 'https://farmbox-assets.s3-ap-southeast-1.amazonaws.com/menu-box-of-apples.png'
 			},
 			{
 				name: 'Fresh Fuji Apples',
@@ -28,13 +28,13 @@ const PRODUCT_DATA = [
 				weight_unit: 'g',
 				quantity: '8',
 				price: 500,
-				image: 'https://via.placeholder.com/300x165'
+				image: 'https://farmbox-assets.s3-ap-southeast-1.amazonaws.com/menu-box-of-apples.png'
 			}
 		]
 	},
 	{
 		category: 'Lemons',
-		image: 'https://via.placeholder.com/132',
+		image: 'https://farmbox-assets.s3-ap-southeast-1.amazonaws.com/menu-box-of-apples.png',
 		items: [
 			{
 				name: 'Lemon',
@@ -43,7 +43,7 @@ const PRODUCT_DATA = [
 				weight_unit: 'g',
 				quantity: '8',
 				price: 500,
-				image: 'https://via.placeholder.com/300x165'
+				image: 'https://farmbox-assets.s3-ap-southeast-1.amazonaws.com/menu-box-of-lemons.png'
 			}
 		]
 	},
@@ -58,7 +58,7 @@ const PRODUCT_DATA = [
 				weight_unit: 'g',
 				quantity: '8',
 				price: 500,
-				image: 'https://via.placeholder.com/300x165'
+				image: 'https://farmbox-assets.s3-ap-southeast-1.amazonaws.com/menu-box-of-grapes.png'
 			},
 			{
 				name: 'Imported Australian Grapes',
@@ -67,7 +67,7 @@ const PRODUCT_DATA = [
 				weight_unit: 'g',
 				quantity: '8',
 				price: 500,
-				image: 'https://via.placeholder.com/300x165'
+				image: 'https://farmbox-assets.s3-ap-southeast-1.amazonaws.com/menu-box-of-grapes-2.png'
 			}
 		]
 	}
