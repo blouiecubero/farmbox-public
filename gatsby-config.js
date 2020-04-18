@@ -1,3 +1,7 @@
+import awsmobile from "./src/aws-exports"
+const graphqlUrl = awsmobile.aws_appsync_graphqlEndpoint || process.env["GRAPHQL_ENDPOINT"]
+const apiKey = awsmobile.aws_appsync_apiKey || process.env["API_KEY"]
+
 module.exports = {
   siteMetadata: {
     title: `FarmBox`,
@@ -41,6 +45,19 @@ module.exports = {
       },
     },
     `gatsby-plugin-styled-components`,
+    `babel-preset-gatsby`,
+    `gatsby-plugin-lodash`,
+    {
+      resolve: `gatsby-source-graphql`,
+      options: {
+        typeName: 'Products',
+        fieldName: 'products',
+        url: `${graphqlUrl}`,
+        headers: {
+          'x-api-key': `${apiKey}`
+        }
+      }
+    }
     // this (optional) plugin enables Progressive Web App + Offline functionality
     // To learn more, visit: https://gatsby.dev/offline
     // `gatsby-plugin-offline`,

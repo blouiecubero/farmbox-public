@@ -3,14 +3,16 @@
 
 export const getProducts = `query GetProducts($id: ID!) {
   getProducts(id: $id) {
-    brand
-    category
-    weight
-    price
-    productName
-    size
-    uniqueItemName
-    unit
+    Brand
+    Category
+    Weight
+    Price
+    ProductName
+    GroupingType
+    Size
+    UniqueItemName
+    Unit
+    ImageUrl
   }
 }
 `;
@@ -21,14 +23,16 @@ export const listProductss = `query ListProductss(
 ) {
   listProductss(filter: $filter, limit: $limit, nextToken: $nextToken) {
     items {
-      brand
-      category
-      weight
-      price
-      productName
-      size
-      uniqueItemName
-      unit
+      Brand
+      Category
+      Weight
+      Price
+      ProductName
+      GroupingType
+      Size
+      UniqueItemName
+      Unit
+      ImageUrl
     }
     nextToken
   }

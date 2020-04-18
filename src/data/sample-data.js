@@ -1,73 +1,73 @@
 const PRODUCT_DATA = [
 	{
-		category: 'Apples',
-		image: 'https://farmbox-assets.s3-ap-southeast-1.amazonaws.com/category-apple.png',
+		category: "Apples",
+		ImageUrl: "https://farmbox-assets.s3-ap-southeast-1.amazonaws.com/category-apple.png",
 		items: [
 			{
-				name: 'Fresh Fuji Apples',
-				grouping_type: 'box',
-				weight: '500',
-				weight_unit: 'g',
-				quantity: '8',
-				price: 500,
-				image: 'https://farmbox-assets.s3-ap-southeast-1.amazonaws.com/menu-box-of-apples.png'
+				ProductName: "Fresh Fuji Apples",
+				GroupingType: "box",
+				Weight: "500",
+				Unit: "g",
+				Size: 8,
+				Price: 500,
+				ImageUrl: "https://farmbox-assets.s3-ap-southeast-1.amazonaws.com/menu-box-of-apples.png"
 			},
 			{
-				name: 'Fresh Fuji Apples',
-				grouping_type: 'box',
-				weight: '500',
-				weight_unit: 'g',
-				quantity: '8',
-				price: 500,
-				image: 'https://farmbox-assets.s3-ap-southeast-1.amazonaws.com/menu-box-of-apples.png'
+				ProductName: "Fresh Fuji Apples",
+				GroupingType: "box",
+				Weight: "500",
+				Unit: "g",
+				Size: 8,
+				Price: 500,
+				ImageUrl: "https://farmbox-assets.s3-ap-southeast-1.amazonaws.com/menu-box-of-apples.png"
 			},
 			{
-				name: 'Fresh Fuji Apples',
-				grouping_type: 'box',
-				weight: '500',
-				weight_unit: 'g',
-				quantity: '8',
-				price: 500,
-				image: 'https://farmbox-assets.s3-ap-southeast-1.amazonaws.com/menu-box-of-apples.png'
+				ProductName: "Fresh Fuji Apples",
+				GroupingType: "box",
+				Weight: "500",
+				Unit: "g",
+				Size: 8,
+				Price: 500,
+				ImageUrl: "https://farmbox-assets.s3-ap-southeast-1.amazonaws.com/menu-box-of-apples.png"
 			}
 		]
 	},
 	{
-		category: 'Lemons',
-		image: 'https://farmbox-assets.s3-ap-southeast-1.amazonaws.com/menu-box-of-apples.png',
+		category: "Lemons",
+		ImageUrl: "https://farmbox-assets.s3-ap-southeast-1.amazonaws.com/menu-box-of-apples.png",
 		items: [
 			{
-				name: 'Lemon',
-				grouping_type: 'box',
-				weight: '500',
-				weight_unit: 'g',
-				quantity: '8',
-				price: 500,
-				image: 'https://farmbox-assets.s3-ap-southeast-1.amazonaws.com/menu-box-of-lemons.png'
+				ProductName: "Lemon",
+				GroupingType: "box",
+				Weight: "500",
+				Unit: "g",
+				Size: 8,
+				Price: 500,
+				ImageUrl: "https://farmbox-assets.s3-ap-southeast-1.amazonaws.com/menu-box-of-lemons.png"
 			}
 		]
 	},
 	{
-		category: 'Grapes',
-		image: 'https://via.placeholder.com/132',
+		category: "Grapes",
+		ImageUrl: "https://via.placeholder.com/132",
 		items: [
 			{
-				name: 'Imported USA Grapes',
-				grouping_type: 'weight',
-				weight: '500',
-				weight_unit: 'g',
-				quantity: '8',
-				price: 500,
-				image: 'https://farmbox-assets.s3-ap-southeast-1.amazonaws.com/menu-box-of-grapes.png'
+				ProductName: "Imported USA Grapes",
+				GroupingType: "Weight",
+				Weight: "500",
+				Unit: "g",
+				Size: 8,
+				Price: 500,
+				ImageUrl: "https://farmbox-assets.s3-ap-southeast-1.amazonaws.com/menu-box-of-grapes.png"
 			},
 			{
-				name: 'Imported Australian Grapes',
-				grouping_type: 'weight',
-				weight: '500',
-				weight_unit: 'g',
-				quantity: '8',
-				price: 500,
-				image: 'https://farmbox-assets.s3-ap-southeast-1.amazonaws.com/menu-box-of-grapes-2.png'
+				ProductName: "Imported Australian Grapes",
+				GroupingType: "Weight",
+				Weight: "500",
+				Unit: "g",
+				Size: 8,
+				Price: 500,
+				ImageUrl: "https://farmbox-assets.s3-ap-southeast-1.amazonaws.com/menu-box-of-grapes-2.png"
 			}
 		]
 	}

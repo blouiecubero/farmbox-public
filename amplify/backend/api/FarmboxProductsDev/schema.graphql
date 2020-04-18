@@ -1,10 +1,12 @@
 type Products @model {
-  brand: String,
-  category: String,
-  weight: Float!,
-  price: Float!,
-  productName: String!,
-  size: Float!,
-  uniqueItemName: String,
-  unit: String,
+  Brand: String,
+  Category: String,
+  Weight: String!,
+  Price: Float!,
+  ProductName: String!,
+  GroupingType: String,
+  Size: Float!,
+  UniqueItemName: String,
+  Unit: String,
+  ImageUrl: String
 }
