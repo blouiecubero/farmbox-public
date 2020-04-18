@@ -6,6 +6,7 @@ const SideBar = styled.div`
 	height: 100%;
     width: 100%;
     background: white;
+    top: 0;
 	position: fixed;
 	z-index: 99;
     transition: transform 0.3s ease-in-out;

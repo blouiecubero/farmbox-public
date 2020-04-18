@@ -2,18 +2,12 @@ import React from "react"
 import PropTypes from "prop-types"
 import { useStaticQuery, graphql } from "gatsby"
 import { connect } from "react-redux"
-import { controls } from "../state"
+
+import SideBarPortal from "../utils/portals/sidebar-portal"
+import SideBar from "../utils/sidebar"
+import MobileSideBarMenu from "./sidebar-content/menu"
 
 import styled from "styled-components"
-import { device } from "../utils/device-sizes"
-import {
-  rem,
-  breakpoints,
-  column,
-  contentWidth,
-  getGap,
-} from "../utils/style-functions"
-
 
 import Header from "./header"
 
@@ -40,6 +34,11 @@ const Layout = ({ children, controls }) => {
   `)
   return (
     <>
+      <SideBarPortal>
+        <SideBar>
+          <MobileSideBarMenu />
+        </SideBar>
+      </SideBarPortal>
       <OpacityLayer show={controls.openSideBar} />
       <div>
         <Header siteTitle={data.site.siteMetadata.title} />
@@ -61,8 +60,8 @@ Layout.propTypes = {
   children: PropTypes.node.isRequired,
 }
 
-const mapStateToProps = ({controls}) => {
-	return {controls}
+const mapStateToProps = ({ controls }) => {
+  return { controls }
 }
 
 export default connect(mapStateToProps)(Layout)

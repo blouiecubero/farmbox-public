@@ -1,8 +1,8 @@
 module.exports = {
   siteMetadata: {
-    title: `Gatsby Default Starter`,
-    description: `Kick off your next, great Gatsby project with this default starter. This barebones starter ships with the main Gatsby configuration files you might need.`,
-    author: `@gatsbyjs`,
+    title: `FarmBox`,
+    description: `Farm to table Fruits at your Doorstep!`,
+    author: `@farmbox`,
   },
   plugins: [
     `gatsby-plugin-react-helmet`,
@@ -15,6 +15,13 @@ module.exports = {
     },
     `gatsby-transformer-sharp`,
     `gatsby-plugin-sharp`,
+    {
+      resolve: `gatsby-plugin-portal`,
+      options: {
+        key: 'sidebar-modal',
+        id: 'sidebar-modal',        
+      },
+    },
     {
       resolve: `gatsby-plugin-manifest`,
       options: {

@@ -65,7 +65,7 @@ const HomePageBody = styled.div`
 `;
 
 const IndexPage = () => (
-	<>
+	<Layout>
 		<SEO title="Home" />
 
 		<Banner>
@@ -91,7 +91,7 @@ const IndexPage = () => (
 			{/* ! conflicting designs, need to clarify ! */}
 			<ShowCategories />
 		</HomePageBody>
-	</>
+	</Layout>
 );
 
 export default IndexPage;

@@ -1,12 +1,14 @@
 import { Component } from "react"
-import ReactDOM from 'react-dom';
-const modalRoot = document.getElementById("sidebar")
+import ReactDOM from "react-dom"
+const modalRoot =
+  typeof document !== "undefined" ? document.getElementById("sidebar-modal") : null
 
 class SideBarPortal extends Component {
   constructor(props) {
     super(props)
     this.modalRoot = modalRoot
-    this.el = document.createElement("div")
+    this.el =
+      typeof document !== "undefined" ? document.createElement("div") : null
   }
 
   componentDidMount() {
@@ -26,7 +28,11 @@ class SideBarPortal extends Component {
   }
 
   render() {
-    return ReactDOM.createPortal(this.props.children, this.el)
+    if (this.el) {
+      return ReactDOM.createPortal(this.props.children, this.el)
+    } else {
+      return null
+    }
   }
 }
 
