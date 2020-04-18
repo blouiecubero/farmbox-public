@@ -7,6 +7,8 @@ import ProductCard from './product-card';
 import { device } from '../utils/device-sizes';
 import { rem, setColumns } from '../utils/style-functions';
 import { CustH3, CustH4, CustLabel } from '../utils/text-styles';
+import { graphql } from "gatsby"
+import _ from "lodash"
 
 const TitleBlock = styled.div`
   margin: ${rem(12)} 0;
@@ -37,8 +39,9 @@ const ProductContainer = styled.div`
 	}
 `;
 
-const ShowCategories = () => {
-  const products = useContext(ProductContext);
+const ShowCategories = ({products}) => {
+  const groupedProuct = _.groupBy(products, "Category")
+
   return (
     <>
       <TitleBlock>
@@ -49,8 +52,8 @@ const ShowCategories = () => {
       </TitleBlock>
 
       {
-        products.map(categories => {
-          const { items, category } = categories;
+        Object.keys(groupedProuct).map(category => {
+          const items = groupedProuct[category];
           return (
             <CategoriesBlock key={category}>
               <CustH3>{category}</CustH3>

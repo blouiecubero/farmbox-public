@@ -29,21 +29,21 @@ const MiscDetailsContainer = styled.div`
 
 
 const ProductCard = ({ items, item }) => {
-  const { name, image, grouping_type, price, quantity, weight, weight_unit } = item
+  const { ProductName, ImageUrl, GroupingType, Price, Size, Weight, Unit } = item
   return (
     <ProductCardContainer>
       {/* <Image width={`${rem(288)}`} height={`${rem(165)}`} borderRadius={'4px'} imageName={'gatsby-icon.png'} /> */}
       <ImageContainer items={items} >
-        <img src={image} style={{ objectFit: 'cover', width: '100%', height: '100%', borderRadius: `${rem(8)}` }} />
+        <img src={ImageUrl} style={{ objectFit: 'cover', width: '100%', height: '100%', borderRadius: `${rem(8)}` }} />
       </ImageContainer>
-      <CustH4 style={{ marginTop: `${rem(8)}` }}>{name}</CustH4>
+      <CustH4 style={{ marginTop: `${rem(8)}` }}>{ProductName}</CustH4>
       <MiscDetailsContainer>
         <div>
           <span>
-            {grouping_type.charAt(0).toUpperCase() + grouping_type.slice(1)} of {quantity}pcs • {weight}{weight_unit}
+            {GroupingType.charAt(0).toUpperCase() + GroupingType.slice(1)} of {Size}pcs • {Weight}{Unit}
           </span>
           <span style={{ display: 'block', color: '#D93B3B', fontWeight: 'bold', marginTop: `${rem(4)}` }}>
-            PHP {price}
+            PHP {Price}
           </span>
         </div>
         <PlusMinusBtn>+</PlusMinusBtn>

@@ -6,8 +6,10 @@
   "author": "Brian Louie Cubero <blouiecubero@gmail.com>",
   "dependencies": {
     "babel-plugin-styled-components": "^1.10.7",
+    "esm": "^3.2.25",
     "gatsby": "^2.20.4",
     "gatsby-image": "^2.2.44",
+    "gatsby-plugin-lodash": "^3.2.3",
     "gatsby-plugin-manifest": "^2.3.5",
     "gatsby-plugin-offline": "^3.0.41",
     "gatsby-plugin-portal": "^1.0.7",
@@ -15,7 +17,9 @@
     "gatsby-plugin-sharp": "^2.5.6",
     "gatsby-plugin-styled-components": "^3.2.1",
     "gatsby-source-filesystem": "^2.1.56",
+    "gatsby-source-graphql": "^2.4.2",
     "gatsby-transformer-sharp": "^2.4.6",
+    "lodash": "^4.17.15",
     "prop-types": "^15.7.2",
     "react": "^16.12.0",
     "react-dom": "^16.12.0",
@@ -37,13 +41,11 @@
   ],
   "license": "MIT",
   "scripts": {
-    "build": "gatsby build",
-    "develop": "GATSBY_GRAPHQL_IDE=playground gatsby develop",
-    "format": "prettier --write \"**/*.{js,jsx,json,md}\"",
+    "build": "npx --node-arg '-r esm' gatsby build",
+    "develop": " GATSBY_GRAPHQL_IDE=playground npx --node-arg '-r esm' gatsby develop",
     "start": "npm run develop",
-    "serve": "gatsby serve",
-    "clean": "gatsby clean",
-    "test": "echo \"Write tests! -> https://gatsby.dev/unit-testing\" && exit 1"
+    "serve": "npx --node-arg '-r esm' gatsby serve",
+    "clean": "gatsby clean"
   },
   "repository": {
     "type": "git",

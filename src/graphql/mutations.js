@@ -6,14 +6,16 @@ export const createProducts = `mutation CreateProducts(
   $condition: ModelProductsConditionInput
 ) {
   createProducts(input: $input, condition: $condition) {
-    brand
-    category
-    weight
-    price
-    productName
-    size
-    uniqueItemName
-    unit
+    Brand
+    Category
+    Weight
+    Price
+    ProductName
+    GroupingType
+    Size
+    UniqueItemName
+    Unit
+    ImageUrl
   }
 }
 `;
@@ -22,14 +24,16 @@ export const updateProducts = `mutation UpdateProducts(
   $condition: ModelProductsConditionInput
 ) {
   updateProducts(input: $input, condition: $condition) {
-    brand
-    category
-    weight
-    price
-    productName
-    size
-    uniqueItemName
-    unit
+    Brand
+    Category
+    Weight
+    Price
+    ProductName
+    GroupingType
+    Size
+    UniqueItemName
+    Unit
+    ImageUrl
   }
 }
 `;
@@ -38,14 +42,16 @@ export const deleteProducts = `mutation DeleteProducts(
   $condition: ModelProductsConditionInput
 ) {
   deleteProducts(input: $input, condition: $condition) {
-    brand
-    category
-    weight
-    price
-    productName
-    size
-    uniqueItemName
-    unit
+    Brand
+    Category
+    Weight
+    Price
+    ProductName
+    GroupingType
+    Size
+    UniqueItemName
+    Unit
+    ImageUrl
   }
 }
 `;

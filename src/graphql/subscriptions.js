@@ -3,40 +3,46 @@
 
 export const onCreateProducts = `subscription OnCreateProducts {
   onCreateProducts {
-    brand
-    category
-    weight
-    price
-    productName
-    size
-    uniqueItemName
-    unit
+    Brand
+    Category
+    Weight
+    Price
+    ProductName
+    GroupingType
+    Size
+    UniqueItemName
+    Unit
+    ImageUrl
   }
 }
 `;
 export const onUpdateProducts = `subscription OnUpdateProducts {
   onUpdateProducts {
-    brand
-    category
-    weight
-    price
-    productName
-    size
-    uniqueItemName
-    unit
+    Brand
+    Category
+    Weight
+    Price
+    ProductName
+    GroupingType
+    Size
+    UniqueItemName
+    Unit
+    ImageUrl
   }
 }
 `;
 export const onDeleteProducts = `subscription OnDeleteProducts {
   onDeleteProducts {
-    brand
-    category
-    weight
-    price
-    productName
-    size
-    uniqueItemName
-    unit
+    Brand
+    Category
+    Weight
+    Price
+    ProductName
+    GroupingType
+    Size
+    UniqueItemName
+    Unit
+    ImageUrl
   }
 }
 `;
