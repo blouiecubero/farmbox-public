@@ -1,88 +1,18 @@
 import React from 'react';
-import { Link, graphql } from 'gatsby';
+import { graphql } from 'gatsby';
+import { Router, Link } from '@reach/router';
+import ProductPage from './products';
 
 import Layout from '../components/layout';
-import SEO from '../components/seo';
-import styled from 'styled-components';
-import { ArrowDown } from '../utils/icons';
-import { MobileMenu, DesktopMenu, device } from '../utils/device-sizes';
-import { rem, breakpoints, column, contentWidth, getGap } from '../utils/style-functions';
-import PitchBlock from '../components/pitch-block';
-import ShowCategories from '../components/show-categories';
 
-const Banner = styled.div`
-    background: rgba(255, 122, 0, 0.05);
-    width: 100%;
-    padding: ${rem(24)};
-
-    ${'' /* @media ${device("min", "laptop")} {
-    margin: 4.5rem;
-  } */};
-`;
-
-const MultiDropDown = styled.div`
-    background: white;
-    height: ${rem(40)};
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: ${rem(36)};
-`;
-
-const BannerHeader = styled.h1`
-    font-size: ${rem(24)};
-    text-align: center;
-    color: black;
-    font-weight: 800;
-    line-height: ${rem(36)};
-
-    @media ${device('min', 'laptop')} {
-        font-size: ${rem(56)};
-        width: ${rem(678)};
-        display: flex;
-        margin: ${rem(48)} auto;
-        line-height: ${rem(72)};
-    }
-`;
-
-const HomePageBody = styled.div`
-    display: grid;
-    grid-template-columns: repeat(${column('mobile')}, 1fr);
-    grid-column-gap: ${getGap('mobile')};
-
-    margin: 0 ${rem(16)};
-    padding: ${rem(12)} 0;
-
-    @media ${device('min', 'laptop')} {
-        grid-template-columns: repeat(${column('desktop')}, 1fr);
-        grid-column-gap: ${getGap('desktop')};
-        margin: 0 ${rem(54)};
-    }
-
-    @media ${device('min', 'laptopL')} {
-        margin: 0 ${rem(264)};	
-    }
-`;
-
-const IndexPage = ({data}) => (
-    <Layout>
-        <SEO title="Home" />
-
-        <Banner>
-            <BannerHeader>Farm-to-table fruits at your doorstep</BannerHeader>
-            <MobileMenu>
-                <PitchBlock />
-            </MobileMenu>
-            <DesktopMenu>
-                <PitchBlock />
-            </DesktopMenu>
-        </Banner>
-        <HomePageBody>
-            <ShowCategories products={data.products.listProductss.items}/>
-        </HomePageBody>
-    </Layout>
-);
-
+const IndexPage = ({ data }) => {
+    return (
+        <Router>
+            <Layout path="/" data={data} />
+            <ProductPage path='/products/:productName' data={data} />
+        </Router>
+)
+}
 export default IndexPage;
 
 
@@ -103,4 +33,4 @@ export const query = graphql`
       }
     }
   }
-`
+`;
