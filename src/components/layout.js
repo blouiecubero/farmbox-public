@@ -2,14 +2,18 @@ import React from "react"
 import PropTypes from "prop-types"
 import { useStaticQuery, graphql } from "gatsby"
 import { connect } from "react-redux"
-
-import SideBarPortal from "../utils/portals/sidebar-portal"
-import SideBar from "../utils/sidebar"
 import MobileSideBarMenu from "./sidebar-content/menu"
+import BasketMenu from "./sidebar-content/basket"
+import _ from "lodash"
 
 import styled from "styled-components"
 
 import Header from "./header"
+
+/**
+ * OpacityLayer - This Component darkens the screen when a 
+ * sidebar is opened.
+ */
 
 const OpacityLayer = styled.div`
   background: black;
@@ -22,7 +26,12 @@ const OpacityLayer = styled.div`
   -webkit-transition: opacity 0.3s ease-in-out;
 `
 
-const Layout = ({ children, controls }) => {
+/**
+ * Layout - This Component darkens the screen when a 
+ * sidebar is opened.
+ */
+
+const Layout = ({ children, somethingIsOpen }) => {
   const data = useStaticQuery(graphql`
     query SiteTitleQuery {
       site {
@@ -34,12 +43,9 @@ const Layout = ({ children, controls }) => {
   `)
   return (
     <>
-      <SideBarPortal>
-        <SideBar>
-          <MobileSideBarMenu />
-        </SideBar>
-      </SideBarPortal>
-      <OpacityLayer show={controls.openSideBar} />
+      <MobileSideBarMenu />
+      <BasketMenu />
+      <OpacityLayer show={somethingIsOpen} />
       <div>
         <Header siteTitle={data.site.siteMetadata.title} />
 
@@ -60,8 +66,22 @@ Layout.propTypes = {
   children: PropTypes.node.isRequired,
 }
 
+/**
+ * mapStateToProps for Layout: Checks controls props if something is open 
+ * to trigger opacity in the screen.
+ * 
+ * How it works: the controls contains the toggle controls such as openMenu || openBasket.
+ * Whenever one of them are open, somethingIsOpen prop sets its value to true. Which triggers
+ * the opacity layer to darken itself.
+ */
+
 const mapStateToProps = ({ controls }) => {
-  return { controls }
+  let somethingIsOpen = false;
+
+  if (_.includes(Object.values(controls),true)) {
+    somethingIsOpen = true;
+  }
+  return { somethingIsOpen }
 }
 
 export default connect(mapStateToProps)(Layout)

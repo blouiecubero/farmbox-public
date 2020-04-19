@@ -1,6 +1,5 @@
 import React from "react"
 import { connect } from "react-redux"
-import { Link } from "gatsby"
 import styled from "styled-components"
 
 import { themeColors } from "../utils/theme"
@@ -8,7 +7,7 @@ import { MobileMenu, DesktopMenu, device } from "../utils/device-sizes"
 import { rem } from "../utils/style-functions"
 import { ArrowDown, MenuBtn, BasketBtn } from "../utils/icons"
 import Image from "./image"
-import { toggleSidebar } from "../state/controls/controls-actions"
+import { toggleMenu, toggleBasket } from "../state/controls/controls-actions"
 import { NavText, NavLink} from "../utils/text-styles"
 
 
@@ -52,13 +51,12 @@ const MobileBlock = styled.div`
   align-items: center;
 `
 
-const Header = ({ toggleSidebar }) => {
-  console.log("toggleSidebar", toggleSidebar)
+const Header = ({ toggleMenu, toggleBasket }) => {
   return (
     <NavBody className="header">
       <MobileMenu>
         <MobileBlock>
-          <MenuBtn onClick={() => toggleSidebar()} />
+          <MenuBtn onClick={() => toggleMenu()} />
 
           <Image
             margin={"auto"}
@@ -91,7 +89,7 @@ const Header = ({ toggleSidebar }) => {
             </NavText>
           </TextBlock>
           <TextBlock>
-            <BasketBtn />
+            <BasketBtn onClick={() => toggleBasket()}/>
             <NavText>
               <NavLink to="#">LOG IN</NavLink>
             </NavText>
@@ -105,4 +103,4 @@ const Header = ({ toggleSidebar }) => {
   )
 }
 
-export default connect(null, { toggleSidebar })(Header)
+export default connect(null, { toggleMenu, toggleBasket })(Header)
