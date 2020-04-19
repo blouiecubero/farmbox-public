@@ -38,6 +38,7 @@ export const NavText = styled.p`
   display: flex;
   align-items: center;
   line-height: ${rem(48)};
+  display: inline-block;
 `
 
 export const NavLink = styled(Link)`

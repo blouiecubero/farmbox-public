@@ -76,11 +76,6 @@ const Header = ({ toggleMenu, toggleBasket }) => {
               height={`${rem(40)}`}
               imageName={"farmbox-logo-desktop"}
             />
-
-            <NavText>
-              <NavLink to="#">FRUITS</NavLink> 
-              <ArrowDown />
-            </NavText>
             <NavText>
               <NavLink to="/about_us">ABOUT US</NavLink>
             </NavText>
