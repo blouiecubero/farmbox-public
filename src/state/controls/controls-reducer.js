@@ -1,7 +1,8 @@
-import {TOGGLE_SIDEBAR} from './/controls-actions'
+import {TOGGLE_MENU, TOGGLE_BASKET} from './/controls-actions'
 
 const initialState = {
-  openSideBar: false,
+  openMenu: false,
+  openBasket: false,
 }
 
 /**
@@ -11,8 +12,10 @@ const initialState = {
  */
 export default (state = initialState, action) => {
   switch (action.type) {
-    case TOGGLE_SIDEBAR:
-      return { ...state, openSideBar: !state.openSideBar }
+    case TOGGLE_MENU:
+      return { ...state, openMenu: !state.openMenu }
+    case TOGGLE_BASKET:
+      return { ...state, openBasket: !state.openBasket }
     default:
       return state
   }

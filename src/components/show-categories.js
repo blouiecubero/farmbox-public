@@ -1,14 +1,12 @@
-import React, { useContext } from 'react';
+import React from 'react';
 import styled from 'styled-components';
+import _ from "lodash"
 
-import ProductContext from '../contexts/products.context';
 import ProductCard from './product-card';
-
 import { device } from '../utils/device-sizes';
 import { rem, setColumns } from '../utils/style-functions';
-import { CustH3, CustH4, CustLabel } from '../utils/text-styles';
-import { graphql } from "gatsby"
-import _ from "lodash"
+import { CustH3, CustLabel } from '../utils/text-styles';
+
 
 const TitleBlock = styled.div`
   margin: ${rem(12)} 0;
