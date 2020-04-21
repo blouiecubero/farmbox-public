@@ -1,8 +1,7 @@
-import React, { useContext } from 'react';
-import styled from 'styled-components';
-import Image from './image';
+import React from 'react';
+import { Link } from '@reach/router';
 
-import { device } from '../utils/device-sizes';
+import styled from 'styled-components';
 import { rem } from '../utils/style-functions';
 import { CustH4, CustSpan, PriceTag } from '../utils/text-styles';
 import { PlusMinusBtn } from '../utils/buttons';
@@ -34,10 +33,10 @@ const MiscDetailsInnerContainer = styled.div`
 `
 
 const ProductCard = ({ items, item }) => {
-  const { ProductName, ImageUrl, GroupingType, Price, Size, Weight, Unit } = item
+  const { ProductName, ImageUrl, GroupingType, Price, Size, Weight, Unit } = item;
+
   return (
     <ProductCardContainer>
-      {/* <Image width={`${rem(288)}`} height={`${rem(165)}`} borderRadius={'4px'} imageName={'gatsby-icon.png'} /> */}
       <ImageContainer items={items} >
         <img src={ImageUrl} style={{ objectFit: 'cover', width: '100%', height: '100%', borderRadius: `${rem(8)}` }} />
       </ImageContainer>

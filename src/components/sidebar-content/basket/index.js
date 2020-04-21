@@ -38,7 +38,6 @@ const BasketList = styled.div`
   padding: ${rem(16)} 0;
   overflow-y: scroll;
   height: 100%;
-  ${"" /* padding-bottom: 45rem; */}
 `
 
 const BasketListBody = styled.div`
