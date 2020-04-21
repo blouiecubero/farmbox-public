@@ -12,8 +12,9 @@ const SideBar = styled.div`
     -webkit-transition: transform 0.3s ease-in-out;
 
     @media ${device("min", "laptop")} and ${device("max", "desktop")} {
-        width: 40%;
+        width: 30%;
     }
+
 `
 
 export default SideBar

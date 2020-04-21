@@ -5,7 +5,7 @@ import styled from "styled-components"
 import { themeColors } from "../utils/theme"
 import { MobileMenu, DesktopMenu, device } from "../utils/device-sizes"
 import { rem } from "../utils/style-functions"
-import { ArrowDown, MenuBtn, BasketBtn } from "../utils/icons"
+import { MenuBtn, BasketBtn } from "../utils/icons"
 import Image from "./image"
 import { toggleMenu, toggleBasket } from "../state/controls/controls-actions"
 import { NavText, NavLink} from "../utils/text-styles"
@@ -76,11 +76,6 @@ const Header = ({ toggleMenu, toggleBasket }) => {
               height={`${rem(40)}`}
               imageName={"farmbox-logo-desktop"}
             />
-
-            <NavText>
-              <NavLink to="#">FRUITS</NavLink> 
-              <ArrowDown />
-            </NavText>
             <NavText>
               <NavLink to="/about_us">ABOUT US</NavLink>
             </NavText>

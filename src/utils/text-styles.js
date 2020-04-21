@@ -17,9 +17,9 @@ export const CustH4 = styled.h4`
 	margin-bottom: ${rem(6)};
 	font-weight: 800;
 
-	@media ${device('min', 'laptop')} {
-		font-size: ${rem(14)};
-	}
+	${'' /* @media ${device('min', 'laptop')} {
+		font-size: ${rem(16)};
+	} */}
 `;
 
 export const CustLabel = styled.label`
@@ -31,6 +31,18 @@ export const CustLabel = styled.label`
 	}
 `;
 
+export const CustSpan = styled.span`
+	font-size: ${rem(14)};
+	color: #555555;
+`
+
+export const PriceTag = styled.span`
+	display: 'block';
+	color: ${themeColors.main};
+	font-weight: bold;
+	font-size: ${rem(16)}
+`
+
 export const NavText = styled.p`
   font-size: ${rem(16)};
   margin: 0;
@@ -38,6 +50,7 @@ export const NavText = styled.p`
   display: flex;
   align-items: center;
   line-height: ${rem(48)};
+  display: inline-block;
 `
 
 export const NavLink = styled(Link)`
