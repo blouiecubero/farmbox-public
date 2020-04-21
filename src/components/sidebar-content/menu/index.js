@@ -1,12 +1,12 @@
 import React from "react"
-import { MenuClose, BasketBtn } from "../../utils/icons"
+import { MenuClose, BasketBtn } from "../../../utils/icons"
 import { connect } from "react-redux"
 import { Link } from "gatsby"
 import styled from "styled-components"
-import { toggleMenu, toggleBasket } from "../../state/controls/controls-actions"
-import { NavText, NavLink } from "../../utils/text-styles"
-import SideBar from "../../utils/sidebar"
-import SideBarPortal from "../../utils/portals/sidebar-portal"
+import { toggleMenu, toggleBasket } from "../../../state/controls/controls-actions"
+import { NavText, NavLink } from "../../../utils/text-styles"
+import SideBar from "../../../utils/sidebar"
+import SideBarPortal from "../../../utils/portals/sidebar-portal"
 
 const MenuStyle = styled.div`
   display: flex;

@@ -1,4 +1,4 @@
-import React from "react"
+import React, { useEffect } from "react"
 import { graphql } from "gatsby"
 import { connect } from "react-redux"
 import Layout from "../components/layout"
@@ -69,7 +69,11 @@ const HomePageBody = styled.div`
 `
 
 const IndexPage = ({ data, populateBasket }) => {
-  populateBasket(data.products.listProductss.items);
+
+  useEffect(() => {
+    populateBasket(data.products.listProductss.items);
+  })
+  
   return (
     <Layout>
       <SEO title="Home" />

@@ -4,7 +4,7 @@ import Image from './image';
 
 import { device } from '../utils/device-sizes';
 import { rem } from '../utils/style-functions';
-import { CustH4 } from '../utils/text-styles';
+import { CustH4, CustSpan, PriceTag } from '../utils/text-styles';
 import { PlusMinusBtn } from '../utils/buttons';
 
 
@@ -25,8 +25,13 @@ const ImageContainer = styled.div`
 const MiscDetailsContainer = styled.div`
   display: flex;
   justify-content: space-between;
+  align-items: center;
 `;
 
+const MiscDetailsInnerContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+`
 
 const ProductCard = ({ items, item }) => {
   const { ProductName, ImageUrl, GroupingType, Price, Size, Weight, Unit } = item
@@ -38,14 +43,14 @@ const ProductCard = ({ items, item }) => {
       </ImageContainer>
       <CustH4 style={{ marginTop: `${rem(8)}` }}>{ProductName}</CustH4>
       <MiscDetailsContainer>
-        <div>
-          <span>
+        <MiscDetailsInnerContainer>
+          <CustSpan>
             {GroupingType.charAt(0).toUpperCase() + GroupingType.slice(1)} of {Size}pcs • {Weight}{Unit}
-          </span>
-          <span style={{ display: 'block', color: '#D93B3B', fontWeight: 'bold', marginTop: `${rem(4)}` }}>
+          </CustSpan>
+          <PriceTag style={{marginTop: `${rem(4)}` }}>
             PHP {Price}
-          </span>
-        </div>
+          </PriceTag>
+        </MiscDetailsInnerContainer>
         <PlusMinusBtn>+</PlusMinusBtn>
       </MiscDetailsContainer>
     </ProductCardContainer>

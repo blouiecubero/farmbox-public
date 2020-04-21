@@ -11,7 +11,7 @@ import styled from "styled-components"
 import Header from "./header"
 
 /**
- * OpacityLayer - This Component darkens the screen when a 
+ * OpacityLayer - This Component darkens the screen when a
  * sidebar is opened.
  */
 
@@ -27,7 +27,7 @@ const OpacityLayer = styled.div`
 `
 
 /**
- * Layout - This Component darkens the screen when a 
+ * Layout - This Component darkens the screen when a
  * sidebar is opened.
  */
 
@@ -43,9 +43,12 @@ const Layout = ({ children, somethingIsOpen }) => {
   `)
   return (
     <>
-      <MobileSideBarMenu />
-      <BasketMenu />
+      <div>
+        <MobileSideBarMenu />
+        <BasketMenu />
+      </div>
       <OpacityLayer show={somethingIsOpen} />
+
       <div>
         <Header siteTitle={data.site.siteMetadata.title} />
 
@@ -67,19 +70,19 @@ Layout.propTypes = {
 }
 
 /**
- * mapStateToProps for Layout: Checks controls props if something is open 
+ * mapStateToProps for Layout: Checks controls props if something is open
  * to trigger opacity in the screen.
- * 
+ *
  * How it works: the controls contains the toggle controls such as openMenu || openBasket.
  * Whenever one of them are open, somethingIsOpen prop sets its value to true. Which triggers
  * the opacity layer to darken itself.
  */
 
 const mapStateToProps = ({ controls }) => {
-  let somethingIsOpen = false;
+  let somethingIsOpen = false
 
-  if (_.includes(Object.values(controls),true)) {
-    somethingIsOpen = true;
+  if (_.includes(Object.values(controls), true)) {
+    somethingIsOpen = true
   }
   return { somethingIsOpen }
 }
