@@ -41,7 +41,7 @@ const CheckoutPage = () => {
         <BackBtnLink style={{ color: "#555" }} text="Back to Shopping List" />
         <CheckoutIndicator checkoutNavState={checkoutNavState} />
         
-
+        <p>Add tray here</p>
         <p>Welcome to page 2</p>
       </MenuStyle>
     </Layout>
