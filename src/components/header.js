@@ -1,25 +1,24 @@
 import React from "react"
 import { connect } from "react-redux"
 import styled from "styled-components"
-
+import { navigate } from "gatsby"
 import { themeColors } from "../utils/theme"
 import { MobileMenu, DesktopMenu, device } from "../utils/device-sizes"
 import { rem } from "../utils/style-functions"
 import { MenuBtn, BasketBtn } from "../utils/icons"
 import Image from "./image"
 import { toggleMenu, toggleBasket } from "../state/controls/controls-actions"
-import { NavText, NavLink} from "../utils/text-styles"
-
+import { NavText, NavLink } from "../utils/text-styles"
 
 const NavBody = styled.div`
 	background: ${themeColors.white};
 	color: ${themeColors.main};
 	padding: ${rem(12)};
-
+  box-shadow: 0 2px 2px 0 rgba(220, 220, 220, 0.4);
 	@media ${device("min", "laptop")} and ${device("max", "desktop")} {
 		color: ${themeColors.text};
 		padding: ${rem(12)} 0;
-		box-shadow: 0 2px 2px 0 rgba(220, 220, 220, 0.4);
+		
 	}
 `
 
@@ -58,13 +57,15 @@ const Header = ({ toggleMenu, toggleBasket }) => {
         <MobileBlock>
           <MenuBtn onClick={() => toggleMenu()} />
 
-          <Image
-            margin={"auto"}
-            width={`${rem(40)}`}
-            height={`${rem(40)}`}
-            borderRadius={"100%"}
-            imageName={"farmbox-logo-mobile"}
-          />
+            <Image
+              margin={"auto"}
+              width={`${rem(40)}`}
+              height={`${rem(40)}`}
+              borderRadius={"100%"}
+              imageName={"farmbox-logo-mobile"}
+              onClick={()=> navigate("/")}
+            />
+
         </MobileBlock>
       </MobileMenu>
       <DesktopMenu>
@@ -84,7 +85,7 @@ const Header = ({ toggleMenu, toggleBasket }) => {
             </NavText>
           </TextBlock>
           <TextBlock>
-            <BasketBtn onClick={() => toggleBasket()}/>
+            <BasketBtn onClick={() => toggleBasket()} />
             <NavText>
               <NavLink to="#">LOG IN</NavLink>
             </NavText>

@@ -1,4 +1,5 @@
-import React, {useState} from "react"
+import React, { useState } from "react"
+import { Link } from "gatsby"
 import { ArrowLeft } from "../../../utils/icons"
 import { connect } from "react-redux"
 import styled from "styled-components"
@@ -7,7 +8,7 @@ import { NavText } from "../../../utils/text-styles"
 import SideBar from "../../../utils/sidebar"
 import SideBarPortal from "../../../utils/portals/sidebar-portal"
 import { rem } from "../../../utils/style-functions"
-import { PrimaryBtn } from "../../../utils/buttons"
+import { PrimaryBtn, BackBtnLink } from "../../../utils/buttons"
 import RemindToLogin from "./RemindToLogin"
 import CheckoutItems from "./CheckoutItems"
 import Subtotal from "./Subtotal"
@@ -18,12 +19,7 @@ const MenuStyle = styled.div`
   padding: ${rem(16)};
   height: 100vh;
 `
-const BackToShoppingLink = styled.div`
-  color: #3b7ad9;
-  display: flex;
-  cursor: pointer;
-  align-items: center;
-`
+
 
 const BasketHeader = styled.h3`
   font-size: ${rem(16)};
@@ -38,6 +34,7 @@ const BasketList = styled.div`
   padding: ${rem(16)} 0;
   overflow-y: scroll;
   height: 100%;
+  padding-bottom: 80px;
 `
 
 const BasketListBody = styled.div`
@@ -48,9 +45,17 @@ const BasketListBody = styled.div`
 
 const CheckoutBtnLayer = styled.div`
   background: white;
-  height: 64px;
+  height: 80px;
   width: 100%;
-  padding: ${rem(16)} 0 0;
+  padding: ${rem(16)};
+  box-shadow: 0px 0px 8px rgba(0, 0, 0, 0.1);
+  position: absolute;
+  bottom: 0;
+  left: 0;
+`
+
+const CheckoutLink = styled(Link)`
+  text-decoration: none;
 `
 
 const BasketSideBar = styled(SideBar)`
@@ -61,17 +66,17 @@ const BasketSideBar = styled(SideBar)`
 `
 
 const BasketMenu = ({ toggleBasket, controls, basket }) => {
-  const [showReminder, setShowReminder] = useState(true);
+  const [showReminder, setShowReminder] = useState(true)
 
   return (
     <SideBarPortal>
       <BasketSideBar controls={controls}>
         <MenuStyle>
-          <BackToShoppingLink onClick={() => toggleBasket()}>
-            <ArrowLeft />
-            <NavText>Back to Shopping List</NavText>
-          </BackToShoppingLink>
-          <RemindToLogin show={showReminder} onClick={() => setShowReminder(false)}/>
+          <BackBtnLink onClick={() => toggleBasket()} text={"Back to Shopping List"} />
+          <RemindToLogin
+            show={showReminder}
+            onClick={() => setShowReminder(false)}
+          />
           <BasketHeader>Your Basket</BasketHeader>
           <Subtotal />
 
@@ -86,7 +91,9 @@ const BasketMenu = ({ toggleBasket, controls, basket }) => {
           </BasketList>
 
           <CheckoutBtnLayer>
-            <PrimaryBtn text={"Add to Checkout"}/>
+            <CheckoutLink to="/checkout" onClick={() => toggleBasket()}>
+              <PrimaryBtn text={"Add to Checkout"} />
+            </CheckoutLink>
           </CheckoutBtnLayer>
         </MenuStyle>
       </BasketSideBar>

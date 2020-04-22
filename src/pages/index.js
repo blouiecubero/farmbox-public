@@ -76,7 +76,7 @@ const IndexPage = ({ data, populateBasket }) => {
   
   return (
     <Layout>
-      <SEO title="Home" />
+      <SEO title="FarmBox" />
 
       <Banner>
         <BannerHeader>Farm-to-table fruits at your doorstep</BannerHeader>
