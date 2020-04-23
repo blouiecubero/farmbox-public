@@ -1,4 +1,5 @@
-import { FaAngleDown, FaArrowLeft } from "react-icons/fa"
+import { FiArrowLeft } from "react-icons/fi"
+import { FaAngleDown } from "react-icons/fa"
 import { MdMenu, MdShoppingBasket, MdClose } from "react-icons/md"
 import styled from "styled-components"
 import { rem } from "./style-functions"
@@ -22,6 +23,6 @@ export const BasketBtn = styled(MdShoppingBasket)`
   font-size: ${rem(24)};
 `
 
-export const ArrowLeft = styled(FaArrowLeft)`
+export const ArrowLeft = styled(FiArrowLeft)`
   font-size: ${rem(24)};
 `

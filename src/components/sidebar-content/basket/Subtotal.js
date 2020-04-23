@@ -1,7 +1,7 @@
 import React from "react"
 import styled from "styled-components"
 import { rem } from "../../../utils/style-functions"
-import { NavText } from "../../../utils/text-styles"
+import { StyledText } from "../../../utils/text-styles"
 
 
 const SubtotalBody = styled.div`
@@ -25,7 +25,7 @@ const Subtotal = () => {
   return (
     <SubtotalBody>
       <SubtotalText>
-        <NavText
+        <StyledText
           style={{
             lineHeight: `${rem(24)}`,
             paddingLeft: "0",
@@ -33,8 +33,8 @@ const Subtotal = () => {
           }}
         >
           Subtotal
-        </NavText>
-        <NavText
+        </StyledText>
+        <StyledText
           style={{
             lineHeight: `${rem(24)}`,
             paddingLeft: "0",
@@ -42,10 +42,10 @@ const Subtotal = () => {
           }}
         >
           PHP {subtotalPlaceholder.toString()}
-        </NavText>
+        </StyledText>
       </SubtotalText>
       <SubtotalText>
-        <NavText
+        <StyledText
           style={{
             lineHeight: `${rem(24)}`,
             paddingLeft: "0",
@@ -53,8 +53,8 @@ const Subtotal = () => {
           }}
         >
           Shipping Fee
-        </NavText>
-        <NavText
+        </StyledText>
+        <StyledText
           style={{
             lineHeight: `${rem(24)}`,
             paddingLeft: "0",
@@ -62,7 +62,7 @@ const Subtotal = () => {
           }}
         >
           To be calculated...
-        </NavText>
+        </StyledText>
       </SubtotalText>
       <SubtotalText
         style={{
@@ -70,7 +70,7 @@ const Subtotal = () => {
           paddingTop: `${rem(8)}`,
         }}
       >
-        <NavText
+        <StyledText
           style={{
             lineHeight: `${rem(24)}`,
             paddingLeft: "0",
@@ -78,8 +78,8 @@ const Subtotal = () => {
           }}
         >
           Total Amount
-        </NavText>
-        <NavText
+        </StyledText>
+        <StyledText
           style={{
             lineHeight: `${rem(24)}`,
             paddingLeft: "0",
@@ -87,7 +87,7 @@ const Subtotal = () => {
           }}
         >
           PHP {subtotalPlaceholder.toString()}
-        </NavText>
+        </StyledText>
       </SubtotalText>
     </SubtotalBody>
   )

@@ -43,7 +43,7 @@ export const PriceTag = styled.span`
 	font-size: ${rem(16)}
 `
 
-export const NavText = styled.p`
+export const StyledText = styled.p`
   font-size: ${rem(16)};
   margin: 0;
   padding-left: ${rem(24)};

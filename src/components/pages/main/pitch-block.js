@@ -1,8 +1,8 @@
 import React from 'react';
 import styled from 'styled-components';
-import { device } from '../utils/device-sizes';
-import { rem } from '../utils/style-functions';
-import Image from '../components/image';
+import { device } from '../../../utils/device-sizes';
+import { rem } from '../../../utils/style-functions';
+import Image from '../../image';
 
 const PitchTextDiv = styled.div`
 	display: flex;

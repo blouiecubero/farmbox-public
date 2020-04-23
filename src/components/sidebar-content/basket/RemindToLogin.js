@@ -1,6 +1,6 @@
 import React from "react"
 import styled from "styled-components"
-import { NavText } from "../../../utils/text-styles"
+import { StyledText } from "../../../utils/text-styles"
 import { rem } from "../../../utils/style-functions"
 import { MenuClose } from "../../../utils/icons"
 
@@ -23,7 +23,7 @@ const CloseReminder = styled(MenuClose)`
 const RemindToLogin = ({ show, onClick }) => (
   <RemindToLoginBody show={show}>
     <CloseReminder onClick={() => onClick()} />
-    <NavText
+    <StyledText
       style={{
         lineHeight: `${rem(24)}`,
         padding: `${rem(16)} ${rem(24)} ${rem(4)} ${rem(12)}`,
@@ -33,8 +33,8 @@ const RemindToLogin = ({ show, onClick }) => (
         <b>Create an account</b>
       </u>{" "}
       with us so we can save your delivery details in the future!
-    </NavText>
-    <NavText
+    </StyledText>
+    <StyledText
       style={{
         lineHeight: `${rem(24)}`,
         padding: `${rem(4)} ${rem(24)} ${rem(16)} ${rem(12)}`,
@@ -44,7 +44,7 @@ const RemindToLogin = ({ show, onClick }) => (
       <u>
         <b>log in here.</b>
       </u>
-    </NavText>
+    </StyledText>
   </RemindToLoginBody>
 )
 
