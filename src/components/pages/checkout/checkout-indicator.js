@@ -58,7 +58,6 @@ const CheckoutIndicator = ({ checkoutNavState }) => {
         let lineActive = false
 
         if (renderLine) {
-            console.log('checkoutNavState[nextItem]',checkoutNavState[nextItem])
           let nextItem = intItem + 1
           lineActive = checkoutNavState[nextItem].active
         }
