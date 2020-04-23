@@ -1,13 +1,12 @@
 import React from "react"
 import styled from "styled-components"
-import { MobileMenu, DesktopMenu, device } from "../../../utils/device-sizes"
 import { rem } from "../../../utils/style-functions"
-
 import { themeColors } from "../../../utils/theme"
 
 const CheckoutPageIndicator = styled.div`
   display: flex;
   justify-content: space-between;
+  margin-bottom: ${rem(14)}
 `
 
 const CheckoutPageNumberOverlay = styled.div`
@@ -44,7 +43,7 @@ const CheckoutLineInBetween = styled.div`
   margin: auto 8px;
 `
 
-export const CheckoutIndicator = ({ checkoutNavState }) => {
+const CheckoutIndicator = ({ checkoutNavState }) => {
   return (
     <CheckoutPageIndicator>
       {Object.keys(checkoutNavState).map((item, index) => {
@@ -59,6 +58,7 @@ export const CheckoutIndicator = ({ checkoutNavState }) => {
         let lineActive = false
 
         if (renderLine) {
+            console.log('checkoutNavState[nextItem]',checkoutNavState[nextItem])
           let nextItem = intItem + 1
           lineActive = checkoutNavState[nextItem].active
         }
@@ -82,3 +82,5 @@ export const CheckoutIndicator = ({ checkoutNavState }) => {
     </CheckoutPageIndicator>
   )
 }
+
+export default CheckoutIndicator 

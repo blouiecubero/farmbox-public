@@ -3,9 +3,9 @@ import styled from 'styled-components';
 import _ from "lodash"
 
 import ProductCard from './product-card';
-import { device } from '../utils/device-sizes';
-import { rem, setColumns } from '../utils/style-functions';
-import { CustH3, CustLabel } from '../utils/text-styles';
+import { device } from '../../../utils/device-sizes';
+import { rem, setColumns } from '../../../utils/style-functions';
+import { CustH3, CustLabel } from '../../../utils/text-styles';
 
 
 const TitleBlock = styled.div`

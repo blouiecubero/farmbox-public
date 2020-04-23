@@ -2,9 +2,9 @@ import React from 'react';
 import { Link } from '@reach/router';
 
 import styled from 'styled-components';
-import { rem } from '../utils/style-functions';
-import { CustH4, CustSpan, PriceTag } from '../utils/text-styles';
-import { PlusMinusBtn } from '../utils/buttons';
+import { rem } from '../../../utils/style-functions';
+import { CustH4, CustSpan, PriceTag } from "../../../utils/text-styles";
+import { PlusMinusBtn } from '../../../utils/buttons';
 
 
 const ProductCardContainer = styled.div`

@@ -2,7 +2,7 @@ import React from "react"
 import styled from "styled-components"
 import { rem } from "./style-functions"
 import { themeColors } from "./theme"
-import { NavText } from "./text-styles"
+import { StyledText } from "./text-styles"
 import { ArrowLeft } from './icons'
 
 export const PlusMinusBtn = styled.button`
@@ -30,7 +30,7 @@ const PrimaryBtnContainer = styled.div`
   width: 100%;
 `
 
-const PrimaryBtnTxt = styled(NavText)`
+const PrimaryBtnTxt = styled(StyledText)`
   display: flex;
   align-items: center;
   margin: auto;
@@ -45,8 +45,8 @@ const BackLinkContainer = styled.div`
   align-items: center;
 `
 
-export const PrimaryBtn = ({ text }) => (
-  <PrimaryBtnContainer>
+export const PrimaryBtn = ({ text,onClick=() => {}, }) => (
+  <PrimaryBtnContainer onClick={() => onClick()}>
     <PrimaryBtnTxt>{text}</PrimaryBtnTxt>
   </PrimaryBtnContainer>
 )
@@ -54,6 +54,6 @@ export const PrimaryBtn = ({ text }) => (
 export const BackBtnLink = ({ style, onClick=() => {}, text }) => (
   <BackLinkContainer style={style} onClick={() => onClick()}>
     <ArrowLeft />
-    <NavText style={{paddingLeft: `${rem(8)}`}}>{text}</NavText>
+    <StyledText style={{paddingLeft: `${rem(8)}`, fontWeight: 'bold'}}>{text}</StyledText>
   </BackLinkContainer>
 )

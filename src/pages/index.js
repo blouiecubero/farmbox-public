@@ -10,8 +10,8 @@ import {
   column,
   getGap,
 } from "../utils/style-functions"
-import PitchBlock from "../components/pitch-block"
-import ShowCategories from "../components/show-categories"
+import {PitchBlock,ShowCategories} from "../components/pages/main"
+
 import { populateBasket } from "../state/basket/basket-actions"
 
 const Banner = styled.div`

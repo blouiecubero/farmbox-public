@@ -1,10 +1,9 @@
 import React from "react"
 import { MenuClose, BasketBtn } from "../../../utils/icons"
 import { connect } from "react-redux"
-import { Link } from "gatsby"
 import styled from "styled-components"
 import { toggleMenu, toggleBasket } from "../../../state/controls/controls-actions"
-import { NavText, NavLink } from "../../../utils/text-styles"
+import { StyledText, NavLink } from "../../../utils/text-styles"
 import SideBar from "../../../utils/sidebar"
 import SideBarPortal from "../../../utils/portals/sidebar-portal"
 
@@ -14,7 +13,7 @@ const MenuStyle = styled.div`
   padding: 1rem;
 `
 
-const MobileNavText = styled(NavText)`
+const MobileStyledText = styled(StyledText)`
   color: black;
 `
 
@@ -40,38 +39,38 @@ const MobileSideBarMenu = ({ toggleBasket, toggleMenu, controls }) => {
             <MenuClose onClick={() => toggleMenu()} />
           </CloseBtnContainer>
 
-          <MobileNavText>
+          <MobileStyledText>
             <MobileNavLink onClick={() => toggleMenu()} to="/">
               HOME
             </MobileNavLink>
-          </MobileNavText>
-          <MobileNavText>
+          </MobileStyledText>
+          <MobileStyledText>
             <MobileNavLink onClick={() => toggleMenu()} to="/about_us">
               ABOUT US
             </MobileNavLink>
-          </MobileNavText>
-          <MobileNavText>
+          </MobileStyledText>
+          <MobileStyledText>
             <MobileNavLink onClick={() => toggleMenu()} to="/contact_us">
               CONTACT US
             </MobileNavLink>
-          </MobileNavText>
-          <MobileNavText>
+          </MobileStyledText>
+          <MobileStyledText>
             <MobileNavLink onClick={() => toggleMenu()} to="#">
               {" "}
               <BasketBtn onClick={()=> toggleBasket()} />
             </MobileNavLink>
-          </MobileNavText>
+          </MobileStyledText>
 
-          <MobileNavText>
+          <MobileStyledText>
             <MobileNavLink onClick={() => toggleMenu()} to="#">
               LOG IN
             </MobileNavLink>
-          </MobileNavText>
-          <MobileNavText>
+          </MobileStyledText>
+          <MobileStyledText>
             <MobileNavLink onClick={() => toggleMenu()} to="#">
               SIGN UP
             </MobileNavLink>
-          </MobileNavText>
+          </MobileStyledText>
         </MenuStyle>
       </MobileSideBar>
     </SideBarPortal>
