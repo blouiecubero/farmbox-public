@@ -1,7 +1,7 @@
 import React from "react"
 import styled from "styled-components"
-import { rem } from "../../../utils/style-functions"
-import { StyledText } from "../../../utils/text-styles"
+import { rem } from "../../utils/style-functions"
+import { StyledText } from "../../utils/text-styles"
 
 
 const SubtotalBody = styled.div`
@@ -19,7 +19,7 @@ const SubtotalText = styled.div`
   justify-content: space-between;
 `
 
-const Subtotal = () => {
+const Subtotal = ({shippingFee}) => {
   const subtotalPlaceholder = 1050
 
   return (
@@ -61,7 +61,12 @@ const Subtotal = () => {
             paddingBottom: `${rem(8)}`,
           }}
         >
-          To be calculated...
+          {
+            shippingFee ? 
+            `PHP ${shippingFee.toString()}` : 
+            'To be calculated...'
+          }
+          
         </StyledText>
       </SubtotalText>
       <SubtotalText

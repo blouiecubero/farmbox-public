@@ -1,8 +1,8 @@
 import React from "react"
 import styled from "styled-components"
-import { StyledText } from "../../../utils/text-styles"
-import { rem } from "../../../utils/style-functions"
-import { MenuClose } from "../../../utils/icons"
+import { StyledText } from "../../utils/text-styles"
+import { rem } from "../../utils/style-functions"
+import { MenuClose } from "../../utils/icons"
 
 const RemindToLoginBody = styled.div`
   background: #fffaee;
