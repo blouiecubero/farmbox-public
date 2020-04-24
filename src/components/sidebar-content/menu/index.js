@@ -2,10 +2,14 @@ import React from "react"
 import { MenuClose, BasketBtn } from "../../../utils/icons"
 import { connect } from "react-redux"
 import styled from "styled-components"
-import { toggleMenu, toggleBasket } from "../../../state/controls/controls-actions"
+import {
+  toggleMenu,
+  toggleBasket,
+} from "../../../state/controls/controls-actions"
 import { StyledText, NavLink } from "../../../utils/text-styles"
 import SideBar from "../../../utils/sidebar"
 import SideBarPortal from "../../../utils/portals/sidebar-portal"
+import { rem } from "../../../utils/style-functions"
 
 const MenuStyle = styled.div`
   display: flex;
@@ -21,13 +25,15 @@ const MobileNavLink = styled(NavLink)`
   color: black;
 `
 
+const MobileSideBar = styled(SideBar)`
+  transform: ${({ controls }) =>
+    controls.openMenu ? "translateX(0)" : "translateX(-100%)"};
+  margin-top: ${rem(65)};
+`
+
 const CloseBtnContainer = styled.div`
   display: flex;
   justify-content: flex-end;
-`
-
-const MobileSideBar = styled(SideBar)`
-  transform: ${({ controls }) =>  controls.openMenu ? "translateX(0)" : "translateX(-100%)"};
 `
 
 const MobileSideBarMenu = ({ toggleBasket, toggleMenu, controls }) => {
@@ -57,7 +63,7 @@ const MobileSideBarMenu = ({ toggleBasket, toggleMenu, controls }) => {
           <MobileStyledText>
             <MobileNavLink onClick={() => toggleMenu()} to="#">
               {" "}
-              <BasketBtn onClick={()=> toggleBasket()} />
+              <BasketBtn onClick={() => toggleBasket()} />
             </MobileNavLink>
           </MobileStyledText>
 
@@ -81,4 +87,6 @@ const mapStateToProps = ({ controls }) => {
   return { controls }
 }
 
-export default connect(mapStateToProps, { toggleMenu, toggleBasket })(MobileSideBarMenu)
+export default connect(mapStateToProps, { toggleMenu, toggleBasket })(
+  MobileSideBarMenu
+)

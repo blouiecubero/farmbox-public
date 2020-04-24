@@ -12,8 +12,11 @@ import { StyledText, NavLink } from "../utils/text-styles"
 
 const NavBody = styled.div`
 	background: ${themeColors.white};
+  position: fixed;
 	color: ${themeColors.main};
+  width: 100%;
 	padding: ${rem(12)};
+  z-index: 999;
   box-shadow: 0 2px 2px 0 rgba(220, 220, 220, 0.4);
 	@media ${device("min", "laptop")} and ${device("max", "desktop")} {
 		color: ${themeColors.text};

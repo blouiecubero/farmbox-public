@@ -5,6 +5,7 @@ import { connect } from "react-redux"
 import MobileSideBarMenu from "./sidebar-content/menu"
 import BasketMenu from "./sidebar-content/basket"
 import _ from "lodash"
+import { rem } from "../utils/style-functions"
 
 import styled from "styled-components"
 import Header from "./header"
@@ -53,7 +54,7 @@ const Layout = ({ children, somethingIsOpen }) => {
         <Header siteTitle={data.site.siteMetadata.title} />
 
         <div>
-          <main>{children}</main>
+          <main style={{paddingTop: `${rem(65)}`}}>{children}</main>
           {/* <footer>
           © {new Date().getFullYear()}, Built with
           {` `}

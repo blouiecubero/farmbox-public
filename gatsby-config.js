@@ -1,4 +1,5 @@
 import awsmobile from "./src/aws-exports"
+import {themeColors} from "./src/utils/theme"
 const graphqlUrl = awsmobile.aws_appsync_graphqlEndpoint || process.env["GRAPHQL_ENDPOINT"]
 const apiKey = awsmobile.aws_appsync_apiKey || process.env["API_KEY"]
 
@@ -32,8 +33,8 @@ module.exports = {
         name: `gatsby-starter-default`,
         short_name: `starter`,
         start_url: `/`,
-        background_color: `#663399`,
-        theme_color: `#663399`,
+        background_color: `${themeColors.main}`,
+        theme_color: `${themeColors.main}`,
         display: `minimal-ui`,
         icon: `src/images/farmbox-logo-mobile.png`, // This path is relative to the root of the site.
       },
