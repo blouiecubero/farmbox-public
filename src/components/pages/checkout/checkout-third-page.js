@@ -10,6 +10,7 @@ import { CheckoutItems } from "../../shared"
 import { FormContainer, CustFormFieldContainer } from "../../../utils/form"
 
 const CheckoutThirdPage = ({ basket }) => {
+    console.log('basket',basket)
   return (
     <>
       <CustH3>Review your Order</CustH3>

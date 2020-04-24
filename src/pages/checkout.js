@@ -4,6 +4,7 @@ import styled from "styled-components"
 import { MobileMenu, DesktopMenu, device } from "../utils/device-sizes"
 import { BackBtnLink } from "../utils/buttons"
 import { rem } from "../utils/style-functions"
+import { CheckoutInfoDesktop } from "../components/pages/checkout/"
 import {
   CheckoutIndicator,
   CheckoutTray,
@@ -14,13 +15,24 @@ import {
 
 import Layout from "../components/layout"
 
+const Container = styled.div`
+  @media ${device("min", "laptop")} {
+    display: flex;
+    padding: ${rem(16)} ${rem(320)};
+  }
+`
+
 const MenuStyle = styled.div`
   display: flex;
   flex-direction: column;
   padding: ${rem(16)};
-  height: 100vh;
+  height: 100%;
   position: relative;
-}
+  flex: 1;
+`
+
+const CheckoutInfo = styled.div`
+  flex: 1;
 `
 
 let initialState = {
@@ -43,8 +55,6 @@ let initialState = {
     backBtnText: "payment information",
   },
 }
-
-
 
 const CheckoutPage = () => {
   const [checkoutNavState, setCheckoutNavState] = useState(initialState)
@@ -84,16 +94,24 @@ const CheckoutPage = () => {
 
   return (
     <Layout>
-      <MenuStyle>
-        <BackBtnLink
-          onClick={backBtnFunc}
-          style={{ color: "#555", marginBottom: `${rem(19)}` }}
-          text={`Back to ${checkoutNavState[currentNavState]["backBtnText"]}`}
-        />
-        <CheckoutIndicator checkoutNavState={checkoutNavState} />
-        {subPages[currentNavState]}
-        <CheckoutTray onClick={proceedBtnFunc} />
-      </MenuStyle>
+      <Container>
+        <MenuStyle>
+          <div>
+            <BackBtnLink
+              onClick={backBtnFunc}
+              style={{ color: "#555", marginBottom: `${rem(19)}` }}
+              text={`Back to ${checkoutNavState[currentNavState]["backBtnText"]}`}
+            />
+            <CheckoutIndicator checkoutNavState={checkoutNavState} />
+            {subPages[currentNavState]}
+            <CheckoutTray onClick={proceedBtnFunc} />
+          </div>
+        </MenuStyle>
+
+        <CheckoutInfo>
+          <CheckoutInfoDesktop onDeliveryClick={backBtnFunc} onClickProceed={proceedBtnFunc} page={currentNavState} />
+        </CheckoutInfo>
+      </Container>
     </Layout>
   )
 }

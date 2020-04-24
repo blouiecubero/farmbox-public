@@ -11,6 +11,7 @@ const SubtotalBody = styled.div`
   border: 1px solid #eeeeee;
   box-sizing: border-box;
   border-radius: 4px;
+  background: white;
 `
 const SubtotalText = styled.div`
   font-size: ${rem(14)};
