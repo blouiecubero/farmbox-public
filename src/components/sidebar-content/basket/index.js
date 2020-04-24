@@ -15,6 +15,7 @@ const MenuStyle = styled.div`
   display: flex;
   flex-direction: column;
   padding: ${rem(16)};
+  position: relative;
   height: 100vh;
 `
 
@@ -44,6 +45,7 @@ const BasketSideBar = styled(SideBar)`
     controls.openBasket ? "translateX(0)" : "translateX(100%)"};
   right: 0;
   overflow: scroll;
+  padding-top: ${rem(65)};
 `
 
 const BasketMenu = ({ toggleBasket, controls, basket }) => {

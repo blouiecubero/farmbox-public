@@ -11,7 +11,7 @@ const TrayLayer = styled.div`
   width: 100%;
   padding: ${rem(16)};
   box-shadow: 0px 0px 8px rgba(0, 0, 0, 0.1);
-  position: absolute;
+  position: fixed;
   bottom: 0;
   left: 0;
   display: flex;

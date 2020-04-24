@@ -69,7 +69,6 @@ const HomePageBody = styled.div`
 `
 
 const IndexPage = ({ data, populateBasket }) => {
-  console.log('products',data.products.listProductss.items)
   useEffect(() => {
     populateBasket(data.products.listProductss.items);
   })
