@@ -30,7 +30,6 @@ export const CustLabel = styled.label`
 		font-size: ${rem(20)};
 	}
 `;
-
 export const CustSpan = styled.span`
 	font-size: ${rem(14)};
 	color: #555555;
@@ -62,6 +61,11 @@ export const NavLink = styled(Link)`
 	}
 `
 
+export const FieldContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  margin-top: ${rem(16)};
+`
 
 export const LogoH1 = styled.h1`
 	font-size: ${rem(24)};

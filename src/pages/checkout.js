@@ -9,7 +9,7 @@ import {
   CheckoutTray,
   CheckoutFirstPage,
   CheckoutSecondPage,
-  CheckoutThirdPage
+  CheckoutThirdPage,
 } from "../components/pages/checkout"
 
 import Layout from "../components/layout"
@@ -18,7 +18,9 @@ const MenuStyle = styled.div`
   display: flex;
   flex-direction: column;
   padding: ${rem(16)};
-  height: 100%;
+  height: 100vh;
+  position: relative;
+}
 `
 
 let initialState = {
@@ -26,27 +28,23 @@ let initialState = {
     active: true,
     name: "Delivery",
     key: 1,
-    backBtnText: "shopping list"
+    backBtnText: "shopping list",
   },
   "2": {
     active: false,
     name: "Payment",
     key: 2,
-    backBtnText: "shipping details"
+    backBtnText: "shipping details",
   },
   "3": {
     active: false,
     name: "Review",
     key: 3,
-    backBtnText: "payment information"
+    backBtnText: "payment information",
   },
 }
 
-const subPages = {
-  1: <CheckoutFirstPage />,
-  2: <CheckoutSecondPage />, 
-  3: <CheckoutThirdPage />
-}
+
 
 const CheckoutPage = () => {
   const [checkoutNavState, setCheckoutNavState] = useState(initialState)
@@ -76,6 +74,12 @@ const CheckoutPage = () => {
 
       setCheckoutNavState(newState)
     }
+  }
+
+  const subPages = {
+    1: <CheckoutFirstPage />,
+    2: <CheckoutSecondPage onClick={backBtnFunc} />,
+    3: <CheckoutThirdPage />,
   }
 
   return (

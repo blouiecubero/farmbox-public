@@ -1,0 +1,63 @@
+import React from "react"
+import styled from "styled-components"
+import { rem } from "../../utils/style-functions"
+import { StyledText } from "../../utils/text-styles"
+import { themeColors } from "../../utils/theme"
+import { GrMap } from "react-icons/gr"
+
+const DeliveryAddressBody = styled.div`
+  padding: ${rem(16)};
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #eeeeee;
+  box-sizing: border-box;
+  border-radius: 4px;
+  padding: auto;
+  align-items: center;
+  position: relative;
+`
+const DeliveryAddressText = styled(StyledText)`
+  font-size: ${rem(14)};
+  font-weight: normal;
+  text-align: center;
+  line-height: ${rem(24)};
+  b {
+    padding-left: ${rem(4)};
+  }
+`
+
+const EditDetails = styled(StyledText)`
+  color: ${themeColors.linkColor};
+  cursor: pointer;
+  position: absolute;
+  top: 0;
+  right: ${rem(16)};
+  display: ${({show}) => show ? 'block' : 'none'};
+`
+
+const MapIcon = styled(GrMap)`
+  font-size: ${rem(48)};
+`
+
+const DeliveryAddress = ({showEdit=true, onClick = () => {}}) => {
+  const placeholder = {
+    name: "Brian Cubero",
+    contactNumber: "+639771234567",
+    address: "Blk 50. Lot 6, Batangas st. South City Homes, Binan City, Laguna",
+  }
+
+  return (
+    <DeliveryAddressBody>
+      <EditDetails show={showEdit} onClick={() => onClick()}>Edit Details</EditDetails>
+      <MapIcon />
+      <DeliveryAddressText>
+        Delivering to {`${placeholder.address}`}
+      </DeliveryAddressText>
+      <DeliveryAddressText>
+        {`${placeholder.name}`} | {`${placeholder.contactNumber}`}
+      </DeliveryAddressText>
+    </DeliveryAddressBody>
+  )
+}
+
+export default DeliveryAddress

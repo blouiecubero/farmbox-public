@@ -39,7 +39,7 @@ const PrimaryBtnTxt = styled(StyledText)`
 `
 
 const BackLinkContainer = styled.div`
-  color: #3b7ad9;
+  color: ${themeColors.linkColor};
   display: flex;
   cursor: pointer;
   align-items: center;

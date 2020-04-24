@@ -7,5 +7,6 @@ export const themeColors = {
 	btnLightGreen: 'rgba(141, 198, 63, 0.15)',
 	mainLight: '#FFE0E0',
 	disabled: '#EEE',
-	disabledText: ' #AAA'
+	disabledText: ' #AAA',
+	linkColor: '#3b7ad9'
 };
