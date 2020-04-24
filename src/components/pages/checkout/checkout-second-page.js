@@ -5,14 +5,14 @@ import { rem } from "../../../utils/style-functions"
 import { PrimaryBtn } from "../../../utils/buttons"
 import { DeliveryAddress, Subtotal } from "../../../components/shared"
 
-import { CustH3, CustSpan } from "../../../utils/text-styles"
+import { CustH3, CustSpan, BoldLabel } from "../../../utils/text-styles"
 
 import {
   FormContainer,
   FormSelect,
   FormOption,
-  FormLabel,
   FormFieldContainer,
+  FormLabel,
 } from "../../../utils/form"
 
 const CustFormFieldContainer = styled(FormFieldContainer)`
@@ -21,20 +21,12 @@ const CustFormFieldContainer = styled(FormFieldContainer)`
   margin-top: ${rem(16)};
 `
 
-const BoldLabel = styled(FormLabel)`
-  font-size: ${rem(12)};
-  font-weight: bold;
-  margin-bottom: ${rem(8)};
-  display: block;
-`
-
 const SubInfo = styled.div`
   margin: ${rem(16)} 0;
 `
 
-const CheckoutSecondPage = ({onClick = () => {}}) => {
-
-  const shippingFeePlaceholder = 50;
+const CheckoutSecondPage = ({ onClick = () => {} }) => {
+  const shippingFeePlaceholder = 50
   return (
     <>
       <div>
@@ -61,15 +53,16 @@ const CheckoutSecondPage = ({onClick = () => {}}) => {
             <FormOption>Debit / Credit Card</FormOption>
           </FormSelect>
         </CustFormFieldContainer>
-
-        <SubInfo>
-          <BoldLabel>DELIVERY ADDRESS</BoldLabel>
-          <DeliveryAddress onClick={onClick} />
-        </SubInfo>
-        <SubInfo>
-          <BoldLabel>PAYMENT BREAKDOWN</BoldLabel>
-          <Subtotal shippingFee={shippingFeePlaceholder}/>
-        </SubInfo>
+        <MobileMenu>
+          <SubInfo>
+            <BoldLabel>DELIVERY ADDRESS</BoldLabel>
+            <DeliveryAddress onClick={onClick} />
+          </SubInfo>
+          <SubInfo>
+            <BoldLabel>PAYMENT BREAKDOWN</BoldLabel>
+            <Subtotal shippingFee={shippingFeePlaceholder} />
+          </SubInfo>
+        </MobileMenu>
       </FormContainer>
     </>
   )

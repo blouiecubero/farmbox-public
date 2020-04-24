@@ -15,6 +15,7 @@ const DeliveryAddressBody = styled.div`
   padding: auto;
   align-items: center;
   position: relative;
+  background: white;
 `
 const DeliveryAddressText = styled(StyledText)`
   font-size: ${rem(14)};

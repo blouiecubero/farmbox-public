@@ -61,11 +61,13 @@ export const NavLink = styled(Link)`
 	}
 `
 
-export const FieldContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  margin-top: ${rem(16)};
+export const BoldLabel = styled(CustLabel)`
+  &&{font-size: ${rem(12)};
+  font-weight: bold;
+  margin-bottom: ${rem(8)};
+  display: block;}
 `
+
 
 export const LogoH1 = styled.h1`
 	font-size: ${rem(24)};
