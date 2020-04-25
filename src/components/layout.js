@@ -4,6 +4,7 @@ import { useStaticQuery, graphql } from "gatsby"
 import { connect } from "react-redux"
 import MobileSideBarMenu from "./sidebar-content/menu"
 import BasketMenu from "./sidebar-content/basket"
+import OrderTakerMenu from "./sidebar-content/order-taker"
 import _ from "lodash"
 import { rem } from "../utils/style-functions"
 
@@ -45,8 +46,9 @@ const Layout = ({ children, somethingIsOpen }) => {
   return (
     <>
       <div>
-      <MobileSideBarMenu />
-      <BasketMenu />
+        <MobileSideBarMenu />
+        <BasketMenu />
+        <OrderTakerMenu data={data} />
       </div>
       <OpacityLayer show={somethingIsOpen} />
 

@@ -37,9 +37,6 @@ const DesktopNavBody = styled.div`
 	@media ${device("min", "laptopL")} {
 		padding: 0 ${rem(264)};	
 	}
-	/* @media ${device("min", "laptop")} and ${device("max", "laptopL")} {
-		padding: 0 ${rem(30)};
-	} */
 `
 
 const TextBlock = styled.div`
@@ -74,7 +71,6 @@ const Header = ({ toggleMenu, toggleBasket }) => {
       <DesktopMenu>
         <DesktopNavBody>
           <TextBlock>
-            {/* <LogoH1>Farm Box</LogoH1> */}
             <Image
               width={`${rem(148)}`}
               height={`${rem(40)}`}

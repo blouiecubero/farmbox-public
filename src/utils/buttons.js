@@ -17,6 +17,7 @@ export const PlusMinusBtn = styled.button`
   background-color: ${themeColors.btnLightGreen};
   border: none;
   border-radius: ${rem(4)};
+  cursor: pointer;
 `
 
 const PrimaryBtnContainer = styled.div`
@@ -28,6 +29,7 @@ const PrimaryBtnContainer = styled.div`
   font-size: ${rem(14)};
   height: 100%;
   width: 100%;
+  cursor: pointer;
 `
 
 const PrimaryBtnTxt = styled(StyledText)`
@@ -39,6 +41,12 @@ const PrimaryBtnTxt = styled(StyledText)`
   text-transform: uppercase; 
 `
 
+const SecondaryBtnContainer = styled(PrimaryBtnContainer)`
+  border: 1px solid #8dc63f;
+  color: #8dc63f;
+  background: white;
+`
+
 const BackLinkContainer = styled.div`
   color: ${themeColors.linkColor};
   display: flex;
@@ -46,10 +54,16 @@ const BackLinkContainer = styled.div`
   align-items: center;
 `
 
-export const PrimaryBtn = ({ text,onClick=() => {}, }) => (
-  <PrimaryBtnContainer onClick={() => onClick()}>
+export const PrimaryBtn = ({ text, onClick=() => {}, style}) => (
+  <PrimaryBtnContainer onClick={() => onClick()} style={style}>
     <PrimaryBtnTxt>{text}</PrimaryBtnTxt>
   </PrimaryBtnContainer>
+)
+
+export const SecondaryBtn = ({ text, onClick=() => {}, style}) => (
+  <SecondaryBtnContainer onClick={() => onClick()} style={style}>
+    <PrimaryBtnTxt>{text}</PrimaryBtnTxt>
+  </SecondaryBtnContainer>
 )
 
 export const BackBtnLink = ({ style, onClick=() => {}, text }) => (
