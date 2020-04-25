@@ -1,9 +1,6 @@
 import styled from 'styled-components';
-import { device } from './device-sizes';
 import { rem } from './style-functions';
-import { Link } from "gatsby"
-import { themeColors } from "./theme"
-import { CustLabel } from "./text-styles"
+import { Label } from "./text-styles"
 
 export const FormContainer = styled.form`
     height: 100vh;
@@ -27,7 +24,7 @@ export const FormOption = styled.option`
   color: rgba(85, 85, 85, 0.5);
 `
 
-export const FormLabel = styled(CustLabel)`
+export const FormLabel = styled(Label)`
 	font-size: ${rem(12)};
 `;
 

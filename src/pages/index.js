@@ -18,19 +18,6 @@ const Banner = styled.div`
   background: rgba(255, 122, 0, 0.05);
   width: 100%;
   padding: ${rem(24)};
-
-  ${"" /* @media ${device("min", "laptop")} {
-    margin: 4.5rem;
-  } */};
-`
-
-const MultiDropDown = styled.div`
-  background: white;
-  height: ${rem(40)};
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: ${rem(36)};
 `
 
 const BannerHeader = styled.h1`

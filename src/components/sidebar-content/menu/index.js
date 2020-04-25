@@ -9,7 +9,6 @@ import {
 import { StyledText, NavLink } from "../../../utils/text-styles"
 import SideBar from "../../../utils/sidebar"
 import SideBarPortal from "../../../utils/portals/sidebar-portal"
-import { rem } from "../../../utils/style-functions"
 
 const MenuStyle = styled.div`
   display: flex;
@@ -28,7 +27,7 @@ const MobileNavLink = styled(NavLink)`
 const MobileSideBar = styled(SideBar)`
   transform: ${({ controls }) =>
     controls.openMenu ? "translateX(0)" : "translateX(-100%)"};
-  margin-top: ${rem(65)};
+    z-index: 1000;
 `
 
 const CloseBtnContainer = styled.div`

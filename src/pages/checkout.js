@@ -1,7 +1,6 @@
 import React, { useState } from "react"
 import { navigate } from "gatsby"
 import styled from "styled-components"
-import { MobileMenu, DesktopMenu, device } from "../utils/device-sizes"
 import { BackBtnLink } from "../utils/buttons"
 import { rem } from "../utils/style-functions"
 import { CheckoutInfoDesktop } from "../components/pages/checkout/"
@@ -12,15 +11,10 @@ import {
   CheckoutSecondPage,
   CheckoutThirdPage,
 } from "../components/pages/checkout"
+import { Container } from "../utils/containers"
 
 import Layout from "../components/layout"
 
-const Container = styled.div`
-  @media ${device("min", "laptop")} {
-    display: flex;
-    padding: ${rem(16)} ${rem(320)};
-  }
-`
 
 const MenuStyle = styled.div`
   display: flex;

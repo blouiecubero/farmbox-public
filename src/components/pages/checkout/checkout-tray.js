@@ -1,6 +1,6 @@
 import React from "react"
 import styled from "styled-components"
-import { MobileMenu, DesktopMenu, device } from "../../../utils/device-sizes"
+import { MobileMenu } from "../../../utils/device-sizes"
 import { rem } from "../../../utils/style-functions"
 import { PrimaryBtn } from "../../../utils/buttons"
 import { StyledText, PriceTag } from "../../../utils/text-styles"

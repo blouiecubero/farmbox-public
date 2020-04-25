@@ -45,7 +45,7 @@ const BasketSideBar = styled(SideBar)`
     controls.openBasket ? "translateX(0)" : "translateX(100%)"};
   right: 0;
   overflow: scroll;
-  padding-top: ${rem(65)};
+  z-index: 1000;
 `
 
 const BasketMenu = ({ toggleBasket, controls, basket }) => {

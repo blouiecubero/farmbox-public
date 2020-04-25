@@ -5,7 +5,7 @@ import _ from "lodash"
 import ProductCard from './product-card';
 import { device } from '../../../utils/device-sizes';
 import { rem, setColumns } from '../../../utils/style-functions';
-import { CustH3, CustLabel } from '../../../utils/text-styles';
+import { H3, Label } from '../../../utils/text-styles';
 
 
 const TitleBlock = styled.div`
@@ -44,8 +44,8 @@ const ShowCategories = ({products}) => {
     <>
       <TitleBlock>
         <div>
-          <CustH3>Categories</CustH3>
-          <CustLabel>Browse through our selection of fresh fruits!</CustLabel>
+          <H3>Categories</H3>
+          <Label>Browse through our selection of fresh fruits!</Label>
         </div>
       </TitleBlock>
 
@@ -54,8 +54,8 @@ const ShowCategories = ({products}) => {
           const items = groupedProuct[category];
           return (
             <CategoriesBlock key={category}>
-              <CustH3>{category}</CustH3>
-              <CustLabel>Our high quality selection of {category.toLowerCase()}</CustLabel>
+              <H3>{category}</H3>
+              <Label>Our high quality selection of {category.toLowerCase()}</Label>
               <ProductContainer>
                 {
                   items.map((item, index) => <ProductCard items={items} item={item} key={index} />)

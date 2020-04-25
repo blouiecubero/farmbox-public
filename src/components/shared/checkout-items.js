@@ -1,10 +1,9 @@
-import React, { useContext } from "react"
+import React from "react"
 import styled from "styled-components"
-import Image from "../image"
 
 import { device } from "../../utils/device-sizes"
 import { rem } from "../../utils/style-functions"
-import { CustH4, CustSpan, PriceTag } from "../../utils/text-styles"
+import { H4, Span, PriceTag } from "../../utils/text-styles"
 import { PlusMinusBtn } from "../../utils/buttons"
 import { MenuClose } from "../../utils/icons"
 
@@ -27,12 +26,16 @@ const CheckoutItemDetail = styled.div`
 `
 
 const CheckoutItemCounter = styled.div`
-  display: flex;
+  display: ${({show}) => show ? 'flex' : 'none' };
   justify-content: space-between;
   width: 100%;
   @media ${device("min", "laptop")} {
     width: 75%;
   }
+`
+
+const CustMenuClose = styled(MenuClose)`
+  display: ${({show}) => show ? 'block' : 'none' };
 `
 
 const CheckoutItemNumberContainer = styled.div`
@@ -51,56 +54,60 @@ const CheckoutItemNumber = styled.p`
   margin: auto;
 `
 
-const CheckoutItemBasketFormat = ({ item }) => (
-  <CheckoutItemDetail>
-    <CustH4>{item.ProductName}</CustH4>
-    <CustSpan>
-      {item.GroupingType.charAt(0).toUpperCase() + item.GroupingType.slice(1)}{" "}
-      of {item.Size}pcs • {item.Weight}
-      {item.Unit}
-    </CustSpan>
-    <PriceTag style={{ marginTop: `${rem(4)}` }}>PHP {item.Price}</PriceTag>
-    <CheckoutItemCounter>
-      <PlusMinusBtn>-</PlusMinusBtn>
-      <CheckoutItemNumberContainer>
-        <CheckoutItemNumber>1</CheckoutItemNumber>
-      </CheckoutItemNumberContainer>
-      <PlusMinusBtn>+</PlusMinusBtn>
-    </CheckoutItemCounter>
-  </CheckoutItemDetail>
-)
+const CheckoutItemBasketFormat = ({ item, show }) => {
+  return (
+    <CheckoutItemDetail>
+      <H4>{item.ProductName}</H4>
+      <Span>
+        {item.GroupingType.charAt(0).toUpperCase() + item.GroupingType.slice(1)}{" "}
+        of {item.Size}pcs • {item.Weight}
+        {item.Unit}
+      </Span>
+      <PriceTag style={{ marginTop: `${rem(4)}` }}>PHP {item.Price}</PriceTag>
+      <CheckoutItemCounter show={show}>
+        <PlusMinusBtn>-</PlusMinusBtn>
+        <CheckoutItemNumberContainer>
+          <CheckoutItemNumber>1</CheckoutItemNumber>
+        </CheckoutItemNumberContainer>
+        <PlusMinusBtn>+</PlusMinusBtn>
+      </CheckoutItemCounter>
+    </CheckoutItemDetail>
+  )
+}
 
-const CheckoutItemDefaultFormat = ({ item }) => (
-  <CheckoutItemDetail>
-    <CustH4>Default</CustH4>
-    <CustH4>{item.ProductName}</CustH4>
-    <CustSpan>
-      {item.GroupingType.charAt(0).toUpperCase() + item.GroupingType.slice(1)}{" "}
-      of {item.Size}pcs • {item.Weight}
-      {item.Unit}
-    </CustSpan>
-    <PriceTag style={{ marginTop: `${rem(4)}` }}>PHP {item.Price}</PriceTag>
-    <CheckoutItemCounter>
-      <PlusMinusBtn>-</PlusMinusBtn>
-      <CheckoutItemNumberContainer>
-        <CheckoutItemNumber>1</CheckoutItemNumber>
-      </CheckoutItemNumberContainer>
-      <PlusMinusBtn>+</PlusMinusBtn>
-    </CheckoutItemCounter>
-  </CheckoutItemDetail>
-)
+const CheckoutItemDefaultFormat = ({ item, show }) => {
+  return (
+    <CheckoutItemDetail>
+      <H4>{item.ProductName}</H4>
+      <Span>
+        {item.GroupingType.charAt(0).toUpperCase() + item.GroupingType.slice(1)}{" "}
+        of {item.Size}pcs • {item.Weight}
+        {item.Unit}
+      </Span>
+      <PriceTag style={{ marginTop: `${rem(4)}` }}>PHP {item.Price}</PriceTag>
+      <CheckoutItemCounter show={show}>
+        <PlusMinusBtn>-</PlusMinusBtn>
+        <CheckoutItemNumberContainer>
+          <CheckoutItemNumber>1</CheckoutItemNumber>
+        </CheckoutItemNumberContainer>
+        <PlusMinusBtn>+</PlusMinusBtn>
+      </CheckoutItemCounter>
+    </CheckoutItemDetail>
+  )
+}
 
-const CheckoutItems = ({ item, formatType='default' }) => {
-
+const CheckoutItems = ({ item, formatType = "default", display="edit" }) => {
+  const show = display !== "complete";
   const formatTypeComponent = {
-    'default': <CheckoutItemDefaultFormat item={item} />,
-    'basket' : <CheckoutItemBasketFormat item={item} />
+    default: <CheckoutItemDefaultFormat show={show} item={item} />,
+    basket: <CheckoutItemBasketFormat show={show} item={item} />,
   }
 
   return (
     <CheckoutContainer>
       <ImageContainer>
         <img
+          alt={item.ProductName}
           src={item.ImageUrl}
           style={{
             objectFit: "cover",
@@ -111,7 +118,7 @@ const CheckoutItems = ({ item, formatType='default' }) => {
         />
       </ImageContainer>
       {formatTypeComponent[formatType]}
-      <MenuClose />
+      <CustMenuClose show={show} />
     </CheckoutContainer>
   )
 }

@@ -4,7 +4,7 @@ import { rem } from './style-functions';
 import { Link } from "gatsby"
 import { themeColors } from "./theme"
 
-export const CustH3 = styled.h3`
+export const H3 = styled.h3`
 	font-size: ${rem(20)};
 	margin-bottom: ${rem(6)};
 	font-weight: 800;
@@ -12,7 +12,7 @@ export const CustH3 = styled.h3`
 		font-size: ${rem(24)};
 	}
 `;
-export const CustH4 = styled.h4`
+export const H4 = styled.h4`
 	font-size: ${rem(16)};
 	margin-bottom: ${rem(6)};
 	font-weight: 800;
@@ -22,7 +22,7 @@ export const CustH4 = styled.h4`
 	} */}
 `;
 
-export const CustLabel = styled.label`
+export const Label = styled.label`
 	font-size: ${rem(16)};
 	font-weight: 300;
 
@@ -30,7 +30,7 @@ export const CustLabel = styled.label`
 		font-size: ${rem(20)};
 	}
 `;
-export const CustSpan = styled.span`
+export const Span = styled.span`
 	font-size: ${rem(14)};
 	color: #555555;
 `
@@ -46,7 +46,6 @@ export const StyledText = styled.p`
   font-size: ${rem(16)};
   margin: 0;
   padding-left: ${rem(24)};
-  display: flex;
   align-items: center;
   line-height: ${rem(48)};
   display: inline-block;
@@ -61,7 +60,7 @@ export const NavLink = styled(Link)`
 	}
 `
 
-export const BoldLabel = styled(CustLabel)`
+export const BoldLabel = styled(Label)`
   &&{font-size: ${rem(12)};
   font-weight: bold;
   margin-bottom: ${rem(8)};

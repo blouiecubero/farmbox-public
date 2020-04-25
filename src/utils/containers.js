@@ -3,6 +3,19 @@ import styled from 'styled-components';
 import { device } from './device-sizes';
 import { rem } from './style-functions';
 
+
+export const Container = styled.div`
+  @media ${device("min", "laptop")} and ${device("max", "laptopL")} {
+    display: flex;
+    padding: ${rem(16)} ${rem(120)};
+  }
+  @media ${device("min", "laptopL")} {
+    display: flex;
+    padding: ${rem(16)} ${rem(320)};
+  }
+`
+
+
 export const CheckoutList = styled.div`
   display: flex;
   flex-direction: column;
