@@ -1,6 +1,6 @@
 import { FiArrowLeft } from "react-icons/fi"
-import { FaAngleDown } from "react-icons/fa"
-import { MdMenu, MdShoppingBasket, MdClose } from "react-icons/md"
+import { FaAngleDown,FaCheck, FaPhoneAlt, FaFacebookMessenger } from "react-icons/fa"
+import { MdMenu, MdShoppingBasket, MdClose, MdEmail } from "react-icons/md"
 import styled from "styled-components"
 import { rem } from "./style-functions"
 
@@ -26,3 +26,30 @@ export const BasketBtn = styled(MdShoppingBasket)`
 export const ArrowLeft = styled(FiArrowLeft)`
   font-size: ${rem(24)};
 `
+
+export const SuccessCheck = styled(FaCheck)`
+  font-size: ${rem(20)};
+  color: white;
+  margin: auto;
+`
+
+export const Phone = styled(FaPhoneAlt)`
+  font-size: ${rem(20)};
+  margin: auto;
+`
+
+export const Messenger = styled(FaFacebookMessenger)`
+  font-size: ${rem(20)};
+  margin: auto;
+`
+
+export const Email = styled(MdEmail)`
+  font-size: ${rem(20)};
+  margin: auto;
+`
+
+
+
+
+
+

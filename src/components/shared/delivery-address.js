@@ -18,12 +18,13 @@ const DeliveryAddressBody = styled.div`
   background: white;
 `
 const DeliveryAddressText = styled(StyledText)`
-  font-size: ${rem(14)};
+  font-size: ${rem(12)};
   font-weight: normal;
   text-align: center;
   line-height: ${rem(24)};
+  padding-left: 0;
   b {
-    padding-left: ${rem(4)};
+    padding-left: ${rem(2)};
   }
 `
 
@@ -33,29 +34,35 @@ const EditDetails = styled(StyledText)`
   position: absolute;
   top: 0;
   right: ${rem(16)};
-  display: ${({show}) => show ? 'block' : 'none'};
+  display: ${({ show }) => (show ? "block" : "none")};
 `
 
 const MapIcon = styled(GrMap)`
   font-size: ${rem(48)};
 `
 
-const DeliveryAddress = ({showEdit=true, onClick = () => {}}) => {
-  const placeholder = {
-    name: "Brian Cubero",
-    contactNumber: "+639771234567",
-    address: "Blk 50. Lot 6, Batangas st. South City Homes, Binan City, Laguna",
-  }
+const placeholder = {
+  name: "Brian Cubero",
+  contactNumber: "+639771234567",
+  address: "Blk 50. Lot 6, Batangas st. South City Homes, Binan City, Laguna",
+}
 
+const DeliveryAddress = ({
+  deliveryDetails = placeholder,
+  showEdit = true,
+  onClick = () => {},
+}) => {
   return (
     <DeliveryAddressBody>
-      <EditDetails show={showEdit} onClick={() => onClick()}>Edit Details</EditDetails>
+      <EditDetails show={showEdit} onClick={() => onClick()}>
+        Edit Details
+      </EditDetails>
       <MapIcon />
       <DeliveryAddressText>
-        Delivering to {`${placeholder.address}`}
+        Delivering to <b>{`${deliveryDetails.address}`}</b>
       </DeliveryAddressText>
       <DeliveryAddressText>
-        {`${placeholder.name}`} | {`${placeholder.contactNumber}`}
+        {`${deliveryDetails.name}`} | {`${deliveryDetails.contactNumber}`}
       </DeliveryAddressText>
     </DeliveryAddressBody>
   )

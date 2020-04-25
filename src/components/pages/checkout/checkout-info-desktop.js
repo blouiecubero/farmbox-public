@@ -3,7 +3,7 @@ import styled from "styled-components"
 import { rem } from "../../../utils/style-functions"
 import { PrimaryBtn } from "../../../utils/buttons"
 import { DeliveryAddress, Subtotal } from "../../../components/shared"
-import { BoldLabel, CustLabel } from "../../../utils/text-styles"
+import { BoldLabel, Label } from "../../../utils/text-styles"
 import { DesktopMenu } from "../../../utils/device-sizes"
 
 const SubInfo = styled.div`
@@ -42,9 +42,9 @@ const CheckoutInfoDesktop = ({
         <SubInfo show={page === 3}>
           <BoldLabel>PAYMENT METHOD</BoldLabel>
           <PaymentMethodInfo>
-            <CustLabel style={{ fontSize: `${rem(14)}` }}>
+            <Label style={{ fontSize: `${rem(14)}` }}>
               Bank Transfer
-            </CustLabel>
+            </Label>
           </PaymentMethodInfo>
         </SubInfo>
 

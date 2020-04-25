@@ -1,11 +1,10 @@
 import React from "react"
 import styled from "styled-components"
-import { MobileMenu, DesktopMenu, device } from "../../../utils/device-sizes"
+import { MobileMenu} from "../../../utils/device-sizes"
 import { rem } from "../../../utils/style-functions"
-import { PrimaryBtn } from "../../../utils/buttons"
 import { DeliveryAddress, Subtotal } from "../../../components/shared"
 
-import { CustH3, CustSpan, BoldLabel } from "../../../utils/text-styles"
+import { H3, Span, BoldLabel } from "../../../utils/text-styles"
 
 import {
   FormContainer,
@@ -30,11 +29,11 @@ const CheckoutSecondPage = ({ onClick = () => {} }) => {
   return (
     <>
       <div>
-        <CustH3>Your payment details please, and we're all set!</CustH3>
-        <CustSpan>
+        <H3>Your payment details please, and we're all set!</H3>
+        <Span>
           Make sure you review all of the details before you proceed to the next
           step.
-        </CustSpan>
+        </Span>
       </div>
       <FormContainer>
         <CustFormFieldContainer>

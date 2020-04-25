@@ -1,9 +1,6 @@
 import React from "react"
-import styled from "styled-components"
-import { MobileMenu, DesktopMenu, device } from "../../../utils/device-sizes"
 import { rem } from "../../../utils/style-functions"
-import { PrimaryBtn } from "../../../utils/buttons"
-import { CustH3, CustSpan } from "../../../utils/text-styles"
+import { H3, Span } from "../../../utils/text-styles"
 import {
   FormContainer,
   FormSelect,
@@ -17,10 +14,10 @@ const CheckoutFirstPage = () => {
   return (
     <>
       <div>
-        <CustH3>Tell us where to ship your order</CustH3>
-        <CustSpan>
+        <H3>Tell us where to ship your order</H3>
+        <Span>
           We need these details so we know where we can ship your item.
-        </CustSpan>
+        </Span>
       </div>
       <FormContainer>
         <FormFieldContainer>

@@ -1,9 +1,8 @@
 import React from 'react';
-import { Link } from '@reach/router';
 
 import styled from 'styled-components';
 import { rem } from '../../../utils/style-functions';
-import { CustH4, CustSpan, PriceTag } from "../../../utils/text-styles";
+import { H4, Span, PriceTag } from "../../../utils/text-styles";
 import { PlusMinusBtn } from '../../../utils/buttons';
 
 
@@ -38,14 +37,14 @@ const ProductCard = ({ items, item }) => {
   return (
     <ProductCardContainer>
       <ImageContainer items={items} >
-        <img src={ImageUrl} style={{ objectFit: 'cover', width: '100%', height: '100%', borderRadius: `${rem(8)}` }} />
+        <img src={ImageUrl} alt={ProductName} style={{ objectFit: 'cover', width: '100%', height: '100%', borderRadius: `${rem(8)}` }} />
       </ImageContainer>
-      <CustH4 style={{ marginTop: `${rem(8)}` }}>{ProductName}</CustH4>
+      <H4 style={{ marginTop: `${rem(8)}` }}>{ProductName}</H4>
       <MiscDetailsContainer>
         <MiscDetailsInnerContainer>
-          <CustSpan>
+          <Span>
             {GroupingType.charAt(0).toUpperCase() + GroupingType.slice(1)} of {Size}pcs • {Weight}{Unit}
-          </CustSpan>
+          </Span>
           <PriceTag style={{marginTop: `${rem(4)}` }}>
             PHP {Price}
           </PriceTag>
