@@ -3,7 +3,8 @@ import { connect } from "react-redux"
 import styled from "styled-components"
 import { toggleOrderTracker } from "../../../state/controls/controls-actions"
 import { H3, H4, PriceTag } from '../../../utils/text-styles'
-import { rem, device } from '../../../utils/style-functions'
+import { rem } from '../../../utils/style-functions'
+import { device } from '../../../utils/device-sizes'
 import SideBar from "../../../utils/sidebar"
 import SideBarPortal from "../../../utils/portals/sidebar-portal"
 import { PrimaryBtn, SecondaryBtn, BackBtnLink, PlusMinusBtn } from "../../../utils/buttons"
@@ -14,12 +15,17 @@ const MenuStyle = styled.div`
 `
 
 const ImageContainer = styled.div`
-  width: ${({options}) => options ? `${rem(128)}` : '100%'};
-  height: ${({options}) => options ? `${rem(80)}` : '25%'};
+  width: ${({options}) => options ? `${rem(96)}` : '100%'};
+  height: ${({options}) => options ? `${rem(64)}` : '25%'};
   border-radius: ${({options}) => options ? `${rem(4)}` : '0'};
   border: ${({options}) => options ? `${rem(1)} solid #DDD` : 'none'};
   margin-bottom: ${({options}) => options ? `${rem(8)}` : '0'};
   cursor: ${({options}) => options ? 'pointer' : 'auto'};
+
+  @media ${device("min", "tablet")} {
+    width: ${({options}) => options ? `${rem(128)}` : '100%'};
+    height: ${({options}) => options ? `${rem(90)}` : '25%'};
+  }
 `
 
 const Hr = styled.hr`
@@ -40,6 +46,7 @@ const RadioInput = styled.input`
   height: 1px;
   width: 1px;
   overflow: hidden;
+  opacity: 0;
 
   &:checked + label .option {
     border: ${rem(1.5)} solid #8DC63F;
@@ -48,8 +55,13 @@ const RadioInput = styled.input`
 
 const PiecesLabel = styled.label`
   text-align: center;
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 12px;
+  line-height: 18px;
+
+  @media ${device("min", "tablet")} and ${device("max", "desktop")} {
+		font-size: 14px;
+    line-height: 20px;
+	}
 `
 
 const CheckoutItemCounter = styled.div`
@@ -57,7 +69,6 @@ const CheckoutItemCounter = styled.div`
   justify-content: space-between;
   width: 50%;
   padding-bottom: ${rem(8)}
-  
 `
 
 const CheckoutItemNumberContainer = styled.div`
@@ -82,9 +93,13 @@ const CheckoutBtnsWrapper = styled.div`
 `
 
 const OrderTrackerSideBar = styled(SideBar)`
-  max-width: ${rem(480)};
   transform: ${({ controls }) =>  controls.openOrderTracker ? "translateX(0)" : "translateX(-100%)"};
   z-index: 1000;
+  overflow: scroll;
+
+  @media ${device("min", "laptop")} {
+    width: ${rem(480)}
+  }
 `
 
 const OrderTrackerMenu = ({ toggleOrderTracker, controls, data }) => {

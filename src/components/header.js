@@ -21,7 +21,6 @@ const NavBody = styled.div`
 	@media ${device("min", "laptop")} and ${device("max", "desktop")} {
 		color: ${themeColors.text};
 		padding: ${rem(12)} 0;
-		
 	}
 `
 
