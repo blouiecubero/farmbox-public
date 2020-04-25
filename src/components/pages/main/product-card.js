@@ -1,4 +1,7 @@
 import React from 'react';
+import { connect } from "react-redux"
+import { Link } from '@reach/router';
+import { toggleOrderTracker } from "../../../state/controls/controls-actions";
 
 import styled from 'styled-components';
 import { rem } from '../../../utils/style-functions';
@@ -31,7 +34,7 @@ const MiscDetailsInnerContainer = styled.div`
   flex-direction: column;
 `
 
-const ProductCard = ({ items, item }) => {
+const ProductCard = ({ items, item, toggleOrderTracker }) => {
   const { ProductName, ImageUrl, GroupingType, Price, Size, Weight, Unit } = item;
 
   return (
@@ -49,10 +52,10 @@ const ProductCard = ({ items, item }) => {
             PHP {Price}
           </PriceTag>
         </MiscDetailsInnerContainer>
-        <PlusMinusBtn>+</PlusMinusBtn>
+        <PlusMinusBtn onClick={() => toggleOrderTracker()}>+</PlusMinusBtn>
       </MiscDetailsContainer>
     </ProductCardContainer>
   );
 }
 
-export default ProductCard;
+export default connect(null, { toggleOrderTracker })(ProductCard)
