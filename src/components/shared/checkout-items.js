@@ -43,7 +43,7 @@ const CheckoutItemNumberContainer = styled.div`
   border: 1px solid #dddddd;
   box-sizing: border-box;
   border-radius: 4px;
-  width: 100%;
+  width: 50%;
   display: flex;
   margin: 0 ${rem(8)};
   font-size: ${rem(14)};

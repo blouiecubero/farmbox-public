@@ -36,6 +36,7 @@ const PrimaryBtnTxt = styled(StyledText)`
   margin: auto;
   padding: 0;
   height: 100%;
+  text-transform: uppercase; 
 `
 
 const BackLinkContainer = styled.div`

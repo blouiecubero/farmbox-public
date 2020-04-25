@@ -27,9 +27,10 @@ const CategoriesBlock = styled.div`
 
 const ProductContainer = styled.div`
   display: flex;
-  overflow-x: scroll;
+  flex-wrap: wrap;
   @media ${device('min', 'mobileS')} and ${device('max', 'laptop')} {
     overflow-x: auto;
+    flex-wrap: nowrap;
 
     &::-webkit-scrollbar {
       display: none;

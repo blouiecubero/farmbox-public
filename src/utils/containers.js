@@ -17,7 +17,7 @@ export const Container = styled.div`
 
 
 export const CheckoutList = styled.div`
-  display: flex;
+  display: block;
   flex-direction: column;
   border-bottom: 0.5px solid #eeeeee;
   padding: ${rem(16)} 0;
