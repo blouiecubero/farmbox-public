@@ -45,11 +45,9 @@ const Layout = ({ children, somethingIsOpen }) => {
   `)
   return (
     <>
-      <div>
-        <MobileSideBarMenu />
-        <BasketMenu />
-        <OrderTakerMenu data={data} />
-      </div>
+      <MobileSideBarMenu />
+      <BasketMenu />
+      <OrderTakerMenu data={data} />
       <OpacityLayer show={somethingIsOpen} />
 
       <div>
