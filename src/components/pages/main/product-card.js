@@ -4,6 +4,7 @@ import { Link } from '@reach/router';
 import { toggleOrderTracker } from "../../../state/controls/controls-actions";
 
 import styled from 'styled-components';
+import { device } from '../../../utils/device-sizes';
 import { rem } from '../../../utils/style-functions';
 import { H4, Span, PriceTag } from "../../../utils/text-styles";
 import { PlusMinusBtn } from '../../../utils/buttons';
@@ -12,7 +13,10 @@ import { PlusMinusBtn } from '../../../utils/buttons';
 const ProductCardContainer = styled.div`
   display: flex;
   flex-direction: column;
-  margin-right: ${rem(24)};
+
+  @media ${device("min", "mobileS")} and ${device("max", "tablet")} {
+    margin-right: ${rem(24)};
+  }
 `;
 
 const ImageContainer = styled.div`

@@ -27,6 +27,7 @@ const CategoriesBlock = styled.div`
 
 const ProductContainer = styled.div`
   display: flex;
+  justify-content: space-between;
   flex-wrap: wrap;
   @media ${device('min', 'mobileS')} and ${device('max', 'laptop')} {
     overflow-x: auto;
