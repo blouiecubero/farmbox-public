@@ -36,7 +36,7 @@ const CheckoutInfoDesktop = ({
       <CheckoutInfoDesktopContainer>
         <SubInfo show={page >= 2}>
           <BoldLabel>DELIVERY ADDRESS</BoldLabel>
-          <DeliveryAddress onClick={onDeliveryClick} />
+          <DeliveryAddress showEdit={page <= 2} onClick={onDeliveryClick} />
         </SubInfo>
 
         <SubInfo show={page === 3}>

@@ -36,6 +36,12 @@ export const FormTextField = styled.input`
   height: 40px;
   padding: ${rem(10)} ${rem(12)};
   font-size: ${rem(14)};
+
+  &::-webkit-outer-spin-button,
+  &::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
 `
 
 export const FormFieldContainer = styled.div`

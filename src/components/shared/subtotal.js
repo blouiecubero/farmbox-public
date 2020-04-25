@@ -6,8 +6,7 @@ import { StyledText } from "../../utils/text-styles"
 
 const SubtotalBody = styled.div`
   padding: ${rem(16)};
-  display: flex;
-  flex-direction: column;
+  display: block;
   border: 1px solid #eeeeee;
   box-sizing: border-box;
   border-radius: 4px;

@@ -1,7 +1,7 @@
 import React from "react"
 import styled from "styled-components"
 import { rem } from "../../../utils/style-functions"
-import { StyledText,Span } from "../../../utils/text-styles"
+import { StyledText, Span } from "../../../utils/text-styles"
 import { SuccessCheck } from "../../../utils/icons"
 
 const SaySuccess = styled.div`
@@ -16,8 +16,16 @@ const SaySuccess = styled.div`
   text-align: center;
 `
 
-const SuccessCheckContainer = styled.div`
+const SuccessCheckWrapper = styled.div`
   position: absolute;
+  left: 0;
+  top: -15px;
+  display: flex;
+  width: 100%;
+`
+
+const SuccessCheckContainer = styled.div`
+  margin: auto;
   top: -15px;
   left: 50%;
   display: flex;
@@ -35,11 +43,13 @@ const SuccessLeadText = styled(StyledText)`
   padding-bottom: ${rem(8)};
 `
 
-const SuccessOrder = ({orderNumber}) => (
+const SuccessOrder = ({ orderNumber }) => (
   <SaySuccess>
-    <SuccessCheckContainer>
-      <SuccessCheck />
-    </SuccessCheckContainer>
+    <SuccessCheckWrapper>
+      <SuccessCheckContainer>
+        <SuccessCheck />
+      </SuccessCheckContainer>
+    </SuccessCheckWrapper>
     <SuccessLeadText>{`Your order ${orderNumber} is confirmed.`}</SuccessLeadText>
     <Span>
       Thank you for trusting us! We will send you an email confirmation of your

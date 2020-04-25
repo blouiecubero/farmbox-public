@@ -18,7 +18,7 @@ const DeliveryAddressBody = styled.div`
   background: white;
 `
 const DeliveryAddressText = styled(StyledText)`
-  font-size: ${rem(12)};
+  font-size: ${rem(14)};
   font-weight: normal;
   text-align: center;
   line-height: ${rem(24)};

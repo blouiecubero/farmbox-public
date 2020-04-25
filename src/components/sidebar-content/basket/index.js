@@ -16,6 +16,7 @@ const MenuStyle = styled.div`
   flex-direction: column;
   padding: ${rem(16)};
   position: relative;
+  height: 100vh;
 `
 
 const BasketHeader = styled.h3`
