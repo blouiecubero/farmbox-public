@@ -5,12 +5,19 @@
 			"providerPlugin": "awscloudformation",
 			"output": {
 				"authConfig": {
-					"additionalAuthenticationProviders": [],
+					"additionalAuthenticationProviders": [
+						{
+							"authenticationType": "API_KEY",
+							"apiKeyConfig": {
+								"description": "",
+								"apiKeyExpirationDays": 7
+							}
+						}
+					],
 					"defaultAuthentication": {
-						"authenticationType": "API_KEY",
-						"apiKeyConfig": {
-							"description": "ApiKey for Farmboxdev",
-							"apiKeyExpirationDays": 7
+						"authenticationType": "AMAZON_COGNITO_USER_POOLS",
+						"userPoolConfig": {
+							"userPoolId": "authfarmbox99c2d310"
 						}
 					}
 				}
@@ -23,5 +30,7 @@
 			"providerPlugin": "awscloudformation",
 			"dependsOn": []
 		}
-	}
+	},
+	"storage": {},
+	"function": {}
 }

@@ -1,6 +1,6 @@
 {
     "identityPoolName": "farmbox99c2d310_identitypool_99c2d310",
-    "allowUnauthenticatedIdentities": false,
+    "allowUnauthenticatedIdentities": true,
     "resourceNameTruncated": "farmbo99c2d310",
     "userPoolName": "farmbox99c2d310_userpool_99c2d310",
     "autoVerifiedAttributes": [

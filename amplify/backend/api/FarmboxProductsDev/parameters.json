@@ -1,5 +1,11 @@
 {
     "AppSyncApiName": "FarmboxProductsDev",
     "DynamoDBBillingMode": "PAY_PER_REQUEST",
-    "DynamoDBEnableServerSideEncryption": "false"
+    "DynamoDBEnableServerSideEncryption": "false",
+    "AuthCognitoUserPoolId": {
+        "Fn::GetAtt": [
+            "authfarmbox99c2d310",
+            "Outputs.UserPoolId"
+        ]
+    }
 }

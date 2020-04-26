@@ -1,12 +1,24 @@
-type Products @model {
-  Brand: String,
-  Category: String,
-  Weight: String!,
-  Price: Float!,
-  ProductName: String!,
-  GroupingType: String,
-  Size: Float!,
-  UniqueItemName: String,
-  Unit: String,
+type Products @model @auth (rules: [{allow: public, provider: apiKey, operations: [read]}]) {
+  Brand: String
+  Category: String
+  Weight: String!
+  Price: Float!
+  ProductName: String!
+  GroupingType: String
+  Size: Float!
+  UniqueItemName: String
+  Unit: String
   ImageUrl: String
+}
+
+type Order
+  @model
+  @auth(rules: [{ allow: owner }, { allow: groups, groups: ["Admin"] }]) {
+  Id: ID!
+  Owner: String,
+  DeliveryDate: String!,
+  Address: String!,
+  ContactNumber: String!,
+  TotalAmount: Float!
+  Items: [Products]!
 }
