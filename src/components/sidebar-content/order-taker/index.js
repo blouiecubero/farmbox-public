@@ -1,5 +1,5 @@
 import React, { useState } from "react"
-import { connect } from "react-redux"
+import { connect, useSelector } from "react-redux"
 import styled from "styled-components"
 import { toggleOrderTracker } from "../../../state/controls/controls-actions"
 import { H3, H4, PriceTag } from '../../../utils/text-styles'
@@ -102,7 +102,12 @@ const OrderTrackerSideBar = styled(SideBar)`
   }
 `
 
-const OrderTrackerMenu = ({ toggleOrderTracker, controls, data }) => {
+const OrderTrackerMenu = ({ toggleOrderTracker, controls }) => {
+  // ! selected product data from reducer
+  const selectedProduct = useSelector(state => state.selectedProduct);
+  const { ProductName, ImageUrl, Price } = selectedProduct;
+
+  // ! component state
   const [isFirstOptionChecked, setFirstOptionChecked] = useState(false);
   const [isSecondOptionChecked, setSecondOptionChecked] = useState(false);
   const [isThirdOptionChecked, setThirdOptionChecked] = useState(false);
@@ -157,15 +162,15 @@ const OrderTrackerMenu = ({ toggleOrderTracker, controls, data }) => {
         <BackBtnLink
             onClick={() => toggleOrderTracker()}
             text={"Back to Shopping List"}
-            style={{position: 'absolute', color: 'white', top: '10px', left: '15px', fontSize: '14px'}}
+            style={{position: 'absolute', top: '10px', left: '15px', fontSize: '14px'}}
           />
           <ImageContainer>
-            <img src="https://via.placeholder.com/480x240" style={{ objectFit: 'cover', width: '100%', height: '100%'}} />
+            <img src={ImageUrl} style={{ objectFit: 'cover', width: '100%', height: '100%'}} />
           </ImageContainer>
           <div style={{margin: `0 ${rem(24)}`}}>
-            <H3>Fuji Apple</H3>
+            <H3>{ProductName}</H3>
             <PriceTag>
-              PHP 350
+              PHP{Price}
             </PriceTag>
             <Hr />
             <H4>Customize your order</H4>
@@ -215,8 +220,8 @@ const OrderTrackerMenu = ({ toggleOrderTracker, controls, data }) => {
   )
 }
 
-const mapStateToProps = ({controls}) => {
-    return {controls}
+const mapStateToProps = ({ controls }) => {
+    return { controls }
 }
 
 export default connect(mapStateToProps, { toggleOrderTracker })(OrderTrackerMenu)

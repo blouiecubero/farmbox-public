@@ -1,7 +1,7 @@
 import React from 'react';
 import { connect } from "react-redux"
-import { Link } from '@reach/router';
 import { toggleOrderTracker } from "../../../state/controls/controls-actions";
+import { addToOrderMenu } from "../../../state/selected-product/selected-product-actions";
 
 import styled from 'styled-components';
 import { device } from '../../../utils/device-sizes';
@@ -28,6 +28,7 @@ const ImageContainer = styled.div`
 `;
 
 const MiscDetailsContainer = styled.div`
+  width: ${({ items }) => (items.length > 1 ? `${rem(288)}` : `${rem(328)}`)};
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -38,8 +39,13 @@ const MiscDetailsInnerContainer = styled.div`
   flex-direction: column;
 `
 
-const ProductCard = ({ items, item, toggleOrderTracker }) => {
+const ProductCard = ({ items, item, toggleOrderTracker, addToOrderMenu }) => {
   const { ProductName, ImageUrl, GroupingType, Price, Size, Weight, Unit } = item;
+
+  const addToOrderTracker = (data) => {
+    toggleOrderTracker()
+    addToOrderMenu(data)
+  }
 
   return (
     <ProductCardContainer>
@@ -47,7 +53,7 @@ const ProductCard = ({ items, item, toggleOrderTracker }) => {
         <img src={ImageUrl} alt={ProductName} style={{ objectFit: 'cover', width: '100%', height: '100%', borderRadius: `${rem(8)}` }} />
       </ImageContainer>
       <H4 style={{ marginTop: `${rem(8)}` }}>{ProductName}</H4>
-      <MiscDetailsContainer>
+      <MiscDetailsContainer items={items}>
         <MiscDetailsInnerContainer>
           <Span>
             {GroupingType.charAt(0).toUpperCase() + GroupingType.slice(1)} of {Size}pcs • {Weight}{Unit}
@@ -56,10 +62,10 @@ const ProductCard = ({ items, item, toggleOrderTracker }) => {
             PHP {Price}
           </PriceTag>
         </MiscDetailsInnerContainer>
-        <PlusMinusBtn onClick={() => toggleOrderTracker()}>+</PlusMinusBtn>
+        <PlusMinusBtn onClick={() => addToOrderTracker(item)}>+</PlusMinusBtn>
       </MiscDetailsContainer>
     </ProductCardContainer>
   );
 }
 
-export default connect(null, { toggleOrderTracker })(ProductCard)
+export default connect(null, { toggleOrderTracker, addToOrderMenu })(ProductCard)

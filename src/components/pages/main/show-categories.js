@@ -4,7 +4,7 @@ import _ from "lodash"
 
 import ProductCard from './product-card';
 import { device } from '../../../utils/device-sizes';
-import { rem, setColumns } from '../../../utils/style-functions';
+import { rem, setColumns } from "../../../utils/style-functions"
 import { H3, Label } from '../../../utils/text-styles';
 
 
@@ -37,9 +37,19 @@ const ProductContainer = styled.div`
       display: none;
     }
 	}
+
+  @media ${device("min", "laptop")} {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    justify-content: space-between;
+
+  }
+  @media ${device('min', 'laptopL')} {
+    grid-column-gap: ${rem(50)};
+  }
 `;
 
-const ShowCategories = ({products}) => {
+const ShowCategories = ({ products }) => {
   const groupedProuct = _.groupBy(products, "Category")
 
   return (
