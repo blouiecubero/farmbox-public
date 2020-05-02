@@ -12,9 +12,9 @@ import {
   CheckoutThirdPage,
 } from "../components/pages/checkout"
 import { Container } from "../utils/containers"
+import { saveOrder } from "../api/orders"
 
 import Layout from "../components/layout"
-
 
 const MenuStyle = styled.div`
   display: flex;
@@ -54,6 +54,60 @@ const CheckoutPage = () => {
   const [checkoutNavState, setCheckoutNavState] = useState(initialState)
   const [currentNavState, setCurrentNavState] = useState(1)
 
+  const bodyMocked = {
+    ContactPerson: "Yamcha",
+    DeliveryDate: "2020-05-02",
+    Address: "221B Baker St",
+    ContactNumber: "0912823828",
+    TotalAmount: 400,
+    Items: [
+      {
+        Brand: "Nestle",
+        Category: "Apples",
+        Weight: "80",
+        Price: "400",
+        ProductName: "Nestle Apples",
+        GroupingType: "box",
+        Unit: "kg",
+        ImageUrl:
+          "https://farmbox-assets.s3-ap-southeast-1.amazonaws.com/menu-box-of-grapes-2.png",
+      },
+      {
+        Brand: "Nestle",
+        Category: "Apples",
+        Weight: "80",
+        Price: "400",
+        ProductName: "Nestle Apples",
+        GroupingType: "box",
+        Unit: "kg",
+        ImageUrl:
+          "https://farmbox-assets.s3-ap-southeast-1.amazonaws.com/menu-box-of-grapes-2.png",
+      },
+      {
+        Brand: "Nestle",
+        Category: "Apples",
+        Weight: "80",
+        Price: "400",
+        ProductName: "Nestle Apples",
+        GroupingType: "box",
+        Unit: "kg",
+        ImageUrl:
+          "https://farmbox-assets.s3-ap-southeast-1.amazonaws.com/menu-box-of-grapes-2.png",
+      },
+      {
+        Brand: "Nestle",
+        Category: "Apples",
+        Weight: "80",
+        Price: "400",
+        ProductName: "Nestle Apples",
+        GroupingType: "box",
+        Unit: "kg",
+        ImageUrl:
+          "https://farmbox-assets.s3-ap-southeast-1.amazonaws.com/menu-box-of-grapes-2.png",
+      },
+    ],
+  }
+
   const backBtnFunc = () => {
     if (currentNavState === 1) {
       navigate("/")
@@ -66,9 +120,15 @@ const CheckoutPage = () => {
     }
   }
 
-  const proceedBtnFunc = () => {
+  const proceedBtnFunc = async () => {
     if (currentNavState === Object.keys(checkoutNavState).length) {
-      navigate("/success")
+      console.log("saving order")
+      try {
+        await saveOrder({ body: bodyMocked })
+        navigate("/success")
+      } catch (e) {
+        console.log("error:", e)
+      }
     } else {
       const updatedNavState = currentNavState + 1
       setCurrentNavState(updatedNavState)
@@ -103,7 +163,11 @@ const CheckoutPage = () => {
         </MenuStyle>
 
         <CheckoutInfo>
-          <CheckoutInfoDesktop onDeliveryClick={backBtnFunc} onClickProceed={proceedBtnFunc} page={currentNavState} />
+          <CheckoutInfoDesktop
+            onDeliveryClick={backBtnFunc}
+            onClickProceed={proceedBtnFunc}
+            page={currentNavState}
+          />
         </CheckoutInfo>
       </Container>
     </Layout>

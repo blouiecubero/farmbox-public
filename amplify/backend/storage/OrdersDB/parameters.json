@@ -1,0 +1,7 @@
+{
+    "tableName": "OrdersDB",
+    "partitionKeyName": "Id",
+    "partitionKeyType": "S",
+    "sortKeyName": "DeliveryDate",
+    "sortKeyType": "S"
+}
