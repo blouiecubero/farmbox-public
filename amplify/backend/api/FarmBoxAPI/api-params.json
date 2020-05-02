@@ -1,0 +1,45 @@
+{
+    "paths": [
+        {
+            "name": "/orders",
+            "lambdaFunction": "OrderFunction",
+            "privacy": {
+                "protected": true,
+                "auth": [
+                    "/POST",
+                    "/PUT",
+                    "/PATCH"
+                ],
+                "unauth": [
+                    "/POST",
+                    "/PUT",
+                    "/PATCH"
+                ]
+            }
+        }
+    ],
+    "resourceName": "FarmBoxAPI",
+    "apiName": "FarmBoxAPI",
+    "functionArns": [
+        {
+            "lambdaFunction": "OrderFunction"
+        }
+    ],
+    "privacy": {
+        "auth": 1,
+        "unauth": 1,
+        "authRoleName": "amplify-farmbox-dev-184946-authRole",
+        "unAuthRoleName": "amplify-farmbox-dev-184946-unauthRole"
+    },
+    "dependsOn": [
+        {
+            "category": "function",
+            "resourceName": "OrderFunction",
+            "attributes": [
+                "Name",
+                "Arn"
+            ]
+        }
+    ],
+    "uuid": "633b8afb"
+}
