@@ -129,6 +129,7 @@ const CheckoutPage = () => {
       } catch (e) {
         console.log("error:", e)
       }
+      
     } else {
       const updatedNavState = currentNavState + 1
       setCurrentNavState(updatedNavState)
