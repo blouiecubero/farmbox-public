@@ -44,15 +44,15 @@ const PitchText = styled.div`
 const PitchBlock = () => (
 	<PitchTextDiv>
 		<PitchText>
-			<Image width={`${rem(40)}`} height={`${rem(40)}`} borderRadius={'100%'} imageName={'gatsby-icon.png'} />
+			{/* <Image width={`${rem(40)}`} height={`${rem(40)}`} borderRadius={'100%'} imageName={'gatsby-icon.png'} /> */}
 			<p>100% Guaranteed Fresh</p>
 		</PitchText>
 		<PitchText>
-			<Image width={`${rem(40)}`} height={`${rem(40)}`} borderRadius={'100%'} imageName={'gatsby-icon.png'} />
+			{/* <Image width={`${rem(40)}`} height={`${rem(40)}`} borderRadius={'100%'} imageName={'gatsby-icon.png'} /> */}
 			<p>Affordable & Accessible</p>
 		</PitchText>
 		<PitchText>
-			<Image width={`${rem(40)}`} height={`${rem(40)}`} borderRadius={'100%'} imageName={'gatsby-icon.png'} />
+			{/* <Image width={`${rem(40)}`} height={`${rem(40)}`} borderRadius={'100%'} imageName={'gatsby-icon.png'} /> */}
 			<p>Support Local Farmers</p>
 		</PitchText>
 	</PitchTextDiv>

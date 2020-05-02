@@ -54,13 +54,6 @@ const ShowCategories = ({ products }) => {
 
   return (
     <>
-      <TitleBlock>
-        <div>
-          <H3>Categories</H3>
-          <Label>Browse through our selection of fresh fruits!</Label>
-        </div>
-      </TitleBlock>
-
       {
         Object.keys(groupedProuct).map(category => {
           const items = groupedProuct[category];

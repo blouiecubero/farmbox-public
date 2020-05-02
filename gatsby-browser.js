@@ -8,6 +8,7 @@
 import Amplify, { API } from 'aws-amplify';
 import awsconfig from './src/aws-exports';
 
+console.log('configuring amplify')
 Amplify.configure(awsconfig);
 
 export { default as wrapRootElement } from './src/state/ReduxWrapper';
