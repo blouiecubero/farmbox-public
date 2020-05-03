@@ -27,7 +27,7 @@ const MobileNavLink = styled(NavLink)`
 const MobileSideBar = styled(SideBar)`
   transform: ${({ controls }) =>
     controls.openMenu ? "translateX(0)" : "translateX(-100%)"};
-    z-index: 1000;
+  z-index: 1000;
 `
 
 const CloseBtnContainer = styled.div`
@@ -37,48 +37,50 @@ const CloseBtnContainer = styled.div`
 
 const MobileSideBarMenu = ({ toggleBasket, toggleMenu, controls }) => {
   return (
-    <SideBarPortal>
-      <MobileSideBar controls={controls}>
-        <MenuStyle>
-          <CloseBtnContainer>
-            <MenuClose onClick={() => toggleMenu()} />
-          </CloseBtnContainer>
+    <div>
+      <SideBarPortal>
+        <MobileSideBar controls={controls}>
+          <MenuStyle>
+            <CloseBtnContainer>
+              <MenuClose onClick={() => toggleMenu()} />
+            </CloseBtnContainer>
 
-          <MobileStyledText>
-            <MobileNavLink onClick={() => toggleMenu()} to="/">
-              HOME
-            </MobileNavLink>
-          </MobileStyledText>
-          <MobileStyledText>
-            <MobileNavLink onClick={() => toggleMenu()} to="/about_us">
-              ABOUT US
-            </MobileNavLink>
-          </MobileStyledText>
-          <MobileStyledText>
-            <MobileNavLink onClick={() => toggleMenu()} to="/contact_us">
-              CONTACT US
-            </MobileNavLink>
-          </MobileStyledText>
-          <MobileStyledText>
-            <MobileNavLink onClick={() => toggleMenu()} to="#">
-              {" "}
-              <BasketBtn onClick={() => toggleBasket()} />
-            </MobileNavLink>
-          </MobileStyledText>
+            <MobileStyledText>
+              <MobileNavLink onClick={() => toggleMenu()} to="/">
+                HOME
+              </MobileNavLink>
+            </MobileStyledText>
+            <MobileStyledText>
+              <MobileNavLink onClick={() => toggleMenu()} to="/about_us">
+                ABOUT US
+              </MobileNavLink>
+            </MobileStyledText>
+            <MobileStyledText>
+              <MobileNavLink onClick={() => toggleMenu()} to="/contact_us">
+                CONTACT US
+              </MobileNavLink>
+            </MobileStyledText>
+            <MobileStyledText>
+              <MobileNavLink onClick={() => toggleMenu()} to="#">
+                {" "}
+                <BasketBtn onClick={() => toggleBasket()} />
+              </MobileNavLink>
+            </MobileStyledText>
 
-          <MobileStyledText>
-            <MobileNavLink onClick={() => toggleMenu()} to="#">
-              LOG IN
-            </MobileNavLink>
-          </MobileStyledText>
-          <MobileStyledText>
-            <MobileNavLink onClick={() => toggleMenu()} to="#">
-              SIGN UP
-            </MobileNavLink>
-          </MobileStyledText>
-        </MenuStyle>
-      </MobileSideBar>
-    </SideBarPortal>
+            <MobileStyledText>
+              <MobileNavLink onClick={() => toggleMenu()} to="#">
+                LOG IN
+              </MobileNavLink>
+            </MobileStyledText>
+            <MobileStyledText>
+              <MobileNavLink onClick={() => toggleMenu()} to="#">
+                SIGN UP
+              </MobileNavLink>
+            </MobileStyledText>
+          </MenuStyle>
+        </MobileSideBar>
+      </SideBarPortal>
+    </div>
   )
 }
 
