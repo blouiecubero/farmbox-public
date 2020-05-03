@@ -156,6 +156,7 @@ const OrderTrackerMenu = ({ toggleOrderTracker, controls }) => {
   }
 
   return (
+    <div>
     <SideBarPortal>
       <OrderTrackerSideBar controls={controls}>
         <MenuStyle>
@@ -217,6 +218,7 @@ const OrderTrackerMenu = ({ toggleOrderTracker, controls }) => {
         </MenuStyle>
       </OrderTrackerSideBar>
     </SideBarPortal>
+    </div>
   )
 }
 
