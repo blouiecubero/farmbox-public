@@ -1,10 +1,14 @@
-import React from "react"
+import React, {useState, useEffect} from "react"
+import { connect } from "react-redux"
 import styled from "styled-components"
 import { rem } from "../../../utils/style-functions"
 import { PrimaryBtn } from "../../../utils/buttons"
 import { DeliveryAddress, Subtotal } from "../../../components/shared"
 import { BoldLabel, Label } from "../../../utils/text-styles"
 import { DesktopMenu } from "../../../utils/device-sizes"
+import { touchAllFields } from "../../../state/checkout/checkout-form-actions"
+import { validateForm } from "./form-validation-utils/validate-fields"
+
 
 const SubInfo = styled.div`
   margin: ${rem(16)} 0;
@@ -28,9 +32,28 @@ const PaymentMethodInfo = styled.div`
 const CheckoutInfoDesktop = ({
   page,
   shippingFee,
+  checkoutForm,
+  touchAllFields,
   onDeliveryClick = () => {},
   onClickProceed = () => {},
 }) => {
+
+  let [paymentMethod, setPaymentMethod] = useState('')
+
+  useEffect(() => {
+    setPaymentMethod(checkoutForm.values.PaymentMethod.value)
+  })
+
+  const nextStep = () => {
+    let valid = validateForm(checkoutForm.values, page)
+
+    if (valid) {
+      onClickProceed()
+    } else {
+      touchAllFields(checkoutForm.values,page)
+    }
+  }
+
   return (
     <DesktopMenu>
       <CheckoutInfoDesktopContainer>
@@ -43,7 +66,7 @@ const CheckoutInfoDesktop = ({
           <BoldLabel>PAYMENT METHOD</BoldLabel>
           <PaymentMethodInfo>
             <Label style={{ fontSize: `${rem(14)}` }}>
-              Bank Transfer
+              {paymentMethod}
             </Label>
           </PaymentMethodInfo>
         </SubInfo>
@@ -54,7 +77,7 @@ const CheckoutInfoDesktop = ({
         </SubInfo>
 
         <PrimaryBtn
-          onClick={() => onClickProceed()}
+          onClick={() => nextStep()}
           text="Proceed to Next Step"
         />
       </CheckoutInfoDesktopContainer>
@@ -62,4 +85,8 @@ const CheckoutInfoDesktop = ({
   )
 }
 
-export default CheckoutInfoDesktop
+const mapStateToProps = ({ checkoutForm }) => {
+  return {checkoutForm}
+}
+
+export default connect(mapStateToProps, {touchAllFields})(CheckoutInfoDesktop)

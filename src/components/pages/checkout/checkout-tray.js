@@ -1,9 +1,12 @@
 import React from "react"
+import { connect } from "react-redux"
 import styled from "styled-components"
 import { MobileMenu } from "../../../utils/device-sizes"
 import { rem } from "../../../utils/style-functions"
 import { PrimaryBtn } from "../../../utils/buttons"
 import { StyledText, PriceTag } from "../../../utils/text-styles"
+import { touchAllFields } from "../../../state/checkout/checkout-form-actions"
+import { validateForm } from "./form-validation-utils/validate-fields"
 
 const TrayLayer = styled.div`
   background: white;
@@ -34,7 +37,23 @@ const CheckoutBtnWrapper = styled.div`
   flex-basis: 85%;
 `
 
-const CheckoutTray = ({ onClick }) => {
+const CheckoutTray = ({
+  checkoutForm,
+  touchAllFields,
+  onClick,
+  page,
+}) => {
+  const nextStep = () => {
+    
+    let valid = validateForm(checkoutForm.values, page)
+
+    if (valid) {
+      onClick()
+    } else {
+      touchAllFields(checkoutForm.values, page)
+    }
+  }
+
   return (
     <MobileMenu>
       <TrayLayer>
@@ -43,11 +62,17 @@ const CheckoutTray = ({ onClick }) => {
           <PriceTag>PHP 1400</PriceTag>
         </TotalAmount>
         <CheckoutBtnWrapper>
-          <PrimaryBtn onClick={() => onClick()} text="Proceed to Next Step" />
+          <PrimaryBtn onClick={() => nextStep()} text="Proceed to Next Step" />
         </CheckoutBtnWrapper>
       </TrayLayer>
     </MobileMenu>
   )
 }
 
-export default CheckoutTray
+const mapStateToProps = ({ checkoutForm }) => {
+  return { checkoutForm }
+}
+
+export default connect(mapStateToProps, { touchAllFields })(
+  CheckoutTray
+)

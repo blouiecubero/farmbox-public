@@ -13,6 +13,7 @@ import { PlusMinusBtn } from '../../../utils/buttons';
 const ProductCardContainer = styled.div`
   display: flex;
   flex-direction: column;
+  cursor: pointer;
 
   @media ${device("min", "mobileS")} and ${device("max", "tablet")} {
     margin-right: ${rem(24)};
@@ -48,7 +49,7 @@ const ProductCard = ({ items, item, toggleOrderTracker, addToOrderMenu }) => {
   }
 
   return (
-    <ProductCardContainer>
+    <ProductCardContainer onClick={() => addToOrderTracker(item)}>
       <ImageContainer items={items} >
         <img src={ImageUrl} alt={ProductName} style={{ objectFit: 'cover', width: '100%', height: '100%', borderRadius: `${rem(8)}` }} />
       </ImageContainer>

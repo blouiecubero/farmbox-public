@@ -4,6 +4,8 @@ import { rem } from "./style-functions"
 import { themeColors } from "./theme"
 import { StyledText } from "./text-styles"
 import { ArrowLeft } from './icons'
+import { device } from './device-sizes';
+
 
 export const PlusMinusBtn = styled.button`
   display: flex;
@@ -39,6 +41,11 @@ const PrimaryBtnTxt = styled(StyledText)`
   padding: 0;
   height: 100%;
   text-transform: uppercase; 
+
+
+  @media ${device("min", "mobileS")} and ${device("max", "laptop")} {
+    font-size: ${rem(12)};
+  }
 `
 
 const SecondaryBtnContainer = styled(PrimaryBtnContainer)`
