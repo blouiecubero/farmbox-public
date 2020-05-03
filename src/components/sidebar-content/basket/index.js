@@ -52,6 +52,7 @@ const BasketMenu = ({ toggleBasket, controls, basket }) => {
   const [showReminder, setShowReminder] = useState(true)
 
   return (
+    <div>
     <SideBarPortal>
       <BasketSideBar controls={controls}>
         <MenuStyle>
@@ -84,6 +85,7 @@ const BasketMenu = ({ toggleBasket, controls, basket }) => {
         </MenuStyle>
       </BasketSideBar>
     </SideBarPortal>
+    </div>
   )
 }
 

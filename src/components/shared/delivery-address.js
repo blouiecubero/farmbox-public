@@ -1,4 +1,5 @@
-import React from "react"
+import React, { useState, useEffect } from "react"
+import { connect } from "react-redux"
 import styled from "styled-components"
 import { rem } from "../../utils/style-functions"
 import { StyledText } from "../../utils/text-styles"
@@ -48,10 +49,22 @@ const placeholder = {
 }
 
 const DeliveryAddress = ({
-  deliveryDetails = placeholder,
+  checkoutForm,
   showEdit = true,
   onClick = () => {},
 }) => {
+  console.log("checkoutForm.values", checkoutForm.values)
+
+  const [address, setAddress] = useState("")
+  const [fullName, setFullName] = useState("")
+  const [contactNumber, setContactNumber] = useState("")
+
+  useEffect(() => {
+    setAddress(checkoutForm.values.Address.value)
+    setFullName(checkoutForm.values.FullName.value)
+    setContactNumber(checkoutForm.values.ContactNumber.value)
+  })
+
   return (
     <DeliveryAddressBody>
       <EditDetails show={showEdit} onClick={() => onClick()}>
@@ -59,13 +72,17 @@ const DeliveryAddress = ({
       </EditDetails>
       <MapIcon />
       <DeliveryAddressText>
-        Delivering to <b>{`${deliveryDetails.address}`}</b>
+        Delivering to <b>{`${address}`}</b>
       </DeliveryAddressText>
       <DeliveryAddressText>
-        {`${deliveryDetails.name}`} | {`${deliveryDetails.contactNumber}`}
+        {`${fullName}`} | {`${contactNumber}`}
       </DeliveryAddressText>
     </DeliveryAddressBody>
   )
 }
 
-export default DeliveryAddress
+const mapStateToProps = ({ checkoutForm }) => {
+  return { checkoutForm }
+}
+
+export default connect(mapStateToProps)(DeliveryAddress)

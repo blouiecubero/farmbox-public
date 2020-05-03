@@ -8,7 +8,6 @@ import { rem } from "../utils/style-functions"
 import { MenuBtn, BasketBtn } from "../utils/icons"
 import Image from "./image"
 import { toggleMenu, toggleBasket } from "../state/controls/controls-actions"
-import { StyledText, NavLink } from "../utils/text-styles"
 
 const NavBody = styled.div`
 	background: ${themeColors.white};
@@ -74,22 +73,23 @@ const Header = ({ toggleMenu, toggleBasket }) => {
               width={`${rem(148)}`}
               height={`${rem(40)}`}
               imageName={"farmbox-logo-desktop"}
+              onClick={()=> navigate("/")}
             />
-            <StyledText>
+            {/* <StyledText>
               <NavLink to="/about_us">ABOUT US</NavLink>
             </StyledText>
             <StyledText>
               <NavLink to="/contact_us">CONTACT US</NavLink>
-            </StyledText>
+            </StyledText> */}
           </TextBlock>
           <TextBlock>
             <BasketBtn onClick={() => toggleBasket()} />
-            <StyledText>
+            {/* <StyledText>
               <NavLink to="#">LOG IN</NavLink>
             </StyledText>
             <StyledText>
               <NavLink to="#">SIGN UP</NavLink>
-            </StyledText>
+            </StyledText> */}
           </TextBlock>
         </DesktopNavBody>
       </DesktopMenu>

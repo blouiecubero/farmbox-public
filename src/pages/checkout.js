@@ -1,4 +1,4 @@
-import React, { useState } from "react"
+import React, { useState, useEffect } from "react"
 import { navigate } from "gatsby"
 import styled from "styled-components"
 import { BackBtnLink } from "../utils/buttons"
@@ -53,6 +53,7 @@ let initialState = {
 const CheckoutPage = () => {
   const [checkoutNavState, setCheckoutNavState] = useState(initialState)
   const [currentNavState, setCurrentNavState] = useState(1)
+
 
   const bodyMocked = {
     ContactPerson: "Yamcha",
@@ -129,6 +130,7 @@ const CheckoutPage = () => {
       } catch (e) {
         console.log("error:", e)
       }
+      
     } else {
       const updatedNavState = currentNavState + 1
       setCurrentNavState(updatedNavState)
@@ -158,7 +160,7 @@ const CheckoutPage = () => {
             />
             <CheckoutIndicator checkoutNavState={checkoutNavState} />
             {subPages[currentNavState]}
-            <CheckoutTray onClick={proceedBtnFunc} />
+            <CheckoutTray page={currentNavState} onClick={proceedBtnFunc} />
           </div>
         </MenuStyle>
 

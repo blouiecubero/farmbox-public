@@ -1,8 +1,11 @@
-import React from "react"
+import React, { useState, useEffect } from "react"
+import { connect } from "react-redux"
 import styled from "styled-components"
-import { MobileMenu} from "../../../utils/device-sizes"
+import { MobileMenu } from "../../../utils/device-sizes"
 import { rem } from "../../../utils/style-functions"
 import { DeliveryAddress, Subtotal } from "../../../components/shared"
+import { updateForm } from "../../../state/checkout/checkout-form-actions"
+import ValidateFields from "./form-validation-utils"
 
 import { H3, Span, BoldLabel } from "../../../utils/text-styles"
 
@@ -12,6 +15,7 @@ import {
   FormOption,
   FormFieldContainer,
   FormLabel,
+  FormErrorIndicator
 } from "../../../utils/form"
 
 const CustFormFieldContainer = styled(FormFieldContainer)`
@@ -24,7 +28,25 @@ const SubInfo = styled.div`
   margin: ${rem(16)} 0;
 `
 
-const CheckoutSecondPage = ({ onClick = () => {} }) => {
+const CheckoutSecondPage = ({
+  checkoutForm,
+  updateForm,
+  onClick = () => {},
+}) => {
+  const [PaymentMethod, setPaymentMethod] = useState({
+    value: "",
+    touched: false,
+    valid: false,
+    errorMessage: "",
+    field: "PaymentMethod",
+  })
+
+  useEffect(() => {
+    if (!PaymentMethod.value) {
+      setPaymentMethod(checkoutForm.values.PaymentMethod)
+    }
+  })
+
   const shippingFeePlaceholder = 50
   return (
     <>
@@ -43,14 +65,27 @@ const CheckoutSecondPage = ({ onClick = () => {} }) => {
           >
             City/Municipality
           </FormLabel>
-          <FormSelect id="city" name="city">
-            <FormOption value="" disabled defaultValue hidden>
+          <FormSelect id="PaymentMethod" name="PaymentMethod"  error={!PaymentMethod.valid && PaymentMethod.touched} value={PaymentMethod.value} onChange={e => {
+              setPaymentMethod(
+                ValidateFields({
+                  ...PaymentMethod,
+                  value: e.target.value,
+                },updateForm)
+              )
+            }}>
+            <FormOption
+              disabled={PaymentMethod.touched}
+              hidden={PaymentMethod.touched}
+            >
               Select a payment method
             </FormOption>
             <FormOption>Cash on Delivery (COD)</FormOption>
             <FormOption>Bank Transfer</FormOption>
-            <FormOption>Debit / Credit Card</FormOption>
+            {/* <FormOption>Debit / Credit Card</FormOption> */}
           </FormSelect>
+          <FormErrorIndicator error={!PaymentMethod.valid}>
+            {PaymentMethod.errorMessage}
+          </FormErrorIndicator>
         </CustFormFieldContainer>
         <MobileMenu>
           <SubInfo>
@@ -67,4 +102,8 @@ const CheckoutSecondPage = ({ onClick = () => {} }) => {
   )
 }
 
-export default CheckoutSecondPage
+const mapStateToProps = ({ checkoutForm }) => {
+  return { checkoutForm }
+}
+
+export default connect(mapStateToProps, { updateForm })(CheckoutSecondPage)
