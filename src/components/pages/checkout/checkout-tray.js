@@ -6,6 +6,7 @@ import { rem } from "../../../utils/style-functions"
 import { PrimaryBtn } from "../../../utils/buttons"
 import { StyledText, PriceTag } from "../../../utils/text-styles"
 import { touchAllFields } from "../../../state/checkout/checkout-form-actions"
+import { proceedByOnePage } from "../../../state/checkout/checkout-controls-actions"
 import { validateForm } from "./form-validation-utils/validate-fields"
 
 const TrayLayer = styled.div`
@@ -40,13 +41,12 @@ const CheckoutBtnWrapper = styled.div`
 const CheckoutTray = ({
   checkoutForm,
   touchAllFields,
+  checkoutControls,
   onClick,
-  page,
 }) => {
   const nextStep = () => {
-    
+    let page = checkoutControls.currentPage
     let valid = validateForm(checkoutForm.values, page)
-
     if (valid) {
       onClick()
     } else {
@@ -69,10 +69,16 @@ const CheckoutTray = ({
   )
 }
 
-const mapStateToProps = ({ checkoutForm }) => {
-  return { checkoutForm }
+const mapStateToProps = ({ checkoutForm, checkoutControls }) => {
+  return { checkoutForm, checkoutControls }
 }
 
-export default connect(mapStateToProps, { touchAllFields })(
+const mapDispatchToProps = dispatch => {
+  return {
+    proceedByOnePage: (navState, body) => dispatch(proceedByOnePage(navState, body))
+  }
+}
+
+export default connect(mapStateToProps, { ...mapDispatchToProps, touchAllFields })(
   CheckoutTray
 )

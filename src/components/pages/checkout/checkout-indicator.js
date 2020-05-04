@@ -1,4 +1,5 @@
 import React from "react"
+import { connect } from "react-redux"
 import styled from "styled-components"
 import { rem } from "../../../utils/style-functions"
 import { themeColors } from "../../../utils/theme"
@@ -6,7 +7,7 @@ import { themeColors } from "../../../utils/theme"
 const CheckoutPageIndicator = styled.div`
   display: flex;
   justify-content: space-between;
-  margin-bottom: ${rem(14)}
+  margin-bottom: ${rem(14)};
 `
 
 const CheckoutPageNumberOverlay = styled.div`
@@ -43,30 +44,33 @@ const CheckoutLineInBetween = styled.div`
   margin: auto 8px;
 `
 
-const CheckoutIndicator = ({ checkoutNavState }) => {
+const CheckoutIndicator = ({ checkoutControls }) => {
+
+  const { pageState } = checkoutControls
+ 
   return (
     <CheckoutPageIndicator>
-      {Object.keys(checkoutNavState).map((item, index) => {
+      {Object.keys(pageState).map((eachPage, index) => {
         /**
          *   This portion of code will check to see if it will:
          * - Render a line in between numbers (Number should not be the last element)
-         * - If the line in between numbers is active (Will color the line red if the next item is active)
+         * - If the line in between numbers is active (Will color the line red if the next eachPage is active)
          */
 
-        const intItem = parseInt(item)
-        const renderLine = intItem < Object.values(checkoutNavState).length
+        const intEachPage = parseInt(eachPage)
+        const renderLine = intEachPage < Object.values(pageState).length
         let lineActive = false
 
         if (renderLine) {
-          let nextItem = intItem + 1
-          lineActive = checkoutNavState[nextItem].active
+          let nextPage = intEachPage + 1
+          lineActive = pageState[nextPage].active
         }
 
         return (
           <React.Fragment key={index}>
-            <CheckoutPageNumberOverlay active={checkoutNavState[item].active}>
-              <CheckoutPageNumber active={checkoutNavState[item].active}>
-                {checkoutNavState[item].key}
+            <CheckoutPageNumberOverlay active={pageState[eachPage].active}>
+              <CheckoutPageNumber active={pageState[eachPage].active}>
+                {pageState[eachPage].key}
               </CheckoutPageNumber>
             </CheckoutPageNumberOverlay>
 
@@ -82,4 +86,8 @@ const CheckoutIndicator = ({ checkoutNavState }) => {
   )
 }
 
-export default CheckoutIndicator 
+const mapStateToProps = ({ checkoutControls }) => {
+  return { checkoutControls }
+}
+
+export default connect(mapStateToProps)(CheckoutIndicator)

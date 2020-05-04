@@ -3,6 +3,7 @@ import { Link } from "gatsby"
 import { connect } from "react-redux"
 import styled from "styled-components"
 import { toggleBasket } from "../../../state/controls/controls-actions"
+import { initializePage } from "../../../state/checkout/checkout-controls-actions"
 import SideBar from "../../../utils/sidebar"
 import SideBarPortal from "../../../utils/portals/sidebar-portal"
 import { rem } from "../../../utils/style-functions"
@@ -48,43 +49,52 @@ const BasketSideBar = styled(SideBar)`
   z-index: 1000;
 `
 
-const BasketMenu = ({ toggleBasket, controls, basket }) => {
+const BasketMenu = ({ toggleBasket, controls, basket, initializePage }) => {
   const [showReminder, setShowReminder] = useState(true)
+
+  const goToCheckout = () => {
+    initializePage()
+    toggleBasket()
+  }
 
   return (
     <div>
-    <SideBarPortal>
-      <BasketSideBar controls={controls}>
-        <MenuStyle>
-          <BackBtnLink
-            onClick={() => toggleBasket()}
-            text={"Back to Shopping List"}
-          />
-          <RemindToLogin
-            show={showReminder}
-            onClick={() => setShowReminder(false)}
-          />
-          <BasketHeader>Your Basket</BasketHeader>
-          <Subtotal />
+      <SideBarPortal>
+        <BasketSideBar controls={controls}>
+          <MenuStyle>
+            <BackBtnLink
+              onClick={() => toggleBasket()}
+              text={"Back to Shopping List"}
+            />
+            <RemindToLogin
+              show={showReminder}
+              onClick={() => setShowReminder(false)}
+            />
+            <BasketHeader>Your Basket</BasketHeader>
+            <Subtotal />
 
-          <CheckoutList>
-            {basket.basket.map((item, index) => {
-              return (
-                <CheckoutListBody key={index}>
-                  <CheckoutItems formatType="basket" item={item} key={index} />
-                </CheckoutListBody>
-              )
-            })}
-          </CheckoutList>
+            <CheckoutList>
+              {basket.basket.map((item, index) => {
+                return (
+                  <CheckoutListBody key={index}>
+                    <CheckoutItems
+                      formatType="basket"
+                      item={item}
+                      key={index}
+                    />
+                  </CheckoutListBody>
+                )
+              })}
+            </CheckoutList>
 
-          <CheckoutBtnLayer>
-            <CheckoutLink to="/checkout" onClick={() => toggleBasket()}>
-              <PrimaryBtn text={"Add to Checkout"} />
-            </CheckoutLink>
-          </CheckoutBtnLayer>
-        </MenuStyle>
-      </BasketSideBar>
-    </SideBarPortal>
+            <CheckoutBtnLayer>
+              <CheckoutLink to="/checkout" onClick={() => goToCheckout()}>
+                <PrimaryBtn text={"Add to Checkout"} />
+              </CheckoutLink>
+            </CheckoutBtnLayer>
+          </MenuStyle>
+        </BasketSideBar>
+      </SideBarPortal>
     </div>
   )
 }
@@ -93,4 +103,6 @@ const mapStateToProps = ({ controls, basket }) => {
   return { controls, basket }
 }
 
-export default connect(mapStateToProps, { toggleBasket })(BasketMenu)
+export default connect(mapStateToProps, { toggleBasket, initializePage })(
+  BasketMenu
+)
