@@ -28,14 +28,18 @@ export const goBackOnePage = navState => {
   }
 }
 
-export const proceedByOnePage = (navState, body = { ...bodyMocked }) => {
-  return async dispatch => {
+export const proceedByOnePage = (navState) => {
+  return async (dispatch, getState) => {
     let page = navState.currentPage
     const endOfPage = Object.keys(navState.pageState).length
 
     if (page === endOfPage) {
       try {
-        await saveOrder({ body })
+        const state = getState()
+        const body = state['checkoutForm'].values
+        const basket = state['basket']
+
+        await saveOrder({ body, basket })
         navigate("/success")
       } catch (e) {
         console.log("error:", e)

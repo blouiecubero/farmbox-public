@@ -14,7 +14,11 @@ import {
 } from "../components/pages/checkout"
 import { Container } from "../utils/containers"
 import { saveOrder } from "../api/orders"
-import { goBackOnePage, proceedByOnePage, initializePage } from "../state/checkout/checkout-controls-actions"
+import {
+  goBackOnePage,
+  proceedByOnePage,
+  initializePage,
+} from "../state/checkout/checkout-controls-actions"
 import Layout from "../components/layout"
 
 const MenuStyle = styled.div`
@@ -30,15 +34,23 @@ const CheckoutInfo = styled.div`
   flex: 1;
 `
 
-const CheckoutPage = ({ checkoutForm, checkoutControls, goBackOnePage, proceedByOnePage }) => {
-  const [backBtnText, setBackBtnText] = useState("") 
+const CheckoutPage = ({
+  checkoutForm,
+  checkoutControls,
+  goBackOnePage,
+  proceedByOnePage,
+  basket,
+}) => {
+  const [backBtnText, setBackBtnText] = useState("")
   useEffect(() => {
     if (checkoutControls.currentPage < 1) {
       navigate("/")
 
       setBackBtnText("")
     } else {
-      setBackBtnText(checkoutControls.pageState[checkoutControls.currentPage]["backBtnText"])
+      setBackBtnText(
+        checkoutControls.pageState[checkoutControls.currentPage]["backBtnText"]
+      )
     }
   })
 
@@ -47,7 +59,7 @@ const CheckoutPage = ({ checkoutForm, checkoutControls, goBackOnePage, proceedBy
   }
 
   const proceedBtnFunc = () => {
-    proceedByOnePage(checkoutControls, checkoutForm)
+    proceedByOnePage(checkoutControls, checkoutForm, basket)
   }
 
   const subPages = {
@@ -59,9 +71,7 @@ const CheckoutPage = ({ checkoutForm, checkoutControls, goBackOnePage, proceedBy
   return (
     <Layout>
       <Container>
-      
         <MenuStyle>
-        
           <div>
             <BackBtnLink
               onClick={backBtnFunc}
@@ -86,14 +96,15 @@ const CheckoutPage = ({ checkoutForm, checkoutControls, goBackOnePage, proceedBy
   )
 }
 
-const mapStateToProps = ({checkoutForm, checkoutControls}) => {
-  return { checkoutForm, checkoutControls }
-} 
+const mapStateToProps = ({ checkoutForm, checkoutControls, basket }) => {
+  return { checkoutForm, checkoutControls, basket }
+}
 
 const mapDispatchToProps = dispatch => {
   return {
-    proceedByOnePage: (navState, body) => dispatch(proceedByOnePage(navState, body)),
-    goBackOnePage: (navState) => dispatch(goBackOnePage(navState))
+    proceedByOnePage: (navState, body) =>
+      dispatch(proceedByOnePage(navState, body)),
+    goBackOnePage: navState => dispatch(goBackOnePage(navState)),
   }
 }
 
