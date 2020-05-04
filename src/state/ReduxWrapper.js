@@ -8,8 +8,8 @@ let devtools = typeof window !== 'undefined' ? window.__REDUX_DEVTOOLS_EXTENSION
 
 const createStore = () => reduxCreateStore(
   rootReducer, 
-  applyMiddleware(thunk),
-  devtools
+  devtools,
+  applyMiddleware(thunk)
 );
 
 export default ({ element }) => (
