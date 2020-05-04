@@ -15,7 +15,6 @@ const fieldsToBeChecked = [
 ]
 
 export const updateForm = (value) => {
-  console.log('updateForm:', value)
   return {
     type: UPDATE_FORM,
     value
@@ -46,7 +45,6 @@ export const touchAllFields = (formValues, page) => {
   page = page - 1
 
   fieldsToBeChecked[page].forEach((field) => {
-    console.log('field', field)
     formValues[field]['touched'] = true
     formValues[field]['errorMessage'] = ErrorMessages[field]['noValue']
   })

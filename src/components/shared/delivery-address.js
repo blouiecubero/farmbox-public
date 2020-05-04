@@ -53,8 +53,6 @@ const DeliveryAddress = ({
   showEdit = true,
   onClick = () => {},
 }) => {
-  console.log("checkoutForm.values", checkoutForm.values)
-
   const [address, setAddress] = useState("")
   const [fullName, setFullName] = useState("")
   const [contactNumber, setContactNumber] = useState("")
