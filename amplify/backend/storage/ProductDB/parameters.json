@@ -1,0 +1,5 @@
+{
+    "tableName": "ProductDB",
+    "partitionKeyName": "ProductId",
+    "partitionKeyType": "S"
+}

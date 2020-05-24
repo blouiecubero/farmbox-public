@@ -26,6 +26,10 @@
 		"OrdersDB": {
 			"service": "DynamoDB",
 			"providerPlugin": "awscloudformation"
+		},
+		"ProductDB": {
+			"service": "DynamoDB",
+			"providerPlugin": "awscloudformation"
 		}
 	},
 	"function": {
@@ -37,6 +41,21 @@
 				{
 					"category": "storage",
 					"resourceName": "OrdersDB",
+					"attributes": [
+						"Name",
+						"Arn"
+					]
+				}
+			]
+		},
+		"ProductFunction": {
+			"service": "Lambda",
+			"providerPlugin": "awscloudformation",
+			"build": true,
+			"dependsOn": [
+				{
+					"category": "storage",
+					"resourceName": "ProductDB",
 					"attributes": [
 						"Name",
 						"Arn"
