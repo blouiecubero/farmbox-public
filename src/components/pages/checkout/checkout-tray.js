@@ -1,4 +1,4 @@
-import React from "react"
+import React, {useState, useEffect} from "react"
 import { connect } from "react-redux"
 import styled from "styled-components"
 import { MobileMenu } from "../../../utils/device-sizes"
@@ -39,10 +39,11 @@ const CheckoutBtnWrapper = styled.div`
 `
 
 const CheckoutTray = ({
+  basket,
   checkoutForm,
   touchAllFields,
   checkoutControls,
-  onClick,
+  onClick
 }) => {
   const nextStep = () => {
     let page = checkoutControls.currentPage
@@ -54,12 +55,28 @@ const CheckoutTray = ({
     }
   }
 
+  const [totalPrice, setTotalPrice] = useState(0)
+
+  useEffect(()=> {
+    console.log('basket', basket)
+    if (basket.basket.length > 0) {
+      const total = basket.basket.length > 1 ? basket.basket.reduce((sum, current) => {
+        let updatedSum
+        if (typeof(sum) === 'object') { updatedSum = sum.count * sum.item.SKU_Final_Price } else updatedSum = sum
+        return updatedSum + (current.count * current.item.SKU_Final_Price)
+      }) : basket.basket[0].item.SKU_Final_Price * basket.basket[0].count
+  
+      setTotalPrice(total)
+    }
+    
+  })
+
   return (
     <MobileMenu>
       <TrayLayer>
         <TotalAmount>
           <StyledText>Total Amount</StyledText>
-          <PriceTag>PHP 1400</PriceTag>
+          <PriceTag>PHP {totalPrice}</PriceTag>
         </TotalAmount>
         <CheckoutBtnWrapper>
           <PrimaryBtn onClick={() => nextStep()} text="Proceed to Next Step" />
@@ -69,8 +86,8 @@ const CheckoutTray = ({
   )
 }
 
-const mapStateToProps = ({ checkoutForm, checkoutControls }) => {
-  return { checkoutForm, checkoutControls }
+const mapStateToProps = ({ checkoutForm, basket, checkoutControls }) => {
+  return { checkoutForm, checkoutControls, basket }
 }
 
 const mapDispatchToProps = dispatch => {
