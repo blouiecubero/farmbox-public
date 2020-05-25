@@ -50,7 +50,7 @@ const ProductContainer = styled.div`
 `;
 
 const ShowCategories = ({ products }) => {
-  const groupedProuct = _.groupBy(products, "Category")
+  const groupedProuct = _.groupBy(products, "Category_tag")
 
   return (
     <>
@@ -60,7 +60,7 @@ const ShowCategories = ({ products }) => {
           return (
             <CategoriesBlock key={category}>
               <H3>{category}</H3>
-              <Label>Our high quality selection of {category.toLowerCase()}</Label>
+              {/* <Label>Our high quality selection of {category.toLowerCase()}</Label> */}
               <ProductContainer>
                 {
                   items.map((item, index) => <ProductCard items={items} item={item} key={index} />)

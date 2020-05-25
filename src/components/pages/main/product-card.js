@@ -41,7 +41,8 @@ const MiscDetailsInnerContainer = styled.div`
 `
 
 const ProductCard = ({ items, item, toggleOrderTracker, addToOrderMenu }) => {
-  const { ProductName, ImageUrl, GroupingType, Price, Size, Weight, Unit } = item;
+  const {  SKU, Product_Name } = item;
+  const { SKU_Copy, SKU_Name, SKU_Image_Link } = SKU[0]
 
   const addToOrderTracker = (data) => {
     toggleOrderTracker()
@@ -51,16 +52,16 @@ const ProductCard = ({ items, item, toggleOrderTracker, addToOrderMenu }) => {
   return (
     <ProductCardContainer onClick={() => addToOrderTracker(item)}>
       <ImageContainer items={items} >
-        <img src={ImageUrl} alt={ProductName} style={{ objectFit: 'cover', width: '100%', height: '100%', borderRadius: `${rem(8)}` }} />
+        <img src={SKU_Image_Link} alt={Product_Name} style={{ objectFit: 'cover', width: '100%', height: '100%', borderRadius: `${rem(8)}` }} />
       </ImageContainer>
-      <H4 style={{ marginTop: `${rem(8)}` }}>{ProductName}</H4>
+      <H4 style={{ marginTop: `${rem(8)}` }}>{Product_Name}</H4>
       <MiscDetailsContainer items={items}>
         <MiscDetailsInnerContainer>
           <Span>
-            {GroupingType.charAt(0).toUpperCase() + GroupingType.slice(1)} of {Size}pcs • {Weight}{Unit}
+            {SKU_Name}
           </Span>
           <PriceTag style={{marginTop: `${rem(4)}` }}>
-            PHP {Price}
+            PHP {SKU_Copy}
           </PriceTag>
         </MiscDetailsInnerContainer>
         <PlusMinusBtn onClick={() => addToOrderTracker(item)}>+</PlusMinusBtn>

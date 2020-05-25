@@ -22,9 +22,22 @@ export const H4 = styled.h4`
 	} */}
 `;
 
+export const H5 = styled.h5`
+	font-size: ${rem(14)};
+	margin-bottom: ${rem(6)};
+	font-weight: 800;
+
+	${'' /* @media ${device('min', 'laptop')} {
+		font-size: ${rem(16)};
+	} */}
+`;
+
+
 export const Label = styled.label`
 	font-size: ${rem(16)};
 	font-weight: 300;
+	color: ${props => props.highlighted ? themeColors.main : 'black'};
+	display: ${props => props.hide ? 'none' : 'block'};
 
 	@media ${device('min', 'laptop')} {
 		font-size: ${rem(20)};

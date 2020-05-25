@@ -1,5 +1,5 @@
-import React, { useEffect } from "react"
-import { graphql } from "gatsby"
+import React, { useState, useEffect } from "react"
+import Amplify from 'aws-amplify'
 import { connect } from "react-redux"
 import Layout from "../components/layout"
 import SEO from "../components/seo"
@@ -11,8 +11,12 @@ import {
   getGap,
 } from "../utils/style-functions"
 import {PitchBlock,ShowCategories} from "../components/pages/main"
-
+import config from '../aws-exports'
 import { populateBasket } from "../state/basket/basket-actions"
+import { getProducts } from "../api/products"
+
+Amplify.configure(config)
+
 
 const Banner = styled.div`
   background: rgba(255, 122, 0, 0.05);
@@ -55,10 +59,18 @@ const HomePageBody = styled.div`
   }
 `
 
-const IndexPage = ({ data, populateBasket }) => {
+const IndexPage = ({ populateBasket }) => {
+
+  const [items, setItems] = useState([])
+
   useEffect(() => {
-    populateBasket(data.products.listProductss.items);
-  })
+    async function fetchProducts () {
+      let products = await getProducts()
+      setItems(products)
+    }
+
+    fetchProducts()
+  }, [])
   
   return (
     <Layout>
@@ -74,29 +86,10 @@ const IndexPage = ({ data, populateBasket }) => {
         </DesktopMenu>
       </Banner>
       <HomePageBody>
-        <ShowCategories products={data.products.listProductss.items} />
+        <ShowCategories products={items} />
       </HomePageBody>
     </Layout>
   )
 }
 
 export default connect(null, { populateBasket })(IndexPage)
-
-export const query = graphql`
-  query list {
-    products {
-      listProductss {
-        items {
-          ProductName
-          GroupingType
-          Weight
-          Unit
-          Size
-          Price
-          ImageUrl
-          Category
-        }
-      }
-    }
-  }
-`

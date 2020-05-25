@@ -18,10 +18,14 @@ const MenuStyle = styled.div`
 
 const MobileStyledText = styled(StyledText)`
   color: black;
+  align-items: center;
+  display: flex;
+  justify-content: stretch;
 `
 
 const MobileNavLink = styled(NavLink)`
   color: black;
+  margin-right: 8px;
 `
 
 const MobileSideBar = styled(SideBar)`
@@ -36,6 +40,12 @@ const CloseBtnContainer = styled.div`
 `
 
 const MobileSideBarMenu = ({ toggleBasket, toggleMenu, controls }) => {
+
+  const openBasket = () => {
+    toggleMenu()
+toggleBasket()
+  }
+
   return (
     <div>
       <SideBarPortal>
@@ -50,23 +60,23 @@ const MobileSideBarMenu = ({ toggleBasket, toggleMenu, controls }) => {
                 HOME
               </MobileNavLink>
             </MobileStyledText>
-            <MobileStyledText>
+            {/* <MobileStyledText>
               <MobileNavLink onClick={() => toggleMenu()} to="/about_us">
                 ABOUT US
               </MobileNavLink>
-            </MobileStyledText>
-            <MobileStyledText>
+            </MobileStyledText> */}
+            {/* <MobileStyledText>
               <MobileNavLink onClick={() => toggleMenu()} to="/contact_us">
                 CONTACT US
               </MobileNavLink>
-            </MobileStyledText>
-            <MobileStyledText>
-              <MobileNavLink onClick={() => toggleMenu()} to="#">
-                {" "}
-                <BasketBtn onClick={() => toggleBasket()} />
+            </MobileStyledText> */}
+            <MobileStyledText onClick={() => openBasket()}>
+              <MobileNavLink to="#">
+                BASKET
               </MobileNavLink>
+              <BasketBtn />
             </MobileStyledText>
-
+            {/* 
             <MobileStyledText>
               <MobileNavLink onClick={() => toggleMenu()} to="#">
                 LOG IN
@@ -76,7 +86,7 @@ const MobileSideBarMenu = ({ toggleBasket, toggleMenu, controls }) => {
               <MobileNavLink onClick={() => toggleMenu()} to="#">
                 SIGN UP
               </MobileNavLink>
-            </MobileStyledText>
+            </MobileStyledText> */}
           </MenuStyle>
         </MobileSideBar>
       </SideBarPortal>
