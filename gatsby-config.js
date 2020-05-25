@@ -47,18 +47,7 @@ module.exports = {
     },
     `gatsby-plugin-styled-components`,
     `babel-preset-gatsby`,
-    `gatsby-plugin-lodash`,
-    {
-      resolve: `gatsby-source-graphql`,
-      options: {
-        typeName: 'Products',
-        fieldName: 'products',
-        url: `${graphqlUrl}`,
-        headers: {
-          'x-api-key': `${apiKey}`
-        }
-      }
-    }
+    `gatsby-plugin-lodash`
     // this (optional) plugin enables Progressive Web App + Offline functionality
     // To learn more, visit: https://gatsby.dev/offline
     // `gatsby-plugin-offline`,
