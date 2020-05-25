@@ -20,12 +20,12 @@ const Container = styled.div`
   }
 `
 
-const CheckoutListComplete = ({ basket,display }) => {
-  
+const CheckoutListComplete = ({ basket: basketContainer = [] }) => {
+  const {basket = []} = basketContainer
   return (
     <Container>
       <CheckoutList style={{paddingBottom: `${rem(16)}`, paddingTop: 0}}>
-        {basket.basket.map((item, index) => {
+        {basket.map((item, index) => {
           return (
             <CheckoutListBody key={index}>
               <CheckoutItems display={"complete"} formatType="basket" item={item} key={index} />
@@ -37,8 +37,4 @@ const CheckoutListComplete = ({ basket,display }) => {
   )
 }
 
-const mapStateToProps = ({ basket }) => {
-  return { basket }
-}
-
-export default connect(mapStateToProps)(CheckoutListComplete)
+export default CheckoutListComplete

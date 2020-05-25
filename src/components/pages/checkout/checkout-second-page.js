@@ -31,6 +31,7 @@ const SubInfo = styled.div`
 const CheckoutSecondPage = ({
   checkoutForm,
   updateForm,
+  basket,
   onClick = () => {},
 }) => {
   const [PaymentMethod, setPaymentMethod] = useState({
@@ -94,7 +95,7 @@ const CheckoutSecondPage = ({
           </SubInfo>
           <SubInfo>
             <BoldLabel>PAYMENT BREAKDOWN</BoldLabel>
-            <Subtotal shippingFee={shippingFeePlaceholder} />
+            <Subtotal basket={basket} shippingFee={shippingFeePlaceholder} />
           </SubInfo>
         </MobileMenu>
       </FormContainer>
@@ -102,8 +103,8 @@ const CheckoutSecondPage = ({
   )
 }
 
-const mapStateToProps = ({ checkoutForm }) => {
-  return { checkoutForm }
+const mapStateToProps = ({ basket, checkoutForm }) => {
+  return { basket, checkoutForm }
 }
 
 export default connect(mapStateToProps, { updateForm })(CheckoutSecondPage)

@@ -63,8 +63,12 @@ const Right = styled(DesktopDivCol)`
   }
 `
 
-const SuccessPage = () => {
+const SuccessPage = ({location}) => {
+  const {state = {}} = location;
+  const { body = {}, basket = [] } = state;
+  const { PaymentMethod = {} } = body;
   const orderNumberPlaceholder = "#00001"
+
   return (
     <Layout>
       <Container>
@@ -73,12 +77,12 @@ const SuccessPage = () => {
           <H3 style={{ margin: `${rem(16)} 0` }}>Order Summary</H3>
           <DesktopDivContainer>
             <Left>
-              <CheckoutListComplete />
+              <CheckoutListComplete basket={basket} />
             </Left>
             <Right>
-              <DeliveryAddress showEdit={false} />
-              <ModeOfPayment mode={"Bank Transfer"} />
-              <Subtotal />
+              <DeliveryAddress checkoutForm={body} showEdit={false} />
+              <ModeOfPayment mode={PaymentMethod.value} />
+              <Subtotal basket={basket}/>
             </Right>
           </DesktopDivContainer>
 

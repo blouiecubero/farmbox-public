@@ -1,6 +1,10 @@
 import { navigate } from "gatsby"
 import { saveOrder } from "../../api/orders"
 import { bodyMocked } from "./initial-state"
+import {
+  POPULATE_BASKET,
+} from "../basket/basket-actions"
+
 
 export const UPDATE_CHECKOUT_PAGE = "UPDATE_CHECKOUT_PAGE"
 export const INITIALIZE_CHECKOUT_PAGE = "INITIALIZE_CHECKOUT_PAGE"
@@ -40,7 +44,11 @@ export const proceedByOnePage = (navState) => {
         const basket = state['basket']
 
         await saveOrder({ body, basket })
-        navigate("/success")
+        navigate("/success",{ state: { body, basket }})
+        return dispatch({
+          type: POPULATE_BASKET,
+          data: [],
+        })
       } catch (e) {
         console.log("error:", e)
       }
