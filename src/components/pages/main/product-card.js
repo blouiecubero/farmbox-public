@@ -45,6 +45,7 @@ const ProductCard = ({ items, item, toggleOrderTracker, addToOrderMenu }) => {
   const { SKU_Copy, SKU_Name, SKU_Image_Link } = SKU[0]
 
   const addToOrderTracker = (data) => {
+    console.log('trigger order')
     toggleOrderTracker()
     addToOrderMenu(data)
   }
@@ -58,13 +59,13 @@ const ProductCard = ({ items, item, toggleOrderTracker, addToOrderMenu }) => {
       <MiscDetailsContainer items={items}>
         <MiscDetailsInnerContainer>
           <Span>
-            {SKU_Name}
+            {SKU_Name} 
           </Span>
           <PriceTag style={{marginTop: `${rem(4)}` }}>
             PHP {SKU_Copy}
           </PriceTag>
         </MiscDetailsInnerContainer>
-        <PlusMinusBtn onClick={() => addToOrderTracker(item)}>+</PlusMinusBtn>
+        <PlusMinusBtn>+</PlusMinusBtn>
       </MiscDetailsContainer>
     </ProductCardContainer>
   );
