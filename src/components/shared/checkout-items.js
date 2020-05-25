@@ -65,7 +65,7 @@ const CheckoutItemBasketFormat = ({ updateItemToBasket, count, item, show }) => 
     let result
     if (option === 'add') {result = orderCount + 1}
     if (option === 'subtract') {result = orderCount - 1}
-    if (orderCount < 1) { result = 1 }  
+    if (result < 1) { result = 1 }  
     
     setOrderCount(result)
     updateItemToBasket({ count: result, item})
