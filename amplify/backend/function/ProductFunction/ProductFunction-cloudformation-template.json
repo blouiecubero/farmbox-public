@@ -71,7 +71,7 @@
 				"Timeout": "25",
 				"Code": {
 					"S3Bucket": "amplify-farmbox-dev-184946-deployment",
-					"S3Key": "amplify-builds/ProductFunction-745a6538383646714153-build.zip"
+					"S3Key": "amplify-builds/ProductFunction-413074352b7142586733-build.zip"
 				}
 			}
 		},

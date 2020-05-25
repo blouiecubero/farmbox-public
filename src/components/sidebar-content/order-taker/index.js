@@ -2,9 +2,10 @@ import React, { useState } from "react"
 import { connect, useSelector } from "react-redux"
 import styled from "styled-components"
 import { toggleOrderTracker } from "../../../state/controls/controls-actions"
-import { H3, H4, PriceTag } from '../../../utils/text-styles'
+import { H3, H4, H5, PriceTag, Label } from '../../../utils/text-styles'
 import { rem } from '../../../utils/style-functions'
 import { device } from '../../../utils/device-sizes'
+import { CheckBenefit } from '../../../utils/icons'
 import SideBar from "../../../utils/sidebar"
 import SideBarPortal from "../../../utils/portals/sidebar-portal"
 import { PrimaryBtn, SecondaryBtn, BackBtnLink, PlusMinusBtn } from "../../../utils/buttons"
@@ -38,7 +39,6 @@ const Hr = styled.hr`
 const SelectContainer = styled.form`
   display: flex;
   justify-content: space-between;
-  margin-bottom: ${rem(24)};
 `
 
 const RadioInput = styled.input`
@@ -55,6 +55,7 @@ const RadioInput = styled.input`
 
 const PiecesLabel = styled.label`
   text-align: center;
+  margin: auto;
   font-size: 12px;
   line-height: 18px;
 
@@ -102,10 +103,40 @@ const OrderTrackerSideBar = styled(SideBar)`
   }
 `
 
+const SKUContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  flex-basis: 30%;
+
+`
+
+const SKUChoices = styled.div`
+  display:flex;
+  border-radius: 4px;
+  border: 1px solid #DDDDDD;
+  padding: ${rem(14)} ${rem(8)};
+  margin-top: ${rem(16)};
+  margin-bottom: ${rem(8)};
+  cursor: pointer;
+`
+
+const BenefitContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  margin-bottom: ${rem(40)};
+`
+
+const BenefitBlock = styled.div`
+  display: flex;
+  margin-bottom: ${rem(8)};
+`
+
 const OrderTrackerMenu = ({ toggleOrderTracker, controls }) => {
   // ! selected product data from reducer
   const selectedProduct = useSelector(state => state.selectedProduct);
-  const { ProductName, ImageUrl, Price } = selectedProduct;
+  console.log('selectedProduct', selectedProduct)
+  const { SKU = [{}], Product_Name, Benefits = [] } = selectedProduct;
+  const { SKU_Image_Link, SKU_Final_Price, SKU_Name } = SKU[0]
 
   // ! component state
   const [isFirstOptionChecked, setFirstOptionChecked] = useState(false);
@@ -113,23 +144,6 @@ const OrderTrackerMenu = ({ toggleOrderTracker, controls }) => {
   const [isThirdOptionChecked, setThirdOptionChecked] = useState(false);
   const [orderCount, setOrderCount] = useState(1);
 
-  const pieceOptions = [
-    {
-      id: 'per-piece',
-      value: 'Per piece (PHP 20)',
-      onClick: () => checkOption(1)
-    },
-    {
-      id: 'eight-pieces',
-      value: '8 pcs. (PHP350)',
-      onClick: () => checkOption(2)
-    },
-    {
-      id: 'sixteen-pieces',
-      value: '16 pcs. (PHP650)',
-      onClick: () => checkOption(3)
-    }
-  ]
 
   const checkOption = (option) => {
     if (option === 1) {
@@ -166,36 +180,39 @@ const OrderTrackerMenu = ({ toggleOrderTracker, controls }) => {
             style={{position: 'absolute', top: '10px', left: '15px', fontSize: '14px'}}
           />
           <ImageContainer>
-            <img src={ImageUrl} style={{ objectFit: 'cover', width: '100%', height: '100%'}} />
+            <img src={SKU_Image_Link} style={{ objectFit: 'cover', width: '100%', height: '100%'}} />
           </ImageContainer>
           <div style={{margin: `0 ${rem(24)}`}}>
-            <H3>{ProductName}</H3>
+            <H3>{Product_Name}</H3>
             <PriceTag>
-              PHP{Price}
+              PHP{SKU_Final_Price}
             </PriceTag>
             <Hr />
             <H4>Customize your order</H4>
             <SelectContainer>
-              {pieceOptions.map((option, index) => (
-                    <React.Fragment key={index}>
+              {SKU.map((option, index) => (
+                  <SKUContainer key={index}>
+                    <SKUChoices >
                       <RadioInput 
                         type="radio" 
                         name="pieces-group" 
-                        id={option.id} 
-                        value={option.value}
+                        id={option.SKU_ID} 
+                        value={option.SKU_Final_Price}
                         onClick={option.onClick} 
                       />
-                      <PiecesLabel htmlFor={option.id} >
-                        <ImageContainer className="option" options>
-                          <img src="https://via.placeholder.com/128x80" style={{ objectFit: 'cover', width: '100%', height: '100%'}} />
-                        </ImageContainer>
-                        {option.value}
+                      <PiecesLabel htmlFor={option.SKU_ID} >
+                        {option.SKU_Name}
                       </PiecesLabel>
-                    </React.Fragment>
+                    </SKUChoices>
+                    <H5 style={{textAlign: 'center'}}>PHP {option.SKU_Final_Price}</H5>
+                    <Label hide={option.Discount_relative_to_Original_PriceSave_X_Tag === 0}  style={{fontSize: `${rem(14)}`, textAlign: 'center'}} highlighted>(Save {option.Discount_relative_to_Original_PriceSave_X_Tag * 100}%)</Label>
+                    </SKUContainer>
                   )
                 )
               }
+              
             </SelectContainer>
+            <Label style={{fontSize: `${rem(12)}`, fontStyle: 'italic', marginBottom: `${rem(24)}`}}>Sulit tip: If you order by our box packages, you can get more discounts!</Label>
             <H4 style={{marginBottom: `${rem(16)}`}}>Order Quantity {isFirstOptionChecked ? '(Per Piece)' : isSecondOptionChecked || isThirdOptionChecked ? '(Per Box)' : ''}</H4>
 
             <CheckoutItemCounter>
@@ -210,6 +227,19 @@ const OrderTrackerMenu = ({ toggleOrderTracker, controls }) => {
 
             <H4>Item Description</H4>
             <p style={{fontSize: '14px', lineHeight: '20px'}}>Net weight / piece: Approx. 50g</p>
+            <BenefitContainer >
+            {
+              Benefits.map((eachBenefit, index) => (
+                  <BenefitBlock key={index}>
+                    <CheckBenefit style={{flexBasis: '20%'}} />
+                    <Label style={{marginLeft: `${rem(10)}`,fontSize: `${rem(14)}`}}>{eachBenefit}</Label>
+                  </BenefitBlock>
+              ))
+              
+            }
+            </BenefitContainer>
+
+
             <CheckoutBtnsWrapper>
               <SecondaryBtn text="CHECKOUT" style={{ width: '50%'}} />
               <PrimaryBtn text="ADD TO BASKET" style={{ width: '50%', marginLeft: '16px'}}/>

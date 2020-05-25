@@ -16,6 +16,19 @@
                     "/PATCH"
                 ]
             }
+        },
+        {
+            "name": "/products",
+            "lambdaFunction": "ProductFunction",
+            "privacy": {
+                "protected": true,
+                "auth": [
+                    "/GET"
+                ],
+                "unauth": [
+                    "/GET"
+                ]
+            }
         }
     ],
     "resourceName": "FarmBoxAPI",
@@ -23,11 +36,14 @@
     "functionArns": [
         {
             "lambdaFunction": "OrderFunction"
+        },
+        {
+            "lambdaFunction": "ProductFunction"
         }
     ],
     "privacy": {
-        "auth": 1,
-        "unauth": 1,
+        "auth": 2,
+        "unauth": 2,
         "authRoleName": "amplify-farmbox-dev-184946-authRole",
         "unAuthRoleName": "amplify-farmbox-dev-184946-unauthRole"
     },
@@ -39,7 +55,15 @@
                 "Name",
                 "Arn"
             ]
+        },
+        {
+            "category": "function",
+            "resourceName": "ProductFunction",
+            "attributes": [
+                "Name",
+                "Arn"
+            ]
         }
     ],
-    "uuid": "633b8afb"
+    "uuid": "f791f5a6"
 }

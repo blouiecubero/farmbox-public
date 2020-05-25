@@ -1,3 +1,5 @@
+import config from "../aws-exports"
+
 export const header = {
   "Content-Type": "application/json",
 }
@@ -13,3 +15,6 @@ export const processBody = (body) => {
 
     return processedBody
 }
+
+export const apiName = config.aws_cloud_logic_custom[0].name
+ 
