@@ -64,11 +64,11 @@ const Right = styled(DesktopDivCol)`
 `
 
 const SuccessPage = ({location}) => {
-  const {state} = location;
-  const { body, basket } = state;
-  console.log('body', body);
-  console.log('basket', basket);
+  const {state = {}} = location;
+  const { body = {}, basket = [] } = state;
+  const { PaymentMethod = {} } = body;
   const orderNumberPlaceholder = "#00001"
+
   return (
     <Layout>
       <Container>
@@ -81,7 +81,7 @@ const SuccessPage = ({location}) => {
             </Left>
             <Right>
               <DeliveryAddress checkoutForm={body} showEdit={false} />
-              <ModeOfPayment mode={body.PaymentMethod.value} />
+              <ModeOfPayment mode={PaymentMethod.value} />
               <Subtotal basket={basket}/>
             </Right>
           </DesktopDivContainer>
