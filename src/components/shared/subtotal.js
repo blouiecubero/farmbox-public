@@ -1,4 +1,5 @@
-import React from "react"
+import React, {useState,useEffect} from "react"
+import {connect} from "react-redux"
 import styled from "styled-components"
 import { rem } from "../../utils/style-functions"
 import { StyledText } from "../../utils/text-styles"
@@ -19,9 +20,22 @@ const SubtotalText = styled.div`
   justify-content: space-between;
 `
 
-const Subtotal = ({shippingFee}) => {
-  const subtotalPlaceholder = 1050
+const Subtotal = ({shippingFee, basket}) => {
+  const [totalPrice, setTotalPrice] = useState(0)
 
+  useEffect(()=> {
+    if (basket.basket.length > 0) {
+      const total = basket.basket.length > 1 ? basket.basket.reduce((sum, current) => {
+        let updatedSum
+        if (typeof(sum) === 'object') { updatedSum = sum.count * sum.item.SKU_Final_Price } else updatedSum = sum
+        return updatedSum + (current.count * current.item.SKU_Final_Price)
+      }) : basket.basket[0].item.SKU_Final_Price * basket.basket[0].count
+  
+      setTotalPrice(total)
+    }
+    
+  })
+  
   return (
     <SubtotalBody>
       <SubtotalText>
@@ -41,7 +55,7 @@ const Subtotal = ({shippingFee}) => {
             paddingBottom: `${rem(8)}`,
           }}
         >
-          PHP {subtotalPlaceholder.toString()}
+          PHP {totalPrice.toString()}
         </StyledText>
       </SubtotalText>
       <SubtotalText>
@@ -91,11 +105,12 @@ const Subtotal = ({shippingFee}) => {
             fontWeight: "bold",
           }}
         >
-          PHP {subtotalPlaceholder.toString()}
+          PHP {totalPrice.toString()}
         </StyledText>
       </SubtotalText>
     </SubtotalBody>
   )
 }
 
-export default Subtotal 
+
+export default Subtotal

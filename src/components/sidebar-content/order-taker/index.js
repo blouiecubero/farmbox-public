@@ -1,9 +1,11 @@
-import React, { useState } from "react"
+import React, { useState, useEffect } from "react"
 import { connect, useSelector } from "react-redux"
 import styled from "styled-components"
 import { toggleOrderTracker } from "../../../state/controls/controls-actions"
+import { addItemToBasket } from "../../../state/basket/basket-actions"
 import { H3, H4, H5, PriceTag, Label } from '../../../utils/text-styles'
 import { rem } from '../../../utils/style-functions'
+import { themeColors } from '../../../utils/theme'
 import { device } from '../../../utils/device-sizes'
 import { CheckBenefit } from '../../../utils/icons'
 import SideBar from "../../../utils/sidebar"
@@ -56,8 +58,10 @@ const RadioInput = styled.input`
 const PiecesLabel = styled.label`
   text-align: center;
   margin: auto;
-  font-size: 12px;
-  line-height: 18px;
+  font-size: ${rem(12)};
+  line-height: ${rem(8)};
+  font-weight: ${({selected}) => selected ? 'bold' : 'normal'}; 
+  cursor: pointer;
 
   @media ${device("min", "tablet")} and ${device("max", "desktop")} {
 		font-size: 14px;
@@ -113,7 +117,7 @@ const SKUContainer = styled.div`
 const SKUChoices = styled.div`
   display:flex;
   border-radius: 4px;
-  border: 1px solid #DDDDDD;
+  border:  ${({selected}) => selected ? `1.5px solid ${themeColors.secondary}` : '1px solid #DDDDDD'}; 
   padding: ${rem(14)} ${rem(8)};
   margin-top: ${rem(16)};
   margin-bottom: ${rem(8)};
@@ -131,34 +135,32 @@ const BenefitBlock = styled.div`
   margin-bottom: ${rem(8)};
 `
 
-const OrderTrackerMenu = ({ toggleOrderTracker, controls }) => {
-  // ! selected product data from reducer
+const OrderTrackerMenu = ({ basket, addItemToBasket, toggleOrderTracker, controls }) => {
   const selectedProduct = useSelector(state => state.selectedProduct);
-  console.log('selectedProduct', selectedProduct)
   const { SKU = [{}], Product_Name, Benefits = [] } = selectedProduct;
   const { SKU_Image_Link, SKU_Final_Price, SKU_Name } = SKU[0]
 
-  // ! component state
-  const [isFirstOptionChecked, setFirstOptionChecked] = useState(false);
-  const [isSecondOptionChecked, setSecondOptionChecked] = useState(false);
-  const [isThirdOptionChecked, setThirdOptionChecked] = useState(false);
+  const [currentSelection, setCurrentSelection] = useState({});
   const [orderCount, setOrderCount] = useState(1);
 
+  const skuHandler = (option) => {
+    setCurrentSelection(option)
+  }
 
-  const checkOption = (option) => {
-    if (option === 1) {
-      setFirstOptionChecked(true)
-      setSecondOptionChecked(false)
-      setThirdOptionChecked(false)
-    } else if (option === 2) {
-      setSecondOptionChecked(true)
-      setFirstOptionChecked(false)
-      setThirdOptionChecked(false)
-    } else {
-      setThirdOptionChecked(true)
-      setFirstOptionChecked(false)
-      setSecondOptionChecked(false)
+  useEffect(() => {
+    console.log('basket', basket)
+  })
+
+  const addToBasket = () => {
+    const item = {
+      count: orderCount,
+      item: currentSelection
     }
+
+    addItemToBasket(item)
+    setCurrentSelection({})
+    setOrderCount(1)
+    toggleOrderTracker()
   }
 
   const decreaseOrder = () => {
@@ -191,16 +193,15 @@ const OrderTrackerMenu = ({ toggleOrderTracker, controls }) => {
             <H4>Customize your order</H4>
             <SelectContainer>
               {SKU.map((option, index) => (
-                  <SKUContainer key={index}>
-                    <SKUChoices >
+                  <SKUContainer key={index}  onClick={() => skuHandler(option)} >
+                    <SKUChoices selected={currentSelection.SKU_ID === option.SKU_ID}>
                       <RadioInput 
                         type="radio" 
                         name="pieces-group" 
-                        id={option.SKU_ID} 
+                        id={option.SKU_ID}
                         value={option.SKU_Final_Price}
-                        onClick={option.onClick} 
                       />
-                      <PiecesLabel htmlFor={option.SKU_ID} >
+                      <PiecesLabel selected={currentSelection.SKU_ID === option.SKU_ID} htmlFor={option.SKU_ID} >
                         {option.SKU_Name}
                       </PiecesLabel>
                     </SKUChoices>
@@ -213,20 +214,27 @@ const OrderTrackerMenu = ({ toggleOrderTracker, controls }) => {
               
             </SelectContainer>
             <Label style={{fontSize: `${rem(12)}`, fontStyle: 'italic', marginBottom: `${rem(24)}`}}>Sulit tip: If you order by our box packages, you can get more discounts!</Label>
-            <H4 style={{marginBottom: `${rem(16)}`}}>Order Quantity {isFirstOptionChecked ? '(Per Piece)' : isSecondOptionChecked || isThirdOptionChecked ? '(Per Box)' : ''}</H4>
+            {
+              Object.keys(currentSelection).length > 0 ? 
+              <>
+                <H4 style={{marginBottom: `${rem(16)}`}}>Order Quantity ({currentSelection.SKU_Name})</H4>
 
-            <CheckoutItemCounter>
-              <PlusMinusBtn onClick={() => decreaseOrder()}>-</PlusMinusBtn>
-              <CheckoutItemNumberContainer>
-                <CheckoutItemNumber>{orderCount}</CheckoutItemNumber>
-              </CheckoutItemNumberContainer>
-              <PlusMinusBtn onClick={() => setOrderCount(orderCount + 1)}>+</PlusMinusBtn>
-            </CheckoutItemCounter>
-
+                <CheckoutItemCounter>
+                  <PlusMinusBtn onClick={() => decreaseOrder()}>-</PlusMinusBtn>
+                  <CheckoutItemNumberContainer>
+                    <CheckoutItemNumber>{orderCount}</CheckoutItemNumber>
+                  </CheckoutItemNumberContainer>
+                  <PlusMinusBtn onClick={() => setOrderCount(orderCount + 1)}>+</PlusMinusBtn>
+                </CheckoutItemCounter>
+                
+              </>: '' 
+            }
+            
             <Hr />
 
             <H4>Item Description</H4>
             <p style={{fontSize: '14px', lineHeight: '20px'}}>Net weight / piece: Approx. 50g</p>
+
             <BenefitContainer >
             {
               Benefits.map((eachBenefit, index) => (
@@ -239,11 +247,17 @@ const OrderTrackerMenu = ({ toggleOrderTracker, controls }) => {
             }
             </BenefitContainer>
 
-
-            <CheckoutBtnsWrapper>
-              <SecondaryBtn text="CHECKOUT" style={{ width: '50%'}} />
-              <PrimaryBtn text="ADD TO BASKET" style={{ width: '50%', marginLeft: '16px'}}/>
-            </CheckoutBtnsWrapper>
+            {
+              Object.keys(currentSelection).length > 0 ? 
+              <>
+              <CheckoutBtnsWrapper>
+                <SecondaryBtn text="CHECKOUT" style={{ width: '50%'}} />
+                <PrimaryBtn onClick={addToBasket} text="ADD TO BASKET" style={{ width: '50%', marginLeft: '16px'}}/>
+              </CheckoutBtnsWrapper>
+                
+              </>: '' 
+            }
+           
           </div>
         </MenuStyle>
       </OrderTrackerSideBar>
@@ -252,8 +266,8 @@ const OrderTrackerMenu = ({ toggleOrderTracker, controls }) => {
   )
 }
 
-const mapStateToProps = ({ controls }) => {
-    return { controls }
+const mapStateToProps = ({ basket, controls }) => {
+    return { basket, controls }
 }
 
-export default connect(mapStateToProps, { toggleOrderTracker })(OrderTrackerMenu)
+export default connect(mapStateToProps, { toggleOrderTracker, addItemToBasket })(OrderTrackerMenu)

@@ -34,6 +34,7 @@ const CheckoutInfoDesktop = ({
   shippingFee,
   checkoutForm,
   touchAllFields,
+  basket,
   onDeliveryClick = () => {},
   onClickProceed = () => {},
 }) => {
@@ -73,7 +74,7 @@ const CheckoutInfoDesktop = ({
 
         <SubInfo show={page >= 1}>
           <BoldLabel>PAYMENT BREAKDOWN</BoldLabel>
-          <Subtotal shippingFee={shippingFee} />
+          <Subtotal basket={basket} shippingFee={shippingFee} />
         </SubInfo>
 
         <PrimaryBtn
@@ -85,8 +86,8 @@ const CheckoutInfoDesktop = ({
   )
 }
 
-const mapStateToProps = ({ checkoutForm }) => {
-  return {checkoutForm}
+const mapStateToProps = ({ basket, checkoutForm }) => {
+  return {basket,checkoutForm}
 }
 
 export default connect(mapStateToProps, {touchAllFields})(CheckoutInfoDesktop)

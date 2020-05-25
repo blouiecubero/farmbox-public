@@ -71,27 +71,37 @@ const BasketMenu = ({ toggleBasket, controls, basket, initializePage }) => {
               onClick={() => setShowReminder(false)}
             />
             <BasketHeader>Your Basket</BasketHeader>
-            <Subtotal />
 
-            <CheckoutList>
-              {basket.basket.map((item, index) => {
-                return (
-                  <CheckoutListBody key={index}>
-                    <CheckoutItems
-                      formatType="basket"
-                      item={item}
-                      key={index}
-                    />
-                  </CheckoutListBody>
-                )
-              })}
-            </CheckoutList>
+            {
+              basket.basket.length > 0 ?
+                <>
+                  <Subtotal basket={basket} />
 
-            <CheckoutBtnLayer>
-              <CheckoutLink to="/checkout" onClick={() => goToCheckout()}>
-                <PrimaryBtn text={"Add to Checkout"} />
-              </CheckoutLink>
-            </CheckoutBtnLayer>
+                  <CheckoutList>
+                    {basket.basket.map((item, index) => {
+                      return (
+                        <CheckoutListBody key={index}>
+                          <CheckoutItems
+                            formatType="basket"
+                            item={item}
+                            key={index}
+                          />
+                        </CheckoutListBody>
+                      )
+                    })}
+                  </CheckoutList>
+
+                  <CheckoutBtnLayer>
+                  
+                    <CheckoutLink to="/checkout" onClick={() => goToCheckout()}>
+                      <PrimaryBtn text={"Add to Checkout"} />
+                    </CheckoutLink>
+                  </CheckoutBtnLayer>
+                </>
+                :
+                <BasketHeader>Is Empty... </BasketHeader>
+            }
+            
           </MenuStyle>
         </BasketSideBar>
       </SideBarPortal>

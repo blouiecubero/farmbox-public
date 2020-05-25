@@ -1,4 +1,5 @@
-import React from "react"
+import React, {useState} from "react"
+import { connect } from "react-redux"
 import styled from "styled-components"
 
 import { device } from "../../utils/device-sizes"
@@ -6,6 +7,7 @@ import { rem } from "../../utils/style-functions"
 import { H4, Span, PriceTag } from "../../utils/text-styles"
 import { PlusMinusBtn } from "../../utils/buttons"
 import { MenuClose } from "../../utils/icons"
+import { deleteItemToBasket, updateItemToBasket } from "../../state/basket/basket-actions"
 
 const CheckoutContainer = styled.div`
   display: flex;
@@ -54,61 +56,50 @@ const CheckoutItemNumber = styled.p`
   margin: auto;
 `
 
-const CheckoutItemBasketFormat = ({ item, show }) => {
-  return (
-    <CheckoutItemDetail>
-      <H4>{item.ProductName}</H4>
-      <Span>
-        {item.GroupingType.charAt(0).toUpperCase() + item.GroupingType.slice(1)}{" "}
-        of {item.Size}pcs • {item.Weight}
-        {item.Unit}
-      </Span>
-      <PriceTag style={{ marginTop: `${rem(4)}` }}>PHP {item.Price}</PriceTag>
-      <CheckoutItemCounter show={show}>
-        <PlusMinusBtn>-</PlusMinusBtn>
-        <CheckoutItemNumberContainer>
-          <CheckoutItemNumber>1</CheckoutItemNumber>
-        </CheckoutItemNumberContainer>
-        <PlusMinusBtn>+</PlusMinusBtn>
-      </CheckoutItemCounter>
-    </CheckoutItemDetail>
-  )
-}
+const CheckoutItemBasketFormat = ({ updateItemToBasket, count, item, show }) => {
+  const { SKU_Name, Product_Name, SKU_Final_Price } = item
 
-const CheckoutItemDefaultFormat = ({ item, show }) => {
-  return (
-    <CheckoutItemDetail>
-      <H4>{item.ProductName}</H4>
-      <Span>
-        {item.GroupingType.charAt(0).toUpperCase() + item.GroupingType.slice(1)}{" "}
-        of {item.Size}pcs • {item.Weight}
-        {item.Unit}
-      </Span>
-      <PriceTag style={{ marginTop: `${rem(4)}` }}>PHP {item.Price}</PriceTag>
-      <CheckoutItemCounter show={show}>
-        <PlusMinusBtn>-</PlusMinusBtn>
-        <CheckoutItemNumberContainer>
-          <CheckoutItemNumber>1</CheckoutItemNumber>
-        </CheckoutItemNumberContainer>
-        <PlusMinusBtn>+</PlusMinusBtn>
-      </CheckoutItemCounter>
-    </CheckoutItemDetail>
-  )
-}
+  const [orderCount, setOrderCount] = useState(count);
 
-const CheckoutItems = ({ item, formatType = "default", display="edit" }) => {
-  const show = display !== "complete";
-  const formatTypeComponent = {
-    default: <CheckoutItemDefaultFormat show={show} item={item} />,
-    basket: <CheckoutItemBasketFormat show={show} item={item} />,
+  const updateOrder = (option) => {
+    let result
+    if (option === 'add') {result = orderCount + 1}
+    if (option === 'subtract') {result = orderCount - 1}
+    if (orderCount < 1) { result = 1 }  
+    
+    setOrderCount(result)
+    updateItemToBasket({ count: result, item})
   }
+
+  return (
+    <CheckoutItemDetail>
+      <H4>{Product_Name}</H4>
+      <Span>
+        {SKU_Name}
+      </Span>
+      <PriceTag style={{ marginTop: `${rem(4)}` }}>PHP {SKU_Final_Price * orderCount}</PriceTag>
+      <CheckoutItemCounter show={show}>
+        <PlusMinusBtn onClick={() => updateOrder('subtract')}>-</PlusMinusBtn>
+        <CheckoutItemNumberContainer>
+          <CheckoutItemNumber>{orderCount}</CheckoutItemNumber>
+        </CheckoutItemNumberContainer>
+        <PlusMinusBtn onClick={() => updateOrder('add')}>+</PlusMinusBtn>
+      </CheckoutItemCounter>
+    </CheckoutItemDetail>
+  )
+}
+
+
+const CheckoutItems = ({ updateItemToBasket, deleteItemToBasket, item: productItem, formatType = "default", display="edit" }) => {
+  const show = display !== "complete";
+  const { item, count } = productItem
 
   return (
     <CheckoutContainer>
       <ImageContainer>
         <img
-          alt={item.ProductName}
-          src={item.ImageUrl}
+          alt={item.Product_Name}
+          src={item.SKU_Image_Link}
           style={{
             objectFit: "cover",
             width: "100%",
@@ -117,10 +108,10 @@ const CheckoutItems = ({ item, formatType = "default", display="edit" }) => {
           }}
         />
       </ImageContainer>
-      {formatTypeComponent[formatType]}
-      <CustMenuClose show={show} />
+      <CheckoutItemBasketFormat updateItemToBasket={updateItemToBasket} show={show} count={count} item={item} />,
+      <CustMenuClose onClick={()=> deleteItemToBasket(item)} show={show} />
     </CheckoutContainer>
   )
 }
 
-export default CheckoutItems
+export default connect(null, {deleteItemToBasket, updateItemToBasket})(CheckoutItems)

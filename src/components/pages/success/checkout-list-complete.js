@@ -20,7 +20,7 @@ const Container = styled.div`
   }
 `
 
-const CheckoutListComplete = ({ basket,display }) => {
+const CheckoutListComplete = ({ basket }) => {
   
   return (
     <Container>
@@ -37,8 +37,4 @@ const CheckoutListComplete = ({ basket,display }) => {
   )
 }
 
-const mapStateToProps = ({ basket }) => {
-  return { basket }
-}
-
-export default connect(mapStateToProps)(CheckoutListComplete)
+export default CheckoutListComplete

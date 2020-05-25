@@ -1,8 +1,8 @@
-import _ from "lodash"
 import {
   POPULATE_BASKET,
   ADD_ITEM_TO_BASKET,
   DELETE_ITEM_TO_BASKET,
+  UPDATE_ITEM_TO_BASKET
 } from "./basket-actions"
 
 const initialState = {
@@ -20,11 +20,13 @@ export default (state = initialState, action) => {
       return { ...state, basket: action.data }
     case ADD_ITEM_TO_BASKET:
       // Adding item to basket:
-      return { ...state, basket: [...state.basket.push(action.data)] }
+      return { ...state, basket: action.data }
+    case UPDATE_ITEM_TO_BASKET:
+      // Updating item to basket:
+      return { ...state, basket: action.data }
     case DELETE_ITEM_TO_BASKET:
       // Delete item to basket:
-      const indexOfItemToBeDeleted = _.indexOf(state.basket, action.data)
-      return { ...state, basket: [...state.basket.splice(indexOfItemToBeDeleted, 1)] }
+      return { ...state, basket: action.data }
     default:
       return state
   }
