@@ -1,3 +1,4 @@
 export const universalVariables = {
-  currency: '₱'
+  currency: '₱',
+  shippingFee: 100
 }

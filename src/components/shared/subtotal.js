@@ -3,6 +3,7 @@ import {connect} from "react-redux"
 import styled from "styled-components"
 import { rem } from "../../utils/style-functions"
 import { StyledText } from "../../utils/text-styles"
+import { universalVariables } from '../../utils/universal-variables'
 
 
 const SubtotalBody = styled.div`
@@ -20,17 +21,19 @@ const SubtotalText = styled.div`
   justify-content: space-between;
 `
 
-const Subtotal = ({shippingFee, basket}) => {
+const Subtotal = ({ basket}) => {
   const [totalPrice, setTotalPrice] = useState(0)
-
+  const [subtotal, setSubTotal] = useState(0)
   useEffect(()=> {
     if (basket.basket.length > 0) {
-      const total = basket.basket.length > 1 ? basket.basket.reduce((sum, current) => {
+      let total = basket.basket.length > 1 ? basket.basket.reduce((sum, current) => {
         let updatedSum
         if (typeof(sum) === 'object') { updatedSum = sum.count * sum.item.SKU_Final_Price } else updatedSum = sum
         return updatedSum + (current.count * current.item.SKU_Final_Price)
       }) : basket.basket[0].item.SKU_Final_Price * basket.basket[0].count
-  
+      
+      setSubTotal(total)
+      total += universalVariables.shippingFee
       setTotalPrice(total)
     }
     
@@ -55,7 +58,7 @@ const Subtotal = ({shippingFee, basket}) => {
             paddingBottom: `${rem(8)}`,
           }}
         >
-          PHP {totalPrice.toString()}
+          {universalVariables.currency} {subtotal.toString()}
         </StyledText>
       </SubtotalText>
       <SubtotalText>
@@ -76,9 +79,7 @@ const Subtotal = ({shippingFee, basket}) => {
           }}
         >
           {
-            shippingFee ? 
-            `PHP ${shippingFee.toString()}` : 
-            'To be calculated...'
+            `${universalVariables.currency} ${universalVariables.shippingFee.toString()}` 
           }
           
         </StyledText>
@@ -105,7 +106,7 @@ const Subtotal = ({shippingFee, basket}) => {
             fontWeight: "bold",
           }}
         >
-          PHP {totalPrice.toString()}
+          {universalVariables.currency} {totalPrice.toString()}
         </StyledText>
       </SubtotalText>
     </SubtotalBody>

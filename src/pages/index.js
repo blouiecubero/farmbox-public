@@ -12,7 +12,7 @@ import {
 } from "../utils/style-functions"
 import {PitchBlock,ShowCategories} from "../components/pages/main"
 import config from '../aws-exports'
-import { populateBasket } from "../state/basket/basket-actions"
+import { populateProducts } from "../state/products/products-actions"
 import { getProducts } from "../api/products"
 
 Amplify.configure(config)
@@ -59,17 +59,16 @@ const HomePageBody = styled.div`
   }
 `
 
-const IndexPage = ({ populateBasket }) => {
-
-  const [items, setItems] = useState([])
+const IndexPage = ({ products = [],  populateProducts }) => {
 
   useEffect(() => {
     async function fetchProducts () {
       let products = await getProducts()
-      setItems(products)
+      populateProducts(products)
     }
 
-    fetchProducts()
+    if (!products.products) { fetchProducts()}
+
   }, [])
   
   return (
@@ -86,10 +85,14 @@ const IndexPage = ({ populateBasket }) => {
         </DesktopMenu>
       </Banner>
       <HomePageBody>
-        <ShowCategories products={items} />
+        <ShowCategories products={products.products} />
       </HomePageBody>
     </Layout>
   )
 }
 
-export default connect(null, { populateBasket })(IndexPage)
+const mapStateToProps = ({products}) => {
+  return { products }
+}
+
+export default connect(mapStateToProps, { populateProducts })(IndexPage)

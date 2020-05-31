@@ -16,7 +16,7 @@ const CheckoutThirdPage = ({ basket }) => {
         {basket.basket.map((item, index) => {
           return (
             <CheckoutListBody key={index}>
-              <CheckoutItems formatType="basket" item={item} key={index} />
+              <CheckoutItems formatType="basket" item={item.item} count={item.count} key={index} />
             </CheckoutListBody>
           )
         })}

@@ -43,8 +43,7 @@ const MiscDetailsInnerContainer = styled.div`
 
 const ProductCard = ({ items, item, toggleOrderTracker, addToOrderMenu }) => {
   const {  SKU, Product_Name } = item;
-  const { SKU_Copy, SKU_Name, SKU_Final_Price, SKU_Image_Link } = SKU[0]
-  console.log('SKU[0]', SKU[0])
+  const {  SKU_Name, SKU_Final_Price, SKU_Image_Link } = SKU[0]
   const addToOrderTracker = (data) => {
     toggleOrderTracker()
     addToOrderMenu(data)

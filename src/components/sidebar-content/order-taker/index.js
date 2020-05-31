@@ -1,7 +1,10 @@
-import React, { useState, useEffect } from "react"
+import React, { useState } from "react"
 import { connect, useSelector } from "react-redux"
 import styled from "styled-components"
-import { toggleOrderTracker } from "../../../state/controls/controls-actions"
+import {
+  toggleOrderTracker,
+  toggleBasket,
+} from "../../../state/controls/controls-actions"
 import { addItemToBasket } from "../../../state/basket/basket-actions"
 import { H3, H4, H5, PriceTag, Label } from "../../../utils/text-styles"
 import { rem } from "../../../utils/style-functions"
@@ -10,6 +13,9 @@ import { device } from "../../../utils/device-sizes"
 import { CheckBenefit } from "../../../utils/icons"
 import SideBar from "../../../utils/sidebar"
 import SideBarPortal from "../../../utils/portals/sidebar-portal"
+import Prompt from "../../shared/prompt"
+import { universalVariables } from '../../../utils/universal-variables'
+
 import {
   PrimaryBtn,
   SecondaryBtn,
@@ -115,7 +121,6 @@ const OrderTrackerSideBar = styled(SideBar)`
     controls.openOrderTracker ? "translateX(0)" : "translateX(-100%)"};
   z-index: 1000;
 
-
   @media ${device("min", "laptop")} {
     width: ${rem(480)};
   }
@@ -150,9 +155,20 @@ const BenefitBlock = styled.div`
 `
 
 const BodyBlock = styled.div`
-  margin: ${rem(58)} 0;
+  margin: ${rem(64)} 0;
   overflow: scroll;
   height: 100vh;
+`
+
+const PromptWrapper = styled.div`
+  position: absolute;
+  width: 100%;
+  height: 56px;
+  top: 80px;
+`
+
+const Header = styled.div`
+  box-shadow: 0 2px 2px 0 rgba(220, 220, 220, 0.4);
 `
 
 const OrderTrackerMenu = ({
@@ -160,6 +176,7 @@ const OrderTrackerMenu = ({
   addItemToBasket,
   toggleOrderTracker,
   controls,
+  toggleBasket,
 }) => {
   const selectedProduct = useSelector(state => state.selectedProduct)
   const { SKU = [{}], Product_Name, Benefits = [] } = selectedProduct
@@ -167,14 +184,11 @@ const OrderTrackerMenu = ({
 
   const [currentSelection, setCurrentSelection] = useState({})
   const [orderCount, setOrderCount] = useState(1)
+  const [openPrompt, setOpenPrompt] = useState(false)
 
   const skuHandler = option => {
     setCurrentSelection(option)
   }
-
-  useEffect(() => {
-    console.log("basket", basket)
-  })
 
   const addToBasket = () => {
     const item = {
@@ -183,8 +197,22 @@ const OrderTrackerMenu = ({
     }
 
     addItemToBasket(item)
+    setOpenPrompt(true)
+  }
+
+  const openCheckout = () => {
+    setOpenPrompt(false)
     setCurrentSelection({})
     setOrderCount(1)
+    toggleOrderTracker()
+    toggleBasket()
+  }
+
+  const backBtnClick = () => {
+    setOpenPrompt(false)
+    setOrderCount(1)
+    setCurrentSelection({})
+
     toggleOrderTracker()
   }
 
@@ -201,18 +229,31 @@ const OrderTrackerMenu = ({
       <SideBarPortal>
         <OrderTrackerSideBar controls={controls}>
           <MenuStyle>
-            <BackBtnLink
-              onClick={() => toggleOrderTracker()}
-              text={"Back to Shopping List"}
-              style={{
-                position: "absolute",
-                top: "10px",
-                left: "15px",
-                fontSize: "14px",
-              }}
-            />
+            <Header>
+              <BackBtnLink
+                onClick={backBtnClick}
+                text={"Back to Shopping List"}
+                style={{
+                  position: "absolute",
+                  top: "10px",
+                  left: "15px",
+                  fontSize: "14px",
+                }}
+              />
+            </Header>
 
             <BodyBlock>
+              {openPrompt ? (
+                <PromptWrapper>
+                  <Prompt
+                    onClickRedirect={openCheckout}
+                    text={"Successfully added to basket!"}
+                  />
+                </PromptWrapper>
+              ) : (
+                ""
+              )}
+
               <ImageContainer>
                 <img
                   src={SKU_Image_Link}
@@ -221,7 +262,7 @@ const OrderTrackerMenu = ({
               </ImageContainer>
               <div style={{ margin: `${rem(24)}` }}>
                 <H3>{Product_Name}</H3>
-                <PriceTag>PHP{SKU_Final_Price}</PriceTag>
+                <PriceTag>{universalVariables.currency} {SKU_Final_Price}</PriceTag>
                 <Hr />
                 <H4>Customize your order</H4>
                 <SelectContainer>
@@ -247,7 +288,7 @@ const OrderTrackerMenu = ({
                         </PiecesLabel>
                       </SKUChoices>
                       <H5 style={{ textAlign: "center" }}>
-                        PHP {option.SKU_Final_Price}
+                      {universalVariables.currency} {option.SKU_Final_Price}
                       </H5>
                       <Label
                         hide={
@@ -322,12 +363,15 @@ const OrderTrackerMenu = ({
                   ))}
                 </BenefitContainer>
               </div>
-              
             </BodyBlock>
             {Object.keys(currentSelection).length > 0 ? (
               <>
                 <CheckoutBtnsWrapper>
-                  <SecondaryBtn text="CHECKOUT" style={{ width: "50%" }} />
+                  <SecondaryBtn
+                    onClick={openCheckout}
+                    text="CHECKOUT"
+                    style={{ width: "50%" }}
+                  />
                   <PrimaryBtn
                     onClick={addToBasket}
                     text="ADD TO BASKET"
@@ -338,7 +382,6 @@ const OrderTrackerMenu = ({
             ) : (
               ""
             )}
-            
           </MenuStyle>
         </OrderTrackerSideBar>
       </SideBarPortal>
@@ -353,4 +396,5 @@ const mapStateToProps = ({ basket, controls }) => {
 export default connect(mapStateToProps, {
   toggleOrderTracker,
   addItemToBasket,
+  toggleBasket,
 })(OrderTrackerMenu)

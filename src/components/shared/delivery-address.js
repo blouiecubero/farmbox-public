@@ -4,6 +4,7 @@ import styled from "styled-components"
 import { rem } from "../../utils/style-functions"
 import { StyledText } from "../../utils/text-styles"
 import { themeColors } from "../../utils/theme"
+import { Map } from "../../utils/icons"
 import { GrMap } from "react-icons/gr"
 
 const DeliveryAddressBody = styled.div`
@@ -68,7 +69,7 @@ const DeliveryAddress = ({
       <EditDetails show={showEdit} onClick={() => onClick()}>
         Edit Details
       </EditDetails>
-      <MapIcon />
+      <Map />
       <DeliveryAddressText>
         Delivering to <b>{`${address}`}</b>
       </DeliveryAddressText>
