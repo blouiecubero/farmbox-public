@@ -1,4 +1,4 @@
-import React, {useState} from "react"
+import React, {useState, useEffect} from "react"
 import { connect } from "react-redux"
 import styled from "styled-components"
 
@@ -8,6 +8,7 @@ import { H4, Span, PriceTag } from "../../utils/text-styles"
 import { PlusMinusBtn } from "../../utils/buttons"
 import { MenuClose } from "../../utils/icons"
 import { deleteItemToBasket, updateItemToBasket } from "../../state/basket/basket-actions"
+import { universalVariables } from '../../utils/universal-variables'
 
 const CheckoutContainer = styled.div`
   display: flex;
@@ -71,13 +72,17 @@ const CheckoutItemBasketFormat = ({ updateItemToBasket, count, item, show }) => 
     updateItemToBasket({ count: result, item})
   }
 
+  useEffect(() => {
+    setOrderCount(count)
+  })
+
   return (
     <CheckoutItemDetail>
       <H4>{Product_Name}</H4>
       <Span>
         {SKU_Name}
       </Span>
-      <PriceTag style={{ marginTop: `${rem(4)}` }}>PHP {SKU_Final_Price * orderCount}</PriceTag>
+      <PriceTag style={{ margin: `${rem(4)} 0` }}>{universalVariables.currency} {SKU_Final_Price * orderCount}</PriceTag>
       <CheckoutItemCounter show={show}>
         <PlusMinusBtn onClick={() => updateOrder('subtract')}>-</PlusMinusBtn>
         <CheckoutItemNumberContainer>
@@ -90,9 +95,8 @@ const CheckoutItemBasketFormat = ({ updateItemToBasket, count, item, show }) => 
 }
 
 
-const CheckoutItems = ({ updateItemToBasket, deleteItemToBasket, item: productItem, formatType = "default", display="edit" }) => {
+const CheckoutItems = ({ updateItemToBasket, deleteItemToBasket, item= {}, count =0, formatType = "default", display="edit" }) => {
   const show = display !== "complete";
-  const { item, count } = productItem
 
   return (
     <CheckoutContainer>

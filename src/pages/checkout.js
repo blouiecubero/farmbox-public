@@ -5,6 +5,8 @@ import styled from "styled-components"
 import { BackBtnLink } from "../utils/buttons"
 import { rem } from "../utils/style-functions"
 import { CheckoutInfoDesktop } from "../components/pages/checkout/"
+import { H3, CustLabel } from "../utils/text-styles"
+import { SocialMediaGrouping } from "../components/shared"
 import {
   CheckoutIndicator,
   CheckoutTray,
@@ -71,26 +73,44 @@ const CheckoutPage = ({
   return (
     <Layout>
       <Container>
-        <MenuStyle>
-          <div>
-            <BackBtnLink
-              onClick={backBtnFunc}
-              style={{ color: "#555", marginBottom: `${rem(19)}` }}
-              text={`Back to ${backBtnText}`}
-            />
-            <CheckoutIndicator />
-            {subPages[checkoutControls.currentPage]}
-            <CheckoutTray onClick={proceedBtnFunc} />
-          </div>
-        </MenuStyle>
+        {basket.basket.length > 0 ? (
+          <>
+            <MenuStyle>
+              <div>
+                <BackBtnLink
+                  onClick={backBtnFunc}
+                  style={{ color: "#555", marginBottom: `${rem(19)}` }}
+                  text={`Back to ${backBtnText}`}
+                />
+                <CheckoutIndicator />
+                {subPages[checkoutControls.currentPage]}
+                <CheckoutTray onClick={proceedBtnFunc} />
+              </div>
+            </MenuStyle>
 
-        <CheckoutInfo>
-          <CheckoutInfoDesktop
-            onDeliveryClick={backBtnFunc}
-            onClickProceed={proceedBtnFunc}
-            page={checkoutControls.currentPage}
-          />
-        </CheckoutInfo>
+            <CheckoutInfo>
+              <CheckoutInfoDesktop
+                onDeliveryClick={backBtnFunc}
+                onClickProceed={proceedBtnFunc}
+                page={checkoutControls.currentPage}
+              />
+            </CheckoutInfo>
+          </>
+        ) : 
+        <div style={{display: 'flex', flexDirection: 'column', margin: 'auto'}}>
+
+          <H3 style={{ margin: `${rem(16)} 0`, textAlign: "center" }}>
+            You haven't ordered anything yet.
+          </H3>
+
+          <CustLabel>
+            For any questions regarding your order, you may reach out through:
+          </CustLabel>
+
+          <SocialMediaGrouping style={{ margin: "auto" }} />
+
+        </div>
+        }
       </Container>
     </Layout>
   )

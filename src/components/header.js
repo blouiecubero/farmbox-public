@@ -1,4 +1,4 @@
-import React from "react"
+import React, {useState, useEffect} from "react"
 import { connect } from "react-redux"
 import styled from "styled-components"
 import { navigate } from "gatsby"
@@ -48,7 +48,31 @@ const MobileBlock = styled.div`
   align-items: center;
 `
 
-const Header = ({ toggleMenu, toggleBasket }) => {
+const BasketCount = styled.span`
+  position: absolute;
+  top: -7px;
+  right:  -7px;
+  background: ${themeColors.main};
+  width: ${rem(14)};
+  height: ${rem(14)};
+  border-radius: 100%;
+  text-align: center;
+  font-size: ${rem(11)};
+  color: white;
+`
+
+const BasketCountWrapper = styled.div`
+  position: relative;
+`
+
+const Header = ({ basket = [], toggleMenu, toggleBasket }) => {
+  const [basketCount, setBasketCount] = useState(basket.basket.length)
+
+  useEffect(() => {
+    console.log('Header basket', basket)
+    setBasketCount(basket.basket.length)
+  })
+
   return (
     <NavBody className="header">
       <MobileMenu>
@@ -63,6 +87,15 @@ const Header = ({ toggleMenu, toggleBasket }) => {
               imageName={"farmbox-logo-mobile"}
               onClick={()=> navigate("/")}
             />
+            
+             <BasketCountWrapper>
+              {
+                basketCount ? <BasketCount>{basketCount}</BasketCount> : ""
+              }
+              <BasketBtn onClick={() => toggleBasket()} />
+
+            </BasketCountWrapper>
+          
 
         </MobileBlock>
       </MobileMenu>
@@ -83,7 +116,13 @@ const Header = ({ toggleMenu, toggleBasket }) => {
             </StyledText> */}
           </TextBlock>
           <TextBlock>
-            <BasketBtn onClick={() => toggleBasket()} />
+            <BasketCountWrapper>
+              {
+                basketCount ? <BasketCount>{basketCount}</BasketCount> : ""
+              }
+              <BasketBtn onClick={() => toggleBasket()} />
+
+            </BasketCountWrapper>
             {/* <StyledText>
               <NavLink to="#">LOG IN</NavLink>
             </StyledText>
@@ -97,4 +136,8 @@ const Header = ({ toggleMenu, toggleBasket }) => {
   )
 }
 
-export default connect(null, { toggleMenu, toggleBasket })(Header)
+const mapStateToProps = ({basket}) => ({
+  basket
+})
+
+export default connect(mapStateToProps, { toggleMenu, toggleBasket })(Header)

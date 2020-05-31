@@ -75,8 +75,8 @@ const CheckoutSecondPage = ({
               )
             }}>
             <FormOption
-              disabled={PaymentMethod.touched}
-              hidden={PaymentMethod.touched}
+              disabled={PaymentMethod.touched && PaymentMethod.value !== ""}
+              hidden={PaymentMethod.touched && PaymentMethod.value !== ""}
             >
               Select a payment method
             </FormOption>

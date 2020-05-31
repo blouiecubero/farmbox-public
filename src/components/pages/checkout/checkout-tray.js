@@ -8,6 +8,9 @@ import { StyledText, PriceTag } from "../../../utils/text-styles"
 import { touchAllFields } from "../../../state/checkout/checkout-form-actions"
 import { proceedByOnePage } from "../../../state/checkout/checkout-controls-actions"
 import { validateForm } from "./form-validation-utils/validate-fields"
+import { universalVariables } from "../../../utils/universal-variables"
+import { computeTotal } from "../../../utils/calculations"
+
 
 const TrayLayer = styled.div`
   background: white;
@@ -56,16 +59,13 @@ const CheckoutTray = ({
   }
 
   const [totalPrice, setTotalPrice] = useState(0)
+  const [subtotal, setSubtotal] = useState(0)
 
   useEffect(()=> {
-    console.log('basket', basket)
     if (basket.basket.length > 0) {
-      const total = basket.basket.length > 1 ? basket.basket.reduce((sum, current) => {
-        let updatedSum
-        if (typeof(sum) === 'object') { updatedSum = sum.count * sum.item.SKU_Final_Price } else updatedSum = sum
-        return updatedSum + (current.count * current.item.SKU_Final_Price)
-      }) : basket.basket[0].item.SKU_Final_Price * basket.basket[0].count
-  
+      let total = computeTotal(basket)
+      setSubtotal(total)
+      total += universalVariables.shippingFee
       setTotalPrice(total)
     }
     
@@ -76,7 +76,7 @@ const CheckoutTray = ({
       <TrayLayer>
         <TotalAmount>
           <StyledText>Total Amount</StyledText>
-          <PriceTag>PHP {totalPrice}</PriceTag>
+          <PriceTag>{universalVariables.currency} {totalPrice}</PriceTag>
         </TotalAmount>
         <CheckoutBtnWrapper>
           <PrimaryBtn onClick={() => nextStep()} text="Proceed to Next Step" />

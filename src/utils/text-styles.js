@@ -52,7 +52,7 @@ export const PriceTag = styled.span`
 	display: 'block';
 	color: ${themeColors.main};
 	font-weight: bold;
-	font-size: ${rem(16)}
+	font-size: ${rem(16)};
 `
 
 export const StyledText = styled.p`
@@ -89,4 +89,10 @@ export const LogoH1 = styled.h1`
 	@media ${device("min", "laptop")} and ${device("max", "desktop")} {
 		padding-left: 0;
 	}
+`
+
+export const CustLabel = styled(Label)`
+  text-align: center;
+  display: block;
+  padding: 0 ${rem(8)};
 `

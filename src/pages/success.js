@@ -1,7 +1,7 @@
 import React from "react"
 import styled from "styled-components"
 import { rem } from "../utils/style-functions"
-import { H3, Label } from "../utils/text-styles"
+import { H3, CustLabel } from "../utils/text-styles"
 import { Container } from "../utils/containers"
 import { device } from "../utils/device-sizes"
 
@@ -9,7 +9,7 @@ import Layout from "../components/layout"
 import {
   DeliveryAddress,
   Subtotal,
-  SocialMediaGrouping,
+  SocialMediaGrouping
 } from "../components/shared"
 import {
   SuccessOrder,
@@ -26,19 +26,11 @@ const MenuStyle = styled.div`
   flex: 1;
 `
 
-const CustLabel = styled(Label)`
-  text-align: center;
-  display: block;
-  padding: 0 ${rem(8)};
-`
-
-const SocialMediaGroupingContainer = styled.div`
-  display: flex;
-`
 
 const DesktopDivContainer = styled.div`
   display: flex;
   flex-direction: column-reverse;
+  margin-bottom: ${rem(12)};
   @media ${device("min", "laptop")} {
     flex-direction: row;
     align-items: start;
@@ -63,35 +55,44 @@ const Right = styled(DesktopDivCol)`
   }
 `
 
-const SuccessPage = ({location}) => {
-  const {state = {}} = location;
-  const { body = {}, basket = [] } = state;
+const SuccessPage = ({location = {}}) => {
+  const {state} = location
+  const { body = {}, basket = [] } = state ? state : {};
   const { PaymentMethod = {} } = body;
-  const orderNumberPlaceholder = "#00001"
+  const orderNumberPlaceholder = ""
 
   return (
     <Layout>
       <Container>
         <MenuStyle>
-          <SuccessOrder orderNumber={orderNumberPlaceholder} />
-          <H3 style={{ margin: `${rem(16)} 0` }}>Order Summary</H3>
-          <DesktopDivContainer>
-            <Left>
-              <CheckoutListComplete basket={basket} />
-            </Left>
-            <Right>
-              <DeliveryAddress checkoutForm={body} showEdit={false} />
-              <ModeOfPayment mode={PaymentMethod.value} />
-              <Subtotal basket={basket}/>
-            </Right>
-          </DesktopDivContainer>
+          {
+            basket.basket ?
+            <>
+            <SuccessOrder orderNumber={orderNumberPlaceholder} />
+            <H3 style={{ margin: `${rem(16)} 0` }}>Order Summary</H3>
+            <DesktopDivContainer>
+              <Left>
+                <CheckoutListComplete basket={basket} />
+              </Left>
+              <Right>
+                <DeliveryAddress checkoutForm={body} showEdit={false} />
+                <ModeOfPayment mode={PaymentMethod.value} />
+                <Subtotal basket={basket}/>
+              </Right>
+            </DesktopDivContainer>
+            </> :
+            <>
+              <H3 style={{ margin: `${rem(16)} 0`, textAlign: 'center' }}>You haven't ordered anything yet.</H3>
+            </>
+
+          }
+         
 
           <CustLabel>
             For any questions regarding your order, you may reach out through:
           </CustLabel>
-          <SocialMediaGroupingContainer>
-            <SocialMediaGrouping style={{ margin: "auto" }} />
-          </SocialMediaGroupingContainer>
+
+          <SocialMediaGrouping style={{ margin: "auto" }} />
         </MenuStyle>
       </Container>
     </Layout>

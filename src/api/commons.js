@@ -9,7 +9,6 @@ export const processBody = (body) => {
     Object.keys(body).forEach(eachField => {
         if(body[eachField].value !== "") {
             processedBody[eachField] = body[eachField].value
-
         }
     })  
 

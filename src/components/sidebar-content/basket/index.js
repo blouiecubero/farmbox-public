@@ -1,4 +1,4 @@
-import React, { useState } from "react"
+import React, { useState, useEffect } from "react"
 import { Link } from "gatsby"
 import { connect } from "react-redux"
 import styled from "styled-components"
@@ -66,24 +66,27 @@ const BasketMenu = ({ toggleBasket, controls, basket, initializePage }) => {
               onClick={() => toggleBasket()}
               text={"Back to Shopping List"}
             />
-            <RemindToLogin
+            {/* <RemindToLogin
               show={showReminder}
               onClick={() => setShowReminder(false)}
-            />
+            /> */}
             <BasketHeader>Your Basket</BasketHeader>
 
             {
               basket.basket.length > 0 ?
                 <>
-                  <Subtotal basket={basket} />
+                  <Subtotal basket={basket}  />
 
                   <CheckoutList>
-                    {basket.basket.map((item, index) => {
+                    {
+                      
+                      basket.basket.map((item, index) => {
                       return (
                         <CheckoutListBody key={index}>
                           <CheckoutItems
                             formatType="basket"
-                            item={item}
+                            item={item.item}
+                            count={item.count}
                             key={index}
                           />
                         </CheckoutListBody>
@@ -94,7 +97,7 @@ const BasketMenu = ({ toggleBasket, controls, basket, initializePage }) => {
                   <CheckoutBtnLayer>
                   
                     <CheckoutLink to="/checkout" onClick={() => goToCheckout()}>
-                      <PrimaryBtn text={"Add to Checkout"} />
+                      <PrimaryBtn text={"Proceed to Checkout"} />
                     </CheckoutLink>
                   </CheckoutBtnLayer>
                 </>
