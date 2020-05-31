@@ -9,7 +9,7 @@ import { touchAllFields } from "../../../state/checkout/checkout-form-actions"
 import { proceedByOnePage } from "../../../state/checkout/checkout-controls-actions"
 import { validateForm } from "./form-validation-utils/validate-fields"
 import { universalVariables } from "../../../utils/universal-variables"
-
+import { computeTotal } from "../../../utils/calculations"
 
 
 const TrayLayer = styled.div`
@@ -62,14 +62,8 @@ const CheckoutTray = ({
   const [subtotal, setSubtotal] = useState(0)
 
   useEffect(()=> {
-    console.log('basket', basket)
     if (basket.basket.length > 0) {
-      let total = basket.basket.length > 1 ? basket.basket.reduce((sum, current) => {
-        let updatedSum
-        if (typeof(sum) === 'object') { updatedSum = sum.count * sum.item.SKU_Final_Price } else updatedSum = sum
-        return updatedSum + (current.count * current.item.SKU_Final_Price)
-      }) : basket.basket[0].item.SKU_Final_Price * basket.basket[0].count
-
+      let total = computeTotal(basket)
       setSubtotal(total)
       total += universalVariables.shippingFee
       setTotalPrice(total)

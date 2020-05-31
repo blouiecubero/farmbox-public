@@ -5,6 +5,7 @@ const path = "/orders"
 
 
 const saveOrder = async ({ body, basket }) => {
+  console.log('saveOrder body', body)
 
   let processedBody = processBody(body)
   processedBody["DeliveryDate"] = new Date().toISOString()

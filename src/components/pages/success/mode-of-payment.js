@@ -17,8 +17,8 @@ const ModeOfPaymentBody = styled.div`
   display: flex;
   padding: auto;
   justify-content: space-between;
-  border-bottom: 1px solid #eee;
-  padding-bottom: ${rem(8)};
+  border-bottom: ${({mode}) => mode !== "Cash on Delivery (COD)" ? '1px solid #eee' : '0px' };
+  padding-bottom: ${({mode}) => mode !== "Cash on Delivery (COD)" ? `${rem(8)}` : '0px' };
 `
 
 const CustStyledText = styled(StyledText)`
@@ -53,7 +53,7 @@ const BankTransferDetails = styled.div`
 const ModeOfPayment = ({ mode }) => {
   return (
     <Container>
-      <ModeOfPaymentBody>
+      <ModeOfPaymentBody mode={mode}>
         <CustStyledText>Mode of Payment:</CustStyledText>
         <CustStyledText>{mode}</CustStyledText>
       </ModeOfPaymentBody>

@@ -23,20 +23,26 @@ const IconContainer = styled.div`
   border-radius: 100%;
 `
 
+const SocialMediaGroupingContainer = styled.div`
+  display: flex;
+`
+
 const SocialMediaGrouping = () => (
-    <Wrapper>
-    <Container>
-        <IconContainer>
-            <Phone/>
-        </IconContainer>
-        <IconContainer>
-            <Email/>
-        </IconContainer>
-        <IconContainer>
-            <Messenger/>
-        </IconContainer>
-    </Container>
-    </Wrapper>
+    <SocialMediaGroupingContainer>
+      <Wrapper>
+      <Container>
+          <IconContainer>
+              <Phone/>
+          </IconContainer>
+          <IconContainer>
+              <Email/>
+          </IconContainer>
+          <IconContainer>
+              <Messenger/>
+          </IconContainer>
+      </Container>
+      </Wrapper>
+    </SocialMediaGroupingContainer>
 )
 
 export default SocialMediaGrouping

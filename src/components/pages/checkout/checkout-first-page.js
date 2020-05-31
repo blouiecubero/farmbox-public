@@ -182,8 +182,8 @@ const CheckoutFirstPage = ({ checkoutForm, updateForm }) => {
             }}
           >
             <FormOption
-              disabled={City.touched}
-              hidden={City.touched}
+              disabled={City.touched && City.value !== ""}
+              hidden={City.touched && City.value !== ""}
             >
               Select a City / Municipality
             </FormOption>

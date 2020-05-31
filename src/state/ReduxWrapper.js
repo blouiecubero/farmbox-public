@@ -13,7 +13,7 @@ let devtools = typeof window !== 'undefined' ? window.__REDUX_DEVTOOLS_EXTENSION
 const persistConfig = {
   key: 'form',
   storage,
-  whitelist: ['basket'] // only basket will be persisted
+  whitelist: ['basket', 'checkoutForm']
 };
 
 const persistedReducer = persistReducer(persistConfig, rootReducer)

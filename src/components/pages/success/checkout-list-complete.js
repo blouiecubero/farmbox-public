@@ -28,7 +28,7 @@ const CheckoutListComplete = ({ basket: basketContainer = [] }) => {
         {basket.map((item, index) => {
           return (
             <CheckoutListBody key={index}>
-              <CheckoutItems display={"complete"} formatType="basket" item={item} key={index} />
+              <CheckoutItems display={"complete"} formatType="basket" item={item.item} count={item.count} key={index} />
             </CheckoutListBody>
           )
         })}

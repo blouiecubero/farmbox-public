@@ -82,7 +82,7 @@ const CheckoutItemBasketFormat = ({ updateItemToBasket, count, item, show }) => 
       <Span>
         {SKU_Name}
       </Span>
-      <PriceTag style={{ marginTop: `${rem(4)}` }}>{universalVariables.currency} {SKU_Final_Price * orderCount}</PriceTag>
+      <PriceTag style={{ margin: `${rem(4)} 0` }}>{universalVariables.currency} {SKU_Final_Price * orderCount}</PriceTag>
       <CheckoutItemCounter show={show}>
         <PlusMinusBtn onClick={() => updateOrder('subtract')}>-</PlusMinusBtn>
         <CheckoutItemNumberContainer>

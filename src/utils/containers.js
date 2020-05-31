@@ -23,7 +23,7 @@ export const CheckoutList = styled.div`
   padding: ${rem(16)} 0;
   overflow-y: scroll;
   height: 100%;
-  padding-bottom: 80px;
+
 `
 
 export const CheckoutListBody = styled.div`

@@ -4,7 +4,7 @@ import styled from "styled-components"
 import { rem } from "../../utils/style-functions"
 import { StyledText } from "../../utils/text-styles"
 import { universalVariables } from '../../utils/universal-variables'
-
+import { computeTotal } from '../../utils/calculations'
 
 const SubtotalBody = styled.div`
   padding: ${rem(16)};
@@ -21,17 +21,12 @@ const SubtotalText = styled.div`
   justify-content: space-between;
 `
 
-const Subtotal = ({ basket}) => {
+const Subtotal = ({ basket }) => {
   const [totalPrice, setTotalPrice] = useState(0)
   const [subtotal, setSubTotal] = useState(0)
   useEffect(()=> {
     if (basket.basket.length > 0) {
-      let total = basket.basket.length > 1 ? basket.basket.reduce((sum, current) => {
-        let updatedSum
-        if (typeof(sum) === 'object') { updatedSum = sum.count * sum.item.SKU_Final_Price } else updatedSum = sum
-        return updatedSum + (current.count * current.item.SKU_Final_Price)
-      }) : basket.basket[0].item.SKU_Final_Price * basket.basket[0].count
-      
+      let total = computeTotal(basket)
       setSubTotal(total)
       total += universalVariables.shippingFee
       setTotalPrice(total)

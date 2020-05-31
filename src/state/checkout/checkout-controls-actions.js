@@ -1,6 +1,7 @@
 import { navigate } from "gatsby"
 import { saveOrder } from "../../api/orders"
-import { bodyMocked } from "./initial-state"
+import { computeTotal } from "../../utils/calculations"
+import { universalVariables } from "../../utils/universal-variables"
 import {
   POPULATE_BASKET,
 } from "../basket/basket-actions"
@@ -40,8 +41,11 @@ export const proceedByOnePage = (navState) => {
     if (page === endOfPage) {
       try {
         const state = getState()
-        const body = state['checkoutForm'].values
+        let body = state['checkoutForm'].values
         const basket = state['basket']
+
+        const total = computeTotal(basket) + universalVariables.shippingFee
+        body['Total'] = { value: total}
 
         await saveOrder({ body, basket })
         navigate("/success",{ state: { body, basket }})
