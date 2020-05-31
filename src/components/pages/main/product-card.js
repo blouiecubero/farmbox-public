@@ -8,6 +8,7 @@ import { device } from '../../../utils/device-sizes';
 import { rem } from '../../../utils/style-functions';
 import { H4, Span, PriceTag } from "../../../utils/text-styles";
 import { PlusMinusBtn } from '../../../utils/buttons';
+import { universalVariables } from '../../../utils/universal-variables'
 
 
 const ProductCardContainer = styled.div`
@@ -42,10 +43,9 @@ const MiscDetailsInnerContainer = styled.div`
 
 const ProductCard = ({ items, item, toggleOrderTracker, addToOrderMenu }) => {
   const {  SKU, Product_Name } = item;
-  const { SKU_Copy, SKU_Name, SKU_Image_Link } = SKU[0]
-
+  const { SKU_Copy, SKU_Name, SKU_Final_Price, SKU_Image_Link } = SKU[0]
+  console.log('SKU[0]', SKU[0])
   const addToOrderTracker = (data) => {
-    console.log('trigger order')
     toggleOrderTracker()
     addToOrderMenu(data)
   }
@@ -62,7 +62,7 @@ const ProductCard = ({ items, item, toggleOrderTracker, addToOrderMenu }) => {
             {SKU_Name} 
           </Span>
           <PriceTag style={{marginTop: `${rem(4)}` }}>
-            PHP {SKU_Copy}
+            {universalVariables.currency} {SKU_Final_Price}
           </PriceTag>
         </MiscDetailsInnerContainer>
         <PlusMinusBtn>+</PlusMinusBtn>
