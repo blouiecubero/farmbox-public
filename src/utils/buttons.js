@@ -74,7 +74,7 @@ export const SecondaryBtn = ({ text, onClick=() => {}, style}) => (
 
 export const BackBtnLink = ({ style, onClick=() => {}, text }) => (
   <BackLinkContainer style={style} onClick={() => onClick()}>
-    <ArrowLeft />
-    <StyledText style={{paddingLeft: `${rem(8)}`, fontWeight: 'bold'}}>{text}</StyledText>
+    <ArrowLeft style={{fontSize: `${rem(12)}`}} />
+    <StyledText style={{fontSize: `${rem(12)}`,paddingLeft: `${rem(8)}`, fontWeight: 'bold'}}>{text}</StyledText>
   </BackLinkContainer>
 )
