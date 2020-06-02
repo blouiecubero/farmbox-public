@@ -55,7 +55,6 @@ const SecondaryBtnContainer = styled(PrimaryBtnContainer)`
 `
 
 const BackLinkContainer = styled.div`
-  color: ${themeColors.linkColor};
   display: flex;
   cursor: pointer;
   align-items: center;

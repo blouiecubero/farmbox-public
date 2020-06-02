@@ -112,7 +112,7 @@ const CheckoutItems = ({ updateItemToBasket, deleteItemToBasket, item= {}, count
           }}
         />
       </ImageContainer>
-      <CheckoutItemBasketFormat updateItemToBasket={updateItemToBasket} show={show} count={count} item={item} />,
+      <CheckoutItemBasketFormat updateItemToBasket={updateItemToBasket} show={show} count={count} item={item} />
       <CustMenuClose onClick={()=> deleteItemToBasket(item)} show={show} />
     </CheckoutContainer>
   )
