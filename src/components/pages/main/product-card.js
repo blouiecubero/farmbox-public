@@ -15,7 +15,7 @@ const ProductCardContainer = styled.div`
   display: flex;
   flex-direction: column;
   cursor: pointer;
-
+  scroll-snap-align: start;
   @media ${device("min", "mobileS")} and ${device("max", "tablet")} {
     margin-right: ${rem(24)};
   }
